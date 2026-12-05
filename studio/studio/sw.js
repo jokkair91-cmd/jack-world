@@ -1,7 +1,7 @@
 // JACK22 Studio : garde l'appli en mémoire pour qu'elle s'installe et s'ouvre aussi sans connexion.
 // Réseau d'abord : en ligne, on reçoit toujours la dernière version (pas d'« ancienne version » coincée) ;
 // hors ligne, on reprend la dernière copie gardée. Les fichiers d'autres sites (polices, radios) ne sont pas gardés.
-const CACHE = 'jackworld-studio-studio-2026-12-05-jack22-v10.22-w';
+const CACHE = 'jackworld-studio-studio-2026-12-05-jack22-v10.22-x';
 const DEPART = ['index.html', 'manifest.webmanifest', 'icon-192.png'];
 
 self.addEventListener('install', event => {
