@@ -60,3 +60,7 @@ Chaque projet a sa propre icône (onglet du navigateur et écran d'accueil du t�
 ## Mise en ligne
 
 Site statique, sans serveur : GitHub Pages, branche `main`, dossier racine.
+
+## Taille sur téléphone (9 déc. 2026)
+
+Toutes les pages ont `initial-scale=0.8` dans leur balise `viewport` : sur téléphone, tout s'affiche environ 20 % plus petit pour en voir plus d'un coup (aucun effet sur ordinateur). Pour revenir à la taille d'avant, remettre `initial-scale=1`. À garder quand on recopie une appli depuis le Bureau (y compris dans `sources/studio/page.html` et `sources/j-dj/page.html`).
