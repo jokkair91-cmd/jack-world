@@ -1,4 +1,4 @@
-// Jack 22 Radio — ajouts : écran verrouillé, partage, lien direct, radio de secours, appli installable.
+// Jack Radio — ajouts : écran verrouillé, partage, lien direct, radio de secours, appli installable.
 const ICON_SRC = 'icon-192.png';
 function showAllDestinations() {
   activeCountry = 'all';
@@ -11,7 +11,7 @@ if ('mediaSession' in navigator) {
   const syncMedia = () => {
     const station = stations[playingId || current];
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({title: station.name, artist: 'Jack 22 Radio · La fréquence du bloc', album: station.type, artwork});
+      navigator.mediaSession.metadata = new MediaMetadata({title: station.name, artist: 'Jack Radio · La fréquence du bloc', album: station.type, artwork});
       navigator.mediaSession.playbackState = audio.paused ? 'paused' : 'playing';
     } catch {}
   };
@@ -42,9 +42,9 @@ async function shareRadio() {
   const id = playingId || current;
   const station = stations[id];
   const url = radioLink(id);
-  const text = `J'écoute ${station.name} sur Jack 22 Radio — La fréquence du bloc`;
+  const text = `J'écoute ${station.name} sur Jack Radio — La fréquence du bloc`;
   if (navigator.share) {
-    try { await navigator.share({title: 'Jack 22 Radio', text, url}); return; }
+    try { await navigator.share({title: 'Jack Radio', text, url}); return; }
     catch (error) { if (error.name === 'AbortError') return; }
   }
   try {

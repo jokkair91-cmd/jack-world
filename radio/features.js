@@ -122,7 +122,7 @@ document.querySelector('#radioVolume').oninput = event => { audio.volume = Numbe
 function syncDock() {
   const id = playingId || current;
   document.querySelector('#dockName').textContent = stations[id].name;
-  document.querySelector('#dockLogo').textContent = stations[id].mark;
+  document.querySelector('#dockLogo').innerHTML = '<img src="badges/' + id + '.webp" alt="" width="44" height="44" />';
   document.querySelector('#dockPlay').textContent = audio.paused ? '▶' : '❚❚';
 }
 function playbackFailure(id, request) {

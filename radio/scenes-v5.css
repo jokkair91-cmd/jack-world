@@ -1,0 +1,41 @@
+/* Fond par défaut (pays sans image dédiée) : plus d'anciennes photos, une nuit sobre aux reflets citron et lilas */
+.stage::before,.wheel-section::after{background-image:radial-gradient(60% 55% at 78% 30%,#c7b2ff2e,transparent 70%),radial-gradient(45% 40% at 18% 85%,#d2ff1f1f,transparent 70%),linear-gradient(#0b0b10,#08080b);background-size:100% 100%;background-position:center;filter:none}
+[data-decor="algerie"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/algerie.webp")}
+[data-decor="algerie"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/algerie.webp")}
+[data-decor="allemagne"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/allemagne.webp")}
+[data-decor="allemagne"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/allemagne.webp")}
+[data-decor="cameroun"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/cameroun.webp")}
+[data-decor="cameroun"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/cameroun.webp")}
+[data-decor="congo"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/congo.webp")}
+[data-decor="congo"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/congo.webp")}
+[data-decor="cote-divoire"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/cote-divoire.webp")}
+[data-decor="cote-divoire"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/cote-divoire.webp")}
+[data-decor="espagne"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/espagne.webp")}
+[data-decor="espagne"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/espagne.webp")}
+[data-decor="ghana"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/ghana.webp")}
+[data-decor="ghana"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/ghana.webp")}
+[data-decor="guadeloupe"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/guadeloupe.webp")}
+[data-decor="guadeloupe"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/guadeloupe.webp")}
+[data-decor="guyane"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/guyane.webp")}
+[data-decor="guyane"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/guyane.webp")}
+[data-decor="haiti"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/haiti.webp")}
+[data-decor="haiti"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/haiti.webp")}
+[data-decor="la"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/la.webp")}
+[data-decor="la"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/la.webp")}
+[data-decor="mali"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/mali.webp")}
+[data-decor="mali"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/mali.webp")}
+[data-decor="maroc"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/maroc.webp")}
+[data-decor="maroc"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/maroc.webp")}
+[data-decor="martinique"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/martinique.webp")}
+[data-decor="martinique"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/martinique.webp")}
+[data-decor="ny"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/ny.webp")}
+[data-decor="ny"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/ny.webp")}
+[data-decor="ny-rue"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/ny-rue.webp")}
+[data-decor="ny-rue"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/ny-rue.webp")}
+[data-decor="paris"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/paris.webp")}
+[data-decor="paris"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/paris.webp")}
+[data-decor="tunisie"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/tunisie.webp")}
+[data-decor="tunisie"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/tunisie.webp")}
+[data-decor="uk"] .stage::before{background-image:linear-gradient(90deg,#070707ed,#07070730 62%,#07070770),url("scenes/uk.webp")}
+[data-decor="uk"] .wheel-section::after{background-image:linear-gradient(#090909c4,#0909094a 48%,#090909e6),url("scenes/uk.webp")}
+:is([data-decor="algerie"],[data-decor="allemagne"],[data-decor="cameroun"],[data-decor="congo"],[data-decor="cote-divoire"],[data-decor="espagne"],[data-decor="ghana"],[data-decor="guadeloupe"],[data-decor="guyane"],[data-decor="haiti"],[data-decor="la"],[data-decor="mali"],[data-decor="maroc"],[data-decor="martinique"],[data-decor="ny"],[data-decor="ny-rue"],[data-decor="paris"],[data-decor="tunisie"],[data-decor="uk"]) .stage::before, :is([data-decor="algerie"],[data-decor="allemagne"],[data-decor="cameroun"],[data-decor="congo"],[data-decor="cote-divoire"],[data-decor="espagne"],[data-decor="ghana"],[data-decor="guadeloupe"],[data-decor="guyane"],[data-decor="haiti"],[data-decor="la"],[data-decor="mali"],[data-decor="maroc"],[data-decor="martinique"],[data-decor="ny"],[data-decor="ny-rue"],[data-decor="paris"],[data-decor="tunisie"],[data-decor="uk"]) .wheel-section::after{background-size:100% 100%,cover;background-position:center,center 40%}

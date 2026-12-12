@@ -66,7 +66,7 @@ function syncImmersive() {
   const badge = immersive.querySelector('.immersive-badge');
   badge.dataset.station = id;
   const animal = animalPaths[station.zone];
-  badge.innerHTML = '<span class="station-art">' + (animal ? '<svg viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="' + animal + '"/></svg>' : '<b>' + escapeHTML(station.mark) + '</b>') + '</span>';
+  badge.innerHTML = '<img class="immersive-badge-img" src="badges/' + id + '.webp" alt="" width="256" height="256" />';
   document.querySelector('#immersivePlay').textContent = audio.paused ? '▶ Écouter' : '❚❚ Pause';
   document.querySelector('#immersiveFavorite').textContent = favorites.has(id) ? '♥ Favori' : '♡ Favori';
   document.querySelector('#immersiveFavorite').setAttribute('aria-pressed', String(favorites.has(id)));
@@ -155,7 +155,7 @@ headerLogo.src = document.querySelector('#jackWelcome img').src;
 headerLogo.alt = '';
 headerLogo.className = 'header-cassette';
 headerBrand.prepend(headerLogo);
-headerBrand.setAttribute('aria-label','Jack 22 — revenir à l’accueil');
+headerBrand.setAttribute('aria-label','Jack Radio — revenir à l’accueil');
 headerBrand.addEventListener('click', event => {
   event.preventDefault();
   setView('home');

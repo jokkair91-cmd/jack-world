@@ -125,8 +125,12 @@ function setPlaying(playing) {
 function updateSelection() {
   const station = stations[current];
   document.body.dataset.tone = station.tone;
-  document.body.dataset.scene = ({FR:'paris',USA:['kday','westcoast'].includes(current)?'la':'ny',UK:'london',GUA:'guada',MQ:'martinique',GF:'guyane',HT:'haiti',CI:'afrique',CM:'afrique',CG:'afrique',ML:'afrique',GH:'afrique',MA:'maghreb',DZ:'maghreb',TN:'maghreb',ES:'espagne',DE:'allemagne'})[station.zone];
+  document.body.dataset.scene = ''; // anciens décors retirés en V5
   document.body.dataset.station = current;
+  // Décor V5 : une image par pays (et par radio pour la France et les USA)
+  document.body.dataset.decor = station.zone === 'FR'
+    ? 'paris' // une image par radio française dès que Skyrock / Mouv' / Générations arrivent
+    : ({USA:['kday','westcoast'].includes(current)?'la':['hot97','oldschool'].includes(current)?'ny':'ny-rue',UK:'uk',GUA:'guadeloupe',MQ:'martinique',GF:'guyane',HT:'haiti',CI:'cote-divoire',CM:'cameroun',CG:'congo',ML:'mali',GH:'ghana',MA:'maroc',DZ:'algerie',TN:'tunisie',ES:'espagne',DE:'allemagne'})[station.zone] || '';
   nameNode.textContent = station.name;
   metaNode.textContent = station.meta;
   selectedName.textContent = station.name;
@@ -157,7 +161,7 @@ function renderWheel() {
     const pos = id === current ? 'is-active' : id === displayed[0] ? 'is-prev' : 'is-next';
     const symbol = animalPaths[station.zone];
     const badge = symbol ? `<svg viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="${symbol}"/></svg>` : '';
-    return `<button class="wheel-card ${pos}" data-station="${id}" aria-label="Choisir ${escapeHTML(station.name)}"><span class="wheel-code">${station.zone} · LIVE</span><span class="wheel-logo station-art ${symbol ? 'symbol-badge' : ''}" aria-hidden="true">${badge}<b>${escapeHTML(station.mark)}</b></span><span><h3>${escapeHTML(station.family || station.name)}</h3><p>${escapeHTML(station.type)}</p></span></button>`;
+    return `<button class="wheel-card ${pos}" data-station="${id}" aria-label="Choisir ${escapeHTML(station.name)}"><span class="wheel-code">${station.zone} · LIVE</span><img class="wheel-badge" src="badges/${id}.webp" alt="" width="256" height="256" decoding="async" /><span><h3>${escapeHTML(station.family || station.name)}</h3><p>${escapeHTML(station.type)}</p></span></button>`;
   }).join('');
   wheelTrack.querySelectorAll('[data-station]').forEach(button => button.addEventListener('click', () => {
     const id = button.dataset.station;

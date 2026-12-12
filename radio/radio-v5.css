@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Jack Radio V5 — habillage final (chargé en dernier)
+   Police : Unbounded (titres, logo) + Manrope (interface), hébergées en local
+   Couleurs : RADIO vert citron acide, JACK nacré irisé (lilas → menthe → rose)
+   ========================================================================== */
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded-latin-wght-normal.woff2") format("woff2-variations");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded-latin-ext-wght-normal.woff2") format("woff2-variations");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";src:url("fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Les anciennes règles demandent Barlow Condensed / Inter : on les redirige vers les nouvelles polices */
+@font-face{font-family:"Barlow Condensed";src:url("fonts/unbounded-latin-wght-normal.woff2") format("woff2-variations");font-weight:100 900}
+@font-face{font-family:"Inter";src:url("fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");font-weight:100 900}
+
+:root,.site-radio{
+  --citron:#d2ff1f;          /* vert citron acide de RADIO */
+  --citron-ink:#121a00;
+  --nacre:linear-gradient(100deg,#b896ff 0%,#7ff2d2 40%,#ff9fe0 75%,#b896ff 100%); /* JACK irisé */
+  --lilas:#c7b2ff;
+  --encre:#08080b;
+  --verre:#0c0c12b8;
+  --trait:#ffffff1f;
+  --texte:#f3f1f7;
+  --doux:#b9b4c6;
+  --titre:"Unbounded","Manrope",system-ui,sans-serif;
+  --ui:"Manrope",system-ui,sans-serif;
+  --retro-font:var(--titre);
+  --site-font:var(--ui);
+  --c1:#d2ff1f;--c2:#a9f5e1;--c3:#c7b2ff;--c4:#ffc6ef;--c5:#d2ff1f;
+  --retro-degrade:linear-gradient(90deg,#d2ff1f,#a9f5e1 45%,#c7b2ff);
+}
+html.site-radio body{font-family:var(--ui);color:var(--texte);background:var(--encre);-webkit-font-smoothing:antialiased}
+.site-radio :is(button,input,select,textarea){font-family:var(--ui)}
+
+/* ---------- Logo JACK RADIO ---------- */
+.site-radio .topbar{height:64px;gap:18px;background:#08080bd9;border-bottom:1px solid var(--trait)}
+.site-radio .brand,.site-radio footer .brand,.site-radio .footer-brand{
+  font:800 21px/1 var(--titre)!important;letter-spacing:-.03em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.32em}
+.site-radio .brand{background:var(--nacre);-webkit-background-clip:text;background-clip:text;color:transparent!important;background-size:200% 100%}
+.site-radio .brand span{background:none;-webkit-text-fill-color:var(--citron);color:var(--citron)!important;text-shadow:0 0 18px #d2ff1f55;font-weight:500;letter-spacing:.02em}
+.site-radio .topbar .brand .brand-mark{content:url("scenes/logo-icone.webp");height:32px;width:32px;margin-right:6px;filter:drop-shadow(0 0 10px #b896ff55)}
+.site-radio .topbar>p{font:600 11px/1 var(--ui)!important;letter-spacing:.16em;color:var(--doux)!important;background:none!important;-webkit-text-fill-color:currentColor}
+.site-radio .sound-toggle{border-radius:999px;background:var(--citron);border-color:var(--citron);color:var(--citron-ink);font:700 12px/1 var(--ui)!important;letter-spacing:.04em;padding:10px 16px}
+.site-radio .sound-toggle.playing{background:transparent;color:var(--citron)}
+
+/* ---------- Accueil (club) ---------- */
+.site-radio .jack-welcome>img:not(.club-crowd){content:url("scenes/logo-icone.webp");width:min(230px,52vw)!important;height:auto!important;max-height:none!important;object-fit:contain;filter:drop-shadow(0 18px 40px #000c) drop-shadow(0 0 30px #d2ff1f30)}
+.site-radio .welcome-logo{position:relative;z-index:3;margin:4px 0 34px;text-align:center;font:800 clamp(34px,5.2vw,64px)/.95 var(--titre);letter-spacing:-.04em;text-transform:uppercase}
+.site-radio .welcome-logo b{background:var(--nacre);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nacre 9s ease-in-out infinite alternate}
+.site-radio .welcome-logo span{display:block;font-weight:400;font-size:.56em;letter-spacing:.34em;margin-top:.12em;padding-left:.34em;color:var(--citron);text-shadow:0 0 26px #d2ff1f66}
+@keyframes nacre{to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.site-radio .welcome-logo b{animation:none}}
+.site-radio .welcome-caption p{font:600 12px/1.4 var(--ui)!important;letter-spacing:.22em;color:var(--doux)!important;background:none!important;-webkit-text-fill-color:currentColor}
+.site-radio #enterRadio{background:var(--citron);color:var(--citron-ink);font:700 15px/1 var(--ui);border-radius:999px;padding:14px 24px;box-shadow:0 10px 30px #d2ff1f33}
+.site-radio .club-motion{font:600 12px/1 var(--ui)}
+
+/* ---------- Titres ---------- */
+.site-radio :is(.stage h1,.station-heading h2){font:700 clamp(24px,2.5vw,34px)/1.05 var(--titre)!important;letter-spacing:-.03em!important;text-transform:none}
+.site-radio .stage h1 em{color:var(--citron);font-style:normal}
+.site-radio :is(.eyebrow,.station-count){font:600 11px/1 var(--ui)!important;letter-spacing:.18em!important;background:none!important;-webkit-text-fill-color:currentColor;color:var(--citron)!important}
+.site-radio .station-count{color:var(--doux)!important;margin-top:10px;display:inline-block}
+.site-radio .station-heading>p{font-size:14px;color:var(--doux)}
+
+/* le fantôme « JACK22 » derrière la roulette laisse la place aux décors pays */
+.site-radio .wheel-section .jack-backdrop{display:none!important}
+
+/* ---------- Filtres ---------- */
+.site-radio .country-tabs{gap:6px;margin:26px 0 16px}
+.site-radio .country-tabs button{border-radius:999px;border:1px solid var(--trait);background:var(--verre);backdrop-filter:blur(8px);color:var(--texte);font:600 13px/1 var(--ui)!important;letter-spacing:.01em;padding:9px 15px;text-transform:none}
+.site-radio .country-tabs button:hover{background:#ffffff14;border-color:#ffffff40;color:var(--texte)}
+.site-radio .country-tabs button.active{background:var(--citron)!important;border-color:var(--citron)!important;color:var(--citron-ink)!important;box-shadow:0 0 22px #d2ff1f40!important}
+.site-radio .discovery-tools :is(input,select,button),.site-radio .wheel-section :is(select,.fav-btn,.share-btn){border-radius:12px;font:500 14px/1.2 var(--ui)!important;background:var(--verre);border-color:var(--trait);color:var(--texte)}
+.site-radio .discovery-tools label{font:600 12px/1 var(--ui);color:var(--doux)}
+.site-radio .discovery-tools p,.site-radio .style-hint{color:var(--doux)!important;font-size:13px}
+
+/* ---------- Roulette ---------- */
+.site-radio .wheel-shell{zoom:.86}
+.site-radio .wheel-card{border-radius:18px;border-color:var(--trait);background:linear-gradient(150deg,#1b1a22e6,#0b0b10f0)}
+.site-radio .wheel-card.is-active{background:linear-gradient(150deg,color-mix(in srgb,var(--station) 14%,#16151c) ,#0b0b10f2);box-shadow:0 30px 60px #000a,0 0 0 1px color-mix(in srgb,var(--station) 70%,transparent)}
+.site-radio .wheel-card h3{font:700 clamp(17px,1.7vw,22px)/1.05 var(--titre)!important;letter-spacing:-.02em}
+.site-radio .wheel-card :is(.wheel-code,p){font:700 10px/1 var(--ui)!important;letter-spacing:.12em}
+.site-radio .wheel-arrow{border-color:#ffffff40;color:var(--texte);background:var(--verre);backdrop-filter:blur(8px)}
+.site-radio .wheel-arrow:hover{background:var(--citron);border-color:var(--citron);color:var(--citron-ink)}
+.site-radio .wheel-hint{font:600 11px/1 var(--ui)!important;letter-spacing:.2em;color:var(--doux)!important}
+.site-radio .wheel-hint:before,.site-radio .wheel-hint:after{background:var(--citron);box-shadow:none}
+
+/* ---------- Station choisie ---------- */
+.site-radio .selected-station{max-width:640px;border-radius:20px;border-color:var(--trait);background:#0b0b10d9;backdrop-filter:blur(12px);padding:14px 16px;gap:14px}
+.site-radio .selected-tag{border-radius:8px;background:var(--citron);color:var(--citron-ink);font:700 11px/1 var(--ui)}
+.site-radio .selected-station p{font:700 10px/1 var(--ui)!important;letter-spacing:.14em;color:var(--lilas)!important}
+.site-radio .selected-station h3{font:700 clamp(20px,2.4vw,28px)/1.05 var(--titre)!important;letter-spacing:-.03em;margin-top:5px}
+.site-radio .selected-station button{border-radius:999px;background:var(--citron);border-color:var(--citron);color:var(--citron-ink);font:700 13px/1 var(--ui)!important;letter-spacing:.02em;min-width:0;padding:12px 18px}
+.site-radio .playing .selected-station button{background:transparent;color:var(--citron)}
+.site-radio .availability{border-radius:14px;font:500 14px/1.4 var(--ui)}
+
+/* ---------- Lecteur en bas ---------- */
+.site-radio .player-dock{background:#09090ce6;backdrop-filter:blur(14px);border-top:1px solid var(--trait)}
+.site-radio .player-dock strong{font:700 14px/1.1 var(--titre)!important;letter-spacing:-.02em}
+.site-radio .player-dock small{color:var(--doux)!important}
+.site-radio #dockLogo{background:#d2ff1f1f;color:var(--citron);border-radius:12px}
+
+/* ---------- Pied de page ---------- */
+.site-radio footer{border-top:1px solid var(--trait)}
+.site-radio footer p{font:500 12px/1.6 var(--ui)!important;color:var(--doux)!important;letter-spacing:.04em}
+
+@media (max-width:760px){
+  .site-radio .topbar{height:56px}
+  .site-radio .brand{font-size:17px!important}
+  .site-radio .topbar .brand .brand-mark{height:21px}
+  .site-radio .country-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-22px;padding-right:22px}
+  .site-radio .country-tabs::-webkit-scrollbar{display:none}
+  .site-radio .country-tabs button{flex:none;font-size:12.5px!important;padding:8px 13px}
+  .site-radio .wheel-shell{zoom:.8}
+  .site-radio .selected-station{padding:12px}
+}
+
+/* Programme, Favoris, Partager : une seule ligne propre */
+.site-radio .program-control{color:var(--doux);font:500 13px/1 var(--ui);margin:14px auto 0}
+.site-radio .program-control select{border-radius:12px;background:var(--verre);border-color:var(--trait);color:var(--texte);font:600 13px/1 var(--ui)}
+.site-radio .station-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto 0}
+.site-radio .station-actions .favorite-radio{display:inline-flex;margin:0;border-radius:999px;background:var(--verre);border:1px solid var(--trait);color:var(--texte);font:600 13px/1 var(--ui);padding:10px 16px}
+.site-radio .station-actions .favorite-radio:hover{border-color:var(--citron);color:var(--citron)}
+.site-radio .discovery-tools p{color:var(--doux)!important}
+
+/* Badges illustrés des radios (V5) */
+.site-radio .wheel-badge{display:block;align-self:center;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 10px 18px #000a);transition:width .3s,height .3s}
+.site-radio .wheel-card.is-active .wheel-badge{width:168px;height:168px;filter:drop-shadow(0 14px 30px #000c)}
+.site-radio .wheel-card:after{display:none}
+.site-radio #dockLogo{padding:0;background:none;width:44px;height:44px;flex:none}
+.site-radio #dockLogo img{display:block;width:44px;height:44px;object-fit:contain}
+.site-radio .immersive-badge{background:none!important;box-shadow:none!important;border:0!important}
+.site-radio .immersive-badge-img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 40px #000c)}
+@media (max-width:760px){.site-radio .wheel-card.is-active .wheel-badge{width:150px;height:150px}.site-radio .wheel-badge{width:90px;height:90px}}
+.site-radio .club-speaker,.site-radio .club-levels{display:none}
