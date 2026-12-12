@@ -839,5 +839,131 @@
     METIERS, SPECIALITES, AUTOCAD, COURS_DEVIS, avancement, PRIX, itemPar, prixDe, prixEtat
   });
 
+  /* ---------- Habillage : repères pour la feuille habillage.css ---------- */
+  function decorer() {
+    const h = (location.hash || "#/").slice(2).split("/").filter(Boolean);
+    let vue = h[0] || "accueil";
+    if (h[0] === "metier") vue = h[2] === "module" ? (h[4] === "quiz" ? "quiz" : "module") : (h[2] || "metier");
+    app.dataset.vue = vue;
+    app.dataset.metier = h[0] === "metier" ? (h[1] || "") : "";
+    const score = app.querySelector(".score");
+    if (score) {
+      const p = score.nextElementSibling;
+      const ok = p && /^(Bravo|Examen réussi)/.test(p.textContent.trim());
+      score.closest(".carte").classList.toggle("reussi", ok);
+      score.closest(".carte").classList.toggle("rate", !ok);
+    }
+  }
+  /* Icônes du pack à la place des emojis (titres, boutons, tuiles) */
+  const ICONES = { "🪜": "parcours", "🏗️": "tp", "🧰": "outils", "📋": "quiz", "📚": "glossaire", "🎯": "examen",
+    "🎓": "attestation", "🔊": "son", "✍️": "quiz", "⛔": "danger", "📌": "retenir", "🦺": "terrain", "✅": "valide",
+    "🔎": "dangers", "📐": "autocad", "🖥️": "autocad", "💶": "prix", "🌍": "langues", "🤝": "equipe", "🧮": "outils",
+    "📖": "glossaire", "🏠": "maison", "🧱": "macon", "🔩": "beton-arme", "🚜": "tp", "💧": "eau", "🧾": "devis",
+    "📝": "devis", "⚠️": "danger" };
+  const A_RETIRER = ["🖨️", "⏹️", "❌", "🦫", "🚀", "👀", "🙋", "⬇️", "🖼️", "⌨️", "🔁"];
+  const EMOJI_DEBUT = /^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)\s*/u;
+  const img = (nom, cls) => { const i = document.createElement("img"); i.className = "ico " + (cls || ""); i.alt = ""; i.src = "images/v5/ico-" + nom + ".webp"; return i; };
+  /* Icônes propres à chaque module, calcul, check-list et catégorie de prix */
+  const MODS = {
+    "manoeuvre/securite": "epi", "manoeuvre/hauteur": "hauteur", "manoeuvre/manutention": "manutention", "manoeuvre/outils": "outils-elec",
+    "manoeuvre/materiaux": "materiaux", "manoeuvre/chantier-propre": "dechets",
+    "chef-equipe/plans": "plan", "chef-equipe/implantation": "implantation", "chef-equipe/gros-oeuvre": "gros-oeuvre", "chef-equipe/animer": "diriger",
+    "chef-equipe/quart-heure": "quart-heure", "chef-equipe/qualite": "qualite",
+    "chef-chantier/installation": "installation", "chef-chantier/planning": "planning", "chef-chantier/sps": "sps", "chef-chantier/reseaux": "reseaux",
+    "chef-chantier/appro": "appro", "chef-chantier/journal": "journal",
+    "conducteur/marche": "marche", "conducteur/budget": "budget", "conducteur/situations": "situations", "conducteur/reunions": "reunion",
+    "conducteur/reception": "reception", "conducteur/pilotage": "pilotage",
+    "maison/avant": "terrain", "maison/implantation": "chaises", "maison/fondations": "fondations", "maison/soubassement": "soubassement",
+    "maison/murs": "murs", "maison/planchers": "planchers", "maison/toiture": "toiture", "maison/menuiseries": "menuiseries",
+    "maison/reseaux-maison": "reseaux-maison", "maison/isolation": "isolation", "maison/finitions": "finitions", "maison/exterieurs": "exterieurs",
+    "maison/reception": "reception",
+    "macon/outils": "outils-macon", "macon/mortiers": "mortier", "macon/mur-blocs": "murs", "macon/materiaux": "briques", "macon/enduits": "enduits",
+    "macon/petits-ouvrages": "petits-ouvrages", "macon/renovation": "renovation",
+    "beton-arme/plan-ferraillage": "plan-ferraillage", "beton-arme/poser-armatures": "armatures", "beton-arme/banches": "banches",
+    "beton-arme/couler": "couler", "beton-arme/decoffrer": "decoffrer",
+    "tp/monde-tp": "monde-tp", "tp/engins": "engins", "tp/terrassement": "terrassement", "tp/canalisations": "canalisations",
+    "tp/chaussees": "chaussees", "tp/signalisation": "signalisation",
+    "eau/sources": "sources", "eau/puits": "puits", "eau/forage": "forage", "eau/assainissement": "assainissement",
+    "autocad/interface": "ico-autocad", "autocad/coordonnees": "coordonnees", "autocad/dessin-modif": "dessin", "autocad/calques": "calques",
+    "autocad/blocs": "blocs", "autocad/impression": "impression", "autocad/metres": "metres",
+    "devis/etapes": "etapes", "devis/metre": "metres", "devis/chiffrer": "chiffrer", "devis/mentions": "mentions", "devis/tva-paiement": "tva", "devis/envoyer": "envoyer",
+    "calc/beton": "mortier", "calc/surfaces": "surfaces", "calc/pente": "pente", "calc/escalier": "planchers", "calc/duree": "quart-heure", "calc/equerre": "equerrage",
+    "liste/journal": "journal", "liste/reunion": "reunion", "liste/accueil": "accueil", "liste/quart-heure": "quart-heure",
+    "liste/avant-coulage": "couler", "liste/reception": "reception" };
+  const PRIX_CAT = { "🚜": "ico-tp", "🏗️": "gros-oeuvre", "🏠": "toiture", "🧱": "isolation", "🎨": "finitions", "🔌": "reseaux-maison", "🧰": "demolition" };
+  const AUTRES = { "🧭": "pilotage", "📄": "mentions", "⛑️": "epi", "🗣️": "diriger", "💪": "manutention", "👷": "diriger" };
+  const SCENES = { "🏗️": "hauteur", "🚜": "terrassement", "🔌": "reseaux-maison" };
+  const srcMod = (f) => f.startsWith("ico-") ? "images/v5/" + f + ".webp" : "images/v5/mod/mod-" + f + ".webp";
+  const imgMod = (f, cls) => { const i = document.createElement("img"); i.className = "ico " + (cls || ""); i.alt = ""; i.src = srcMod(f); return i; };
+  function remplacerEmoji(el, fichier, cls) { // remplace l'emoji de tête d'un élément par l'icône donnée
+    if (!fichier || el.querySelector("img.ico")) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n = w.nextNode();
+    while (n && !n.nodeValue.trim()) n = w.nextNode();
+    if (!n) return;
+    const m = n.nodeValue.match(EMOJI_DEBUT);
+    if (!m) return;
+    n.nodeValue = n.nodeValue.slice(m[0].length);
+    n.parentNode.insertBefore(imgMod(fichier, cls), n);
+  }
+  function iconiserModules() {
+    app.querySelectorAll('a.module[href*="/module/"] .num').forEach((el) => {
+      const k = el.parentNode.getAttribute("href").split("/");
+      const f = MODS[k[2] + "/" + k[4]];
+      if (f && !el.querySelector("img")) { el.textContent = ""; el.appendChild(imgMod(f, "ico-mod")); el.classList.add("a-icone"); }
+    });
+    app.querySelectorAll('a.tuile[href^="#/outils/"] span.emoji').forEach((el) => {
+      const k = el.parentNode.getAttribute("href").split("/");
+      const f = MODS[k[2] + "/" + k[3]];
+      if (f && !el.querySelector("img")) { el.textContent = ""; el.appendChild(imgMod(f, "ico-grand")); el.classList.add("a-icone"); }
+    });
+    if (app.dataset.vue === "dangers") app.querySelectorAll(".tuile span.emoji").forEach((el) => {
+      const t = el.textContent.trim(), f = SCENES[t] || SCENES[t.replace(/\uFE0F/g, "")];
+      if (f && !el.querySelector("img")) { el.textContent = ""; el.appendChild(imgMod(f, "ico-grand")); el.classList.add("a-icone"); }
+    });
+    if (app.dataset.vue === "lexique") app.querySelectorAll('[data-dire^="epi:"], [data-dire^="mat:"]').forEach((b) => {
+      const td = b.closest("tr").querySelector("td");
+      if (!td || td.querySelector("img")) return;
+      const [c, k] = b.dataset.dire.split(":");
+      const i = document.createElement("img"); i.className = "ico ico-lex"; i.alt = ""; i.src = `images/v5/lex/${c}-${k}.webp`;
+      td.prepend(i);
+    });
+    const h = (location.hash || "#/").slice(2).split("/").filter(Boolean);
+    const titre = app.querySelector("h1");
+    if (titre) {
+      if (h[0] === "metier" && h[2] === "module") remplacerEmoji(titre, MODS[h[1] + "/" + h[3]], "ico-titre");
+      if (h[0] === "outils" && h[2]) remplacerEmoji(titre, MODS[(h[1] === "calc" ? "calc/" : "liste/") + h[2]], "ico-titre");
+    }
+    if (h[0] === "prix") app.querySelectorAll(".carte > h3").forEach((t) => {
+      const m = t.textContent.trim().match(EMOJI_DEBUT);
+      if (m) remplacerEmoji(t, PRIX_CAT[m[1]] || PRIX_CAT[m[1].replace(/\uFE0F/g, "")]);
+    });
+  }
+  function iconiser() {
+    iconiserModules();
+    app.querySelectorAll(app.dataset.vue === "dangers" ? ".hero > span[style]" : ".tuile span.emoji, .hero > span[style]").forEach((el) => {
+      const t = el.textContent.trim().replace(/\uFE0F/g, "");
+      const nom = ICONES[t] || ICONES[t + "\uFE0F"];
+      if (el.closest(".hero-metier") && ["manoeuvre", "chef-equipe", "chef-chantier", "conducteur"].includes(app.dataset.metier)) return; // David du métier
+      if (nom && !el.querySelector("img")) { el.textContent = ""; el.appendChild(img(nom, "ico-grand")); el.classList.add("a-icone"); }
+    });
+    app.querySelectorAll("h1, h2, h3, .btn, .etat, .onglets a, .onglet-btn, .encadre b").forEach((el) => {
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let n = w.nextNode();
+      while (n && !n.nodeValue.trim()) n = w.nextNode();
+      if (!n) return;
+      const m = n.nodeValue.match(EMOJI_DEBUT);
+      if (!m) return;
+      const e = m[1], nom = ICONES[e] || ICONES[e.replace(/\uFE0F/g, "")];
+      const mod = AUTRES[e] || AUTRES[e.replace(/\uFE0F/g, "")];
+      if (nom) { n.nodeValue = n.nodeValue.slice(m[0].length); n.parentNode.insertBefore(img(nom), n); }
+      else if (mod) { n.nodeValue = n.nodeValue.slice(m[0].length); n.parentNode.insertBefore(imgMod(mod), n); }
+      else if (A_RETIRER.includes(e) || A_RETIRER.includes(e + "\uFE0F")) n.nodeValue = n.nodeValue.slice(m[0].length);
+    });
+  }
+  let prevu = false;
+  new MutationObserver(() => { if (prevu) return; prevu = true; requestAnimationFrame(() => { prevu = false; decorer(); iconiser(); }); })
+    .observe(app, { childList: true, subtree: true });
+
   route();
 })();
