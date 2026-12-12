@@ -711,9 +711,15 @@ h2.section small { color: #4a2a08; }
 .etape[data-etape="quiz"]::after { background-image: url("images/v4/ico-quiz.webp"); }
 .etape[data-etape="test"]::after { background-image: url("images/v4/ico-trophee.webp"); }
 
-/* Retour : petite maison */
-.retour { display: inline-flex; align-items: center; gap: 6px; }
-.retour::before { content: ""; width: 22px; height: 22px; background: url("images/v4/ico-accueil.webp") center / contain no-repeat; }
+/* Retour : une petite flèche dans une pastille, sur tous les écrans */
+.retour { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
+.retour::before {
+  content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--jaune, #ffc83d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d2b12' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / 17px no-repeat;
+  box-shadow: 0 3px 10px #0005; transition: transform .15s;
+}
+.retour:hover::before { transform: translateX(-3px); }
+@media (prefers-reduced-motion: reduce) { .retour::before { transition: none; } }
 
 /* Feuilles qui pendent dans les coins, sous la barre du haut */
 .topbar::before, .topbar::after {
