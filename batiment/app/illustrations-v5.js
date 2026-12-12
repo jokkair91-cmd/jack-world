@@ -156,7 +156,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function rendre(id, d) {
     const lignes = d.e.map(([, cibles, x, y]) => (cibles || []).map(([tx, ty]) =>
-      `<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="7"/>`).join("")).join("");
+      `<line class="fond" x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="7"/>`).join("")).join("");
     const etiquettes = d.e.map(([t, , x, y, a]) =>
       `<span class="etq etq-${a}" style="left:${(x / d.w * 100).toFixed(2)}%;top:${(y / d.h * 100).toFixed(2)}%">${esc(t)}</span>`).join("");
     // Sur téléphone : pastilles numérotées sur le dessin + légende dessous (les étiquettes seraient trop serrées)
