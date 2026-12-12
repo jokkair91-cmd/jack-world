@@ -44,7 +44,7 @@ const L = () => LANGUES[etat.langue];
 
 function afficherStats() {
   const n = etat.langue ? `<span class="pastille">${NIVEAUX[niveauChoisi()].emoji} ${NIVEAUX[niveauChoisi()].nom}</span>` : "";
-  statsEl.innerHTML = `<span title="Série de jours">🔥 ${etat.serie}</span><span title="Points d'expérience">⭐ ${etat.xp}</span>${n}`;
+  statsEl.innerHTML = `<span class="stat-serie" title="Série de jours">${etat.serie}</span><span class="stat-xp" title="Points d'expérience">${etat.xp}</span>${n}`;
   // Drapeau de la langue en cours, à côté du logo
   const marque = document.getElementById("country-brand");
   if (marque) {
@@ -207,6 +207,10 @@ function aideSon(langue = etat.langue) {
 }
 const Reconnaissance = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+// Icônes des thèmes (pack Jack explorateur) : un emoji → une image, l'emoji reste si l'image manque
+const ICONES_THEMES = {"👋": "bonjour", "🙋": "presenter", "🔢": "chiffres", "👨\u200d👩\u200d👧": "famille", "☕": "cafe", "✈️": "voyage", "🌦️": "meteo", "🛍️": "shopping", "🩺": "sante", "🎸": "loisirs", "💭": "emotions", "💬": "quotidien", "💼": "travail", "📈": "vie-pro", "🧑\u200d💼": "reunions", "📊": "negocier", "✉️": "mails", "📞": "telephone", "🏢": "entreprise", "🧭": "leadership", "🎯": "objectifs", "📰": "medias", "📱": "techno", "🌍": "environnement", "🗣️": "debattre", "🦺": "chantier", "🏗️": "diriger-chantier", "🔗": "connecteurs", "🎭": "expressions", "🎚️": "registres", "⚠️": "pieges", "🧩": "verbes-pro", "🔀": "homophones", "✒️": "accents", "📝": "orthographe", "⚧️": "genre", "🧮": "tout", "👯": "paronymes", "🚫": "pleonasmes", "🇫🇷": "anglicismes", "🎩": "soutenu", "🪤": "grands-pieges", "🧱": "nom-verbe"};
+const iconeTheme = (t) => ICONES_THEMES[t.emoji] ? `<img class="ic-theme" src="images/v4/themes/theme-${ICONES_THEMES[t.emoji]}.webp" alt="">` : t.emoji;
+
 // ================= Navigation =================
 let vue = { nom: "accueil" };
 function aller(v) {
@@ -302,8 +306,8 @@ function vueHub() {
     <div class="rangee" style="justify-content:space-between">
       <button class="retour" id="changer">← Changer de langue</button>
       <span class="rangee">
-        <button class="lien-son" id="explic-voix" aria-pressed="${explicVoix()}">${explicVoix() ? "🗣️ Explications à voix haute : oui" : "🤫 Explications à voix haute : non"}</button>
-        <button class="lien-son" id="pas-de-son">${voixPour(etat.langue) ? "🔊 Tester le son" : "🔇 Pas de son ?"}</button>
+        <button class="lien-son" id="explic-voix" aria-pressed="${explicVoix()}">${explicVoix() ? "Explications à voix haute : oui" : "Explications à voix haute : non"}</button>
+        <button class="lien-son" id="pas-de-son">${voixPour(etat.langue) ? "Tester le son" : "Pas de son ?"}</button>
       </span>
     </div>
     <div class="titre-jack">
@@ -338,7 +342,7 @@ function vueHub() {
     </div>
 
     <nav class="etapes" aria-label="Étapes du niveau">
-      ${[["cours", "①", "📖 Cours", "Lire et comprendre"], ["quiz", "②", "✅ Quiz", "S'entraîner"], ["test", "③", "🎓 Test", n < NIVEAUX.length - 1 ? `Passer en ${NIVEAUX[n + 1].nom}` : "Diplôme final"]]
+      ${[["cours", "①", "Cours", "Lire et comprendre"], ["quiz", "②", "Quiz", "S'entraîner"], ["test", "③", "Test", n < NIVEAUX.length - 1 ? `Passer en ${NIVEAUX[n + 1].nom}` : "Diplôme final"]]
         .map(([id, num, nom, sous]) => `
         <button class="etape ${etape === id ? "actif" : ""}" data-etape="${id}" aria-pressed="${etape === id}">
           <span class="etape-num">${num}</span><span><b>${nom}</b><br><small>${sous}</small></span>
@@ -393,7 +397,7 @@ function etapeCours(n, max, { themes, lecons, nbVerbes, nbIrr, tempsDispo }) {
     <div class="grid grid-2">
       ${themes.map((t) => `
         <button class="tile" data-theme="${t.id}" data-onglet="lecon">
-          <span class="big">${t.emoji}</span>
+          <span class="big">${iconeTheme(t)}</span>
           <span class="titre">${t.titre}</span>
           <span class="sous">${t.mots.length} mots et expressions à lire</span>
           ${fait(cleTheme(t)).lecon ? `<span class="pastille ok">📖 lue</span>` : ""}
@@ -434,7 +438,7 @@ function etapeQuiz(n, max, { themes, lecons }) {
         const dues = cartesDues(t);
         return `
         <button class="tile" data-theme="${t.id}" data-onglet="quiz">
-          <span class="big">${t.emoji}</span>
+          <span class="big">${iconeTheme(t)}</span>
           <span class="titre">${t.titre}</span>
           <span class="sous">Quiz, cartes (${dues} à revoir), parler${t.dialogue ? ", dialogue" : ""}</span>
           ${barre(progressionTheme(t))}
@@ -582,11 +586,11 @@ const MSG_DEFAUT = ["Excellent ! Jack est fier de toi.", "Pas mal du tout ! Enco
 // ================= Thème de vocabulaire =================
 function vueTheme() {
   const t = C().themes.find((x) => x.id === vue.theme);
-  const onglets = [["lecon", "📖 Fiche à lire"], ["quiz", "✅ Quiz"], ["cartes", "🃏 Cartes"], ["parler", "🎤 Parler"]];
-  if (t.dialogue) onglets.push(["blabla", "💬 Blabla avec Jack"]);
+  const onglets = [["lecon", "Fiche à lire"], ["quiz", "Quiz"], ["cartes", "Cartes"], ["parler", "Parler"]];
+  if (t.dialogue) onglets.push(["blabla", "Blabla avec Jack"]);
   app.innerHTML = `
     ${boutonRetour(`← ${L().nom} · ${NIVEAUX[t.niveau].nom}`)}
-    <h1>${t.emoji} ${t.titre}</h1>
+    <h1 class="titre-theme">${iconeTheme(t)} ${t.titre}</h1>
     <nav class="onglets">
       ${onglets.map(([id, nom]) => `<button class="onglet ${vue.onglet === id ? "actif" : ""}" data-onglet="${id}">${nom}</button>`).join("")}
     </nav>
@@ -603,7 +607,7 @@ function ongletLecon(zone, t) {
     <div class="card">
       <div class="rangee" style="justify-content:space-between; margin-bottom:6px">
         <p class="muted" style="margin:0">Écoute chaque mot 🔊 et répète-le à voix haute.</p>
-        <span class="rangee"><button class="lien-son" id="toute-lecon">🔊 Écouter toute la leçon</button><button class="lien-son" id="pas-de-son">Pas de son ?</button></span>
+        <span class="rangee"><button class="lien-son" id="toute-lecon">Écouter toute la leçon</button><button class="lien-son" id="pas-de-son">Pas de son ?</button></span>
       </div>
       ${t.mots.map(([fr, cible], i) => `
         <div class="mot">
@@ -912,7 +916,7 @@ function vueGrammaire() {
     <h1>${g.titre}</h1>
     <article class="cours">
       <div class="card objectif">🎯 <b>Dans ce cours :</b> ${echap(regleDe(g))}
-        <div class="rangee" style="margin-top:10px"><button class="lien-son" id="expliquer">🔊 Écouter le cours (facultatif)</button></div>
+        <div class="rangee" style="margin-top:10px"><button class="lien-son" id="expliquer">Écouter le cours (facultatif)</button></div>
       </div>
 
       <h2 class="section">📖 La règle</h2>
@@ -974,7 +978,7 @@ function vueQuizGrammaire() {
     ${boutonRetour(`← ${L().nom} · ${NIVEAUX[g.niveau].nom}`)}
     <p class="muted" style="margin:0">✅ Quiz · ${NIVEAUX[g.niveau].nom}</p>
     <h1>${g.titre}</h1>
-    <div class="rangee" style="margin-bottom:10px"><button class="lien-son" id="relire">📖 Relire le cours</button></div>
+    <div class="rangee" style="margin-bottom:10px"><button class="lien-son" id="relire">Relire le cours</button></div>
     <section id="zone"></section>`;
   brancherRetour();
   document.getElementById("relire").onclick = () => aller({ nom: "grammaire", id: g.id });
@@ -1293,7 +1297,7 @@ function vueParcours() {
 function frise(vise, max) {
   return `<div class="frise">${NIVEAUX.map((niv, i) => {
     const fin = (PARCOURS_SEMAINES[i + 1] || PARCOURS_TOTAL + 1) - 1;
-    return `<div class="${i < max ? "fait" : ""} ${i === vise ? "ici" : ""}">${niv.emoji} ${niv.nom}<br><small class="muted">sem. ${PARCOURS_SEMAINES[i]}–${fin}</small></div>`;
+    return `<div class="${i < max ? "fait" : ""} ${i === vise ? "ici" : ""} ${i > max ? "verrou" : ""}" data-niveau="${i}"><span class="niv-emoji" aria-hidden="true">${niv.emoji}</span>${niv.nom}<br><small class="muted">sem. ${PARCOURS_SEMAINES[i]}–${fin}</small></div>`;
   }).join("")}</div>`;
 }
 
@@ -1320,7 +1324,7 @@ function vueRevision() {
     const { t, i } = file[k];
     const [fr, cible] = t.mots[i];
     zone.innerHTML = `
-      <p class="muted">Carte ${k + 1} / ${file.length} · ${t.emoji} ${echap(t.titre)}</p>
+      <p class="muted">Carte ${k + 1} / ${file.length} · ${iconeTheme(t)} ${echap(t.titre)}</p>
       <div class="card flashcard" id="carte" role="button" tabindex="0">
         ${retournee ? `<span>${echap(fr)}</span><span class="indice">${echap(cible)}</span>` : `<span>${echap(cible)}</span><span class="indice">Tu sais ce que ça veut dire ?</span>`}
       </div>
@@ -1348,6 +1352,32 @@ function vueRevision() {
   }
   montrer();
 }
+
+
+// ================= Finition visuelle (V4) =================
+// Les titres, boutons et étiquettes n'affichent plus d'emoji en tête : les icônes du pack les remplacent (habillage.css).
+// Ne touche qu'à l'affichage : aucun texte de cours, aucune réponse, aucun calcul n'est modifié.
+const EMOJI_DEBUT = /^\s*(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2}|[①②③])(?:\uFE0F|\u200D\p{Extended_Pictographic})*\s*)+/u;
+const A_NETTOYER = "h1, h2, h3, .btn, .lien-son, .retour, .conseil, .intro-niveau b, .pastille";
+function nettoyerEmojis(racine) {
+  racine.querySelectorAll(A_NETTOYER).forEach((el) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement.closest(".badge-pays") || !n.nodeValue.trim() ? NodeFilter.FILTER_SKIP : NodeFilter.FILTER_ACCEPT),
+    });
+    const t = w.nextNode();
+    if (t && EMOJI_DEBUT.test(t.nodeValue)) { const reste = t.nodeValue.replace(EMOJI_DEBUT, ""); if (reste.trim() || el.textContent.trim() !== t.nodeValue.trim()) t.nodeValue = reste; }
+    if (el.classList.contains("retour") && t) t.nodeValue = t.nodeValue.replace(/^←\s*/, "");
+  });
+}
+let decorPrevu = false;
+function decorer() {
+  decorPrevu = false;
+  app.dataset.vue = etat.langue ? vue.nom : "accueil";
+  nettoyerEmojis(app);
+  nettoyerEmojis(statsEl);
+}
+new MutationObserver(() => { if (!decorPrevu) { decorPrevu = true; requestAnimationFrame(decorer); } })
+  .observe(document.body, { childList: true, subtree: true, characterData: false });
 
 // ================= Démarrage =================
 aller(etat.langue ? { nom: "hub" } : { nom: "accueil" });

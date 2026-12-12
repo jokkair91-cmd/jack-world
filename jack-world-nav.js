@@ -10,6 +10,8 @@
   const current = relative.startsWith('newduc/') ? 'nd' : relative.startsWith('studio/') ? 'studio' : relative.startsWith('j-dj/') ? 'dj' : relative.startsWith('radio/') ? 'radio' : relative.startsWith('blabla/') ? 'blabla' : relative.startsWith('fusion/') ? 'fusion' : relative.startsWith('finance/') ? 'finance' : relative.startsWith('bours/') ? 'bours' : relative.startsWith('batiment/') ? 'batiment' : relative.startsWith('ia/') ? 'ia' : relative.startsWith('jeu/') ? 'jeu' : relative.startsWith('sport/') ? 'sport' : 'home';
   // Pages d'appli : les sites s'ouvrent dans un nouvel onglet pour ne pas fermer l'appli
   const preserve = /^(studio\/studio\/|j-dj\/console\.html|radio\/studio\.html|blabla\/app\/|fusion\/app\/|finance\/app\/|bours\/app\/|batiment\/app\/|ia\/app\/|jeu\/app\/|jeu\/retro\/|sport\/app\/)/.test(relative);
+  // Dans les applis : pas de languette, elle n'apparaît que sur les sites.
+  if (preserve) return;
   // Pour ajouter un projet (Jack Bourse…) : une ligne [id, nom, site, logo], + son dossier dans « current » et « preserve »
   const destinations = [
     ['home','Accueil Jack World','index.html','jack-world-logo.svg'],
