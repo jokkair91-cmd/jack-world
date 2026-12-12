@@ -60,3 +60,11 @@ Chaque projet a sa propre icône (onglet du navigateur et écran d'accueil du t�
 ## Mise en ligne
 
 Site statique, sans serveur : GitHub Pages, branche `main`, dossier racine.
+
+## Taille sur téléphone (9 déc. 2026)
+
+Juste après la balise `viewport` de chaque page, un petit script `/*jack-mobile*/` règle l'affichage **sur téléphone seulement** (rien ne change sur ordinateur ni sur tablette) :
+- applis normales : tout environ 20 % plus petit, en vertical comme en horizontal ;
+- grosses applis (`BIG=1` : JACK22 Studio, console J-DJ, Jack Fusion) : en horizontal, l'appli s'affiche sur 1180 px de large pour tout voir d'un coup ; en vertical, un écran « Tourne ton téléphone » s'affiche (bouton « Continuer quand même »).
+
+À garder quand on recopie une appli depuis le Bureau (y compris dans `sources/studio/page.html` et `sources/j-dj/page.html`).
