@@ -179,3 +179,7 @@ h2 em{color:#fff}
 /* Logo et titre (13/12) : Jack en vert, Blabla en bleu roi */
 .logo{color:#3ddc84} .logo b{color:#3b82f6}
 h1 em{color:#3b82f6}
+
+/* Titres (13/12) : texte en bleu, mots mis en avant en vert */
+h1,h2{color:#4f8ff7}
+h1 em,h2 em{color:#3ddc84}

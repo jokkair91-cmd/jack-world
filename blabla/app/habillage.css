@@ -974,3 +974,8 @@ h1 em, .accueil-jungle h1 b, .accueil-jungle h1 span { color: #5ac8fa; }
 .logo { color: #3ddc84; }
 .logo b { color: #3b82f6; }
 .accueil-jungle h1 span { color: #3ddc84; }
+
+/* Titres (13/12) : texte en bleu, Jack en vert */
+h1, h2:not(.section) { color: #4f8ff7; }
+.accueil-jungle h1 span, h1 em { color: #3ddc84; }
+#app h1:not(.x) { color: #4f8ff7; } #app h1 span, #app h1 em { color: #3ddc84; }
