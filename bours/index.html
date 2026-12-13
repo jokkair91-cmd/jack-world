@@ -8,110 +8,111 @@
   <meta name="theme-color" content="#06110d">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="app/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="app/styles.css">
-  <link rel="stylesheet" href="../retro.css">
-  <link rel="stylesheet" href="app/habillage.css">
-  <link rel="stylesheet" href="site-v5.css">
-  <script>
-    try { var t = (JSON.parse(localStorage.getItem("jackbours-progression-v1")) || {}).reglages; t = t && t.theme;
-      document.documentElement.dataset.theme = (t === "clair" || (t === "auto" && matchMedia("(prefers-color-scheme: light)").matches)) ? "light" : "dark";
-    } catch (e) { document.documentElement.dataset.theme = "dark"; }
-  </script>
+  <link rel="preload" href="app/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="salle.css">
 </head>
-<body class="vitrine">
-  <header class="v-haut">
-    <a class="logo-lien" href="index.html" aria-label="Jack Bours, accueil"><img src="app/images/logo-jack.webp" alt="" class="logo-v5" width="720" height="720"><span class="marque"><b>JACK</b> <i>BOURS</i></span></a>
-    <nav aria-label="Sur cette page"><a href="#apprendre">Apprendre</a><a href="#simulateur">Simulateur</a><a href="#crypto">Crypto</a><a href="#jackworld">Jack World</a></nav>
-    <a class="btn principal" href="app/index.html">Ouvrir l'appli</a>
-  </header>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="index.html" aria-label="Jack Bours, accueil"><img src="app/images/logo-jack.webp" alt="" width="44" height="44"><span>JACK <b>BO</b><i>URS</i></span></a>
+    <nav aria-label="Navigation principale"><a href="#apprendre">Apprendre</a><a href="#simulateur">Simulateur</a><a href="#cote">La cote</a><a href="#jack-world">Jack World</a></nav>
+    <a class="bouton petit" href="app/index.html">Ouvrir l'appli</a>
+  </div>
+  <div class="ticker" aria-label="Bandeau des cours (marché fictif)"><div class="ticker-piste"></div></div>
+</header>
 
-  <main>
-  <section class="v5-hero">
-    <img class="v5-hero-fond" src="app/images/fond-pc.webp" alt="" width="1175" height="663">
-    <div class="v5-wrap v5-hero-grille">
+<main id="contenu" tabindex="-1">
+  <section class="hero" aria-labelledby="titre">
+    <div class="wrap">
       <div>
-        <p class="eyebrow">La Bourse et la crypto, pour de faux</p>
-        <h1>Apprends à investir avec Léon, sans risquer un centime.</h1>
-        <p class="v5-lead">Des leçons courtes, des quiz, des cartes mémoire et un vrai simulateur avec 10 000 € fictifs. Léon le caméléon t'accompagne : il devient vert quand le marché monte, et rouge quand il baisse.</p>
-        <div class="v5-actions"><a class="btn principal" href="app/index.html#/apprendre">Commencer la première leçon</a><a class="btn" href="app/index.html#/simulateur">Essayer le simulateur</a></div>
-        <ul class="v5-chiffres"><li><b>58</b><span>leçons</span></li><li><b>8</b><span>niveaux</span></li><li><b>12</b><span>cryptos</span></li><li><b>16</b><span>missions</span></li></ul>
+        <img class="logo-titre" src="app/images/logo-titre.webp" alt="" width="900" height="640">
+        <h1 id="titre">Apprends à investir avec Léon, <span>sans risquer un centime.</span></h1>
+        <p class="chapo">Des leçons courtes, des quiz, des cartes mémoire et un vrai simulateur avec 10 000 € fictifs. Léon le caméléon t'accompagne : il devient vert quand le marché monte, et rouge quand il baisse.</p>
+        <div class="actions"><a class="bouton" href="app/index.html#/apprendre">Commencer la première leçon</a><a class="bouton contour" href="app/index.html#/simulateur">Essayer le simulateur</a></div>
+        <div class="compteurs"><div><b>58</b><span>leçons</span></div><div><b>8</b><span>niveaux</span></div><div><b>12</b><span>cryptos</span></div><div><b>16</b><span>missions</span></div></div>
       </div>
-      <img class="v5-hero-logo" src="app/images/logo-titre.webp" alt="Jack Bours : Léon le caméléon assis sur un livre de graphiques" width="900" height="640">
+      <div class="poste" data-sym="ARA">
+          <div class="barre-fenetre"><i></i><i></i><i></i><span>Le poste de Léon</span><span class="direct">DIRECT</span></div>
+          <div class="cotation-tete"><img src="app/images/societes/ARA.webp" alt=""><b>Ara Tech</b><span class="px"></span><span class="var"></span></div>
+          <canvas aria-label="Graphique en bougies de Ara Tech, qui avance tout seul (marché fictif)"></canvas>
+          <img class="leon leon-h" src="app/images/jack/jack-hausse.webp" alt="" width="388" height="417"><img class="leon leon-b cache" src="app/images/jack/jack-baisse.webp" alt="" width="407" height="392"><p class="bulle" aria-live="polite"></p>
+        </div>
     </div>
   </section>
 
-  <section class="v5-section" id="apprendre">
-    <div class="v5-wrap">
-      <div class="v5-tete"><p class="eyebrow">Apprendre</p><h2>De « c'est quoi une action ? » jusqu'au ratio de Sharpe.</h2><p>Chaque niveau se débloque en réussissant son test de passage. Une médaille par niveau, du bronze à la couronne.</p></div>
-      <ol class="v5-niveaux"><li><img src="app/images/niveaux/n1.webp" alt="" width="256" height="256" loading="lazy"><b>Débutant</b><span>Les bases de la Bourse</span><small>5 leçons</small></li><li><img src="app/images/niveaux/n2.webp" alt="" width="256" height="256" loading="lazy"><b>Initié</b><span>Lire un graphique</span><small>5 leçons</small></li><li><img src="app/images/niveaux/n3.webp" alt="" width="256" height="256" loading="lazy"><b>Confirmé</b><span>Ordres et gestion du risque</span><small>5 leçons</small></li><li><img src="app/images/niveaux/n4.webp" alt="" width="256" height="256" loading="lazy"><b>Avancé</b><span>Analyser une entreprise</span><small>5 leçons</small></li><li><img src="app/images/niveaux/n5.webp" alt="" width="256" height="256" loading="lazy"><b>Expert</b><span>Psychologie, crises et fiscalité</span><small>5 leçons</small></li><li><img src="app/images/niveaux/n6.webp" alt="" width="256" height="256" loading="lazy"><b>Maître</b><span>Crypto, placements et autres marchés</span><small>10 leçons</small></li><li><img src="app/images/niveaux/n7.webp" alt="" width="256" height="256" loading="lazy"><b>Crypto Pro</b><span>Tout comprendre de la crypto</span><small>10 leçons</small></li><li><img src="app/images/niveaux/n8.webp" alt="" width="256" height="256" loading="lazy"><b>Légende</b><span>La Bourse comme les pros</span><small>10 leçons</small></li><li><img src="app/images/niveaux/jw.webp" alt="" width="256" height="256" loading="lazy"><b>Jack World</b><span>Le groupe NEW DUC en Bourse (pour de faux)</span><small>3 leçons · bonus</small></li></ol>
-      <div class="v5-trois">
-        <div><img src="app/images/jack/jack-lit.webp" alt="" width="379" height="418" loading="lazy"><h3>Léon t'explique</h3><p>Il lit les leçons à voix haute et t'explique chaque erreur dans les quiz.</p></div>
-        <div><img src="app/images/jack/jack-reflechit.webp" alt="" width="433" height="415" loading="lazy"><h3>Les cartes mémoire</h3><p>Le vocabulaire revient au bon moment (1, 3, 7, 15, 30 jours) pour ne plus l'oublier.</p></div>
-        <div><img src="app/images/jack/jack-trophee.webp" alt="" width="419" height="419" loading="lazy"><h3>16 missions</h3><p>Premier achat, stop-loss, survivre à un krach, battre l'indice : la théorie passe à la pratique.</p></div>
+  <section class="section grille-fond" id="apprendre" aria-labelledby="t-apprendre">
+    <div class="wrap">
+      <div class="titre"><p class="ligne-cmd">&gt; apprendre</p><h2 id="t-apprendre">De « c'est quoi une action ? » jusqu'au ratio de Sharpe.</h2><p>Chaque niveau se débloque en réussissant son test de passage. Une médaille par niveau, du bronze à la couronne : ton cours monte palier après palier.</p></div>
+      <div class="echelle-zone">
+        <ol class="echelle"><li class="palier" style="--prog:12.5%"><span class="cours">N1</span><img src="app/images/niveaux/n1.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Débutant</h3><p>Les bases de la Bourse</p></div><span class="fleche">+5 leçons</span></li><li class="palier" style="--prog:25.0%"><span class="cours">N2</span><img src="app/images/niveaux/n2.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Initié</h3><p>Lire un graphique</p></div><span class="fleche">+5 leçons</span></li><li class="palier" style="--prog:37.5%"><span class="cours">N3</span><img src="app/images/niveaux/n3.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Confirmé</h3><p>Ordres et gestion du risque</p></div><span class="fleche">+5 leçons</span></li><li class="palier" style="--prog:50.0%"><span class="cours">N4</span><img src="app/images/niveaux/n4.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Avancé</h3><p>Analyser une entreprise</p></div><span class="fleche">+5 leçons</span></li><li class="palier" style="--prog:62.5%"><span class="cours">N5</span><img src="app/images/niveaux/n5.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Expert</h3><p>Psychologie, crises et fiscalité</p></div><span class="fleche">+5 leçons</span></li><li class="palier" style="--prog:75.0%"><span class="cours">N6</span><img src="app/images/niveaux/n6.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Maître</h3><p>Crypto, placements et autres marchés</p></div><span class="fleche">+10 leçons</span></li><li class="palier" style="--prog:87.5%"><span class="cours">N7</span><img src="app/images/niveaux/n7.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Crypto Pro</h3><p>Tout comprendre de la crypto</p></div><span class="fleche">+10 leçons</span></li><li class="palier" style="--prog:100.0%"><span class="cours">N8</span><img src="app/images/niveaux/n8.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Légende</h3><p>La Bourse comme les pros</p></div><span class="fleche">+10 leçons</span></li><li class="palier bonus" style="--prog:100%"><span class="cours">Bonus</span><img src="app/images/niveaux/jw.webp" alt="" width="256" height="256" loading="lazy"><div><h3>Jack World</h3><p>Le groupe NEW DUC en Bourse (pour de faux)</p></div><span class="fleche">+3 leçons</span></li></ol>
+        <aside class="jauge" aria-labelledby="t-statut">
+          <h3 id="t-statut">Ton statut</h3>
+          <p>Dans le simulateur, tu pars avec 10 000 €. Selon tes choix, tu peux finir ruiné… ou millionnaire.</p>
+          <ol><li class="b" style="--a:0.5"><span>Ruiné</span><small>moins de 100 €</small></li><li class="b" style="--a:0.34"><span>Presque ruiné</span><small>moins de 2 500 €</small></li><li class="b" style="--a:0.2"><span>En perte</span><small>moins de 10 000 €</small></li><li class="n" style="--a:0"><span>À l’équilibre</span><small>10 000 €</small></li><li class="h" style="--a:0.18"><span>En gain</span><small>moins de 20 000 €</small></li><li class="h" style="--a:0.3"><span>Riche</span><small>moins de 100 000 €</small></li><li class="h" style="--a:0.42"><span>Très riche</span><small>moins de 1 million</small></li><li class="h" style="--a:0.6"><span>Millionnaire</span><small>1 million et plus</small></li></ol>
+          <img src="app/images/jack/jack-trophee.webp" alt="" width="419" height="419" loading="lazy">
+        </aside>
+      </div>
+      <div class="fenetres">
+        <article class="fenetre"><div class="barre-fenetre"><i></i><i></i><i></i><span>leon.explique</span></div><div class="corps"><img src="app/images/jack/jack-explique.webp" alt="" width="419" height="410" loading="lazy"><h3>Léon t'explique</h3><p>Il lit les leçons à voix haute et t'explique chaque erreur dans les quiz.</p></div></article>
+        <article class="fenetre"><div class="barre-fenetre"><i></i><i></i><i></i><span>cartes.memoire</span></div><div class="corps"><div class="jours" aria-hidden="true"><span>J+1</span><span>J+3</span><span>J+7</span><span>J+15</span><span>J+30</span></div><h3>Les cartes mémoire</h3><p>Le vocabulaire revient au bon moment (1, 3, 7, 15, 30 jours) pour ne plus l'oublier.</p></div></article>
+        <article class="fenetre"><div class="barre-fenetre"><i></i><i></i><i></i><span>missions</span></div><div class="corps"><div class="missions" aria-hidden="true"><img src="app/images/missions/acheter-etf.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/action-jack.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/battre-indice.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/croissance-rendement.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/diversifier.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/jack-et-jungle.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/maison-mere.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/ordre-limite.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/plus-value.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/premier-achat.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/premiere-crypto.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/premiere-vente.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/stop-loss.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/survivre-krach.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/toucher-dividende.webp" alt="" width="160" height="160" loading="lazy"><img src="app/images/missions/voir-mm.webp" alt="" width="160" height="160" loading="lazy"></div><h3>16 missions</h3><p>Premier achat, stop-loss, survivre à un krach, battre l'indice : la théorie passe à la pratique.</p></div></article>
       </div>
     </div>
   </section>
 
-  <section class="v5-section" id="simulateur">
-    <div class="v5-wrap v5-sim">
-      <div class="v5-sim-graph"><canvas id="demo" aria-label="Graphique en bougies d'Ara Tech, qui avance tout seul"></canvas></div>
-      <div>
-        <p class="eyebrow">Le simulateur</p>
-        <h2>Un marché qui vit, avec de l'argent fictif.</h2>
-        <p>Achète, vends, place un stop-loss, touche des dividendes, traverse un krach. Les ordres au marché et à cours limité, les bougies, les moyennes mobiles et le volume : tout y est, avec des frais réalistes.</p>
-        <a class="btn principal" href="app/index.html#/simulateur">Lancer le simulateur</a>
+  <section class="section" id="simulateur" aria-labelledby="t-sim">
+    <div class="wrap">
+      <div class="sim">
+        <div class="poste" data-sym="JGC">
+          <div class="barre-fenetre"><i></i><i></i><i></i><span>Simulateur · crypto</span><span class="direct">DIRECT</span></div>
+          <div class="cotation-tete"><img src="app/images/societes/JGC.webp" alt=""><b>JungleCoin</b><span class="px"></span><span class="var"></span></div>
+          <canvas aria-label="Graphique en bougies de JungleCoin, qui avance tout seul (marché fictif)"></canvas>
+          
+        </div>
+        <div class="sim-texte">
+          <div class="titre" style="margin:0"><p class="ligne-cmd">&gt; simulateur</p><h2 id="t-sim">Un marché qui vit, avec de l'argent fictif.</h2></div>
+          <p>Achète, vends, place un stop-loss, touche des dividendes, traverse un krach. Les ordres au marché et à cours limité, les bougies, les moyennes mobiles et le volume : tout y est, avec des frais réalistes.</p>
+          <p>Achats à crédit avec effet de levier x2, x5 ou x10 : ça peut rapporter gros, ou te liquider en une semaine.</p>
+          <a class="bouton" href="app/index.html#/simulateur">Lancer le simulateur</a>
+        </div>
+      </div>
+      <div class="cotes" id="cote">
+        <div class="cote"><div class="barre-fenetre"><i></i><i></i><i></i><span>Les 10 entreprises de la jungle</span><span class="direct">DIRECT</span></div><table id="cote-actions"><thead><tr><th>Valeur</th><th class="num">Cours</th><th class="num">Jour</th></tr></thead><tbody></tbody></table></div>
+        <div class="cote"><div class="barre-fenetre"><i></i><i></i><i></i><span>12 cryptos inventées, une de chaque famille</span><span class="direct">DIRECT</span></div><table id="cote-cryptos"><thead><tr><th>Crypto</th><th class="num">Cours</th><th class="num">Jour</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <p style="color:var(--texte-2);font-size:15px;margin:22px 0 0">Les cryptos bougent beaucoup plus que les actions, pour apprendre sans y laisser sa chemise. Deux niveaux entiers leur sont consacrés.</p>
+    </div>
+  </section>
+
+  <section class="section" id="jack-world" aria-labelledby="t-jw">
+    <div class="wrap">
+      <div class="groupe">
+        <img src="app/images/niveaux/jw.webp" alt="" width="256" height="256" loading="lazy">
+        <div><h2 id="t-jw">Bonus : le groupe NEW DUC en Bourse, pour de faux.</h2><p>La maison mère et ses filiales (JACK22 Studio, J-DJ, Jack Radio, Jack Blabla, Jack Fusion, Jack Finance et Jack Bours) ont leur propre cotation inventée. Un cours pour comprendre une holding, la croissance et le rendement, puis la pratique.</p><a class="bouton" href="app/index.html#/jackworld">Découvrir l'espace Jack World</a></div>
       </div>
     </div>
-    <div class="v5-wrap">
-      <h3 class="v5-sous">Les 10 entreprises de la jungle</h3>
-      <ul class="v5-logos"><li><img src="app/images/societes/ARA.webp" alt="" width="256" height="256" loading="lazy"><b>Ara Tech</b><small>Technologie</small></li><li><img src="app/images/societes/BNF.webp" alt="" width="256" height="256" loading="lazy"><b>Banana Foods</b><small>Consommation</small></li><li><img src="app/images/societes/CLT.webp" alt="" width="256" height="256" loading="lazy"><b>Colibri Télécom</b><small>Télécoms</small></li><li><img src="app/images/societes/CRB.webp" alt="" width="256" height="256" loading="lazy"><b>Croco Banque</b><small>Banque</small></li><li><img src="app/images/societes/JNE.webp" alt="" width="256" height="256" loading="lazy"><b>Jungle Énergie</b><small>Énergie</small></li><li><img src="app/images/societes/LNS.webp" alt="" width="256" height="256" loading="lazy"><b>Liane Santé</b><small>Santé</small></li><li><img src="app/images/societes/MGI.webp" alt="" width="256" height="256" loading="lazy"><b>Mangrove Immo</b><small>Immobilier</small></li><li><img src="app/images/societes/ORL.webp" alt="" width="256" height="256" loading="lazy"><b>Orchidée Luxe</b><small>Luxe</small></li><li><img src="app/images/societes/PTA.webp" alt="" width="256" height="256" loading="lazy"><b>Panthère Auto</b><small>Automobile</small></li><li><img src="app/images/societes/TCN.webp" alt="" width="256" height="256" loading="lazy"><b>Toucan Air</b><small>Transport</small></li></ul>
-    </div>
   </section>
 
-  <section class="v5-section" id="crypto">
-    <div class="v5-wrap">
-      <div class="v5-tete"><p class="eyebrow">Crypto</p><h2>12 cryptos inventées, une de chaque famille.</h2><p>Réserve de valeur, smart contracts, couche 2, DeFi, memecoin, stablecoins… Elles bougent beaucoup plus que les actions, pour apprendre sans y laisser sa chemise. Deux niveaux entiers sont consacrés à la crypto.</p></div>
-      <ul class="v5-logos"><li><img src="app/images/societes/JGC.webp" alt="" width="256" height="256" loading="lazy"><b>JungleCoin</b><small>Réserve de valeur</small></li><li><img src="app/images/societes/LNA.webp" alt="" width="256" height="256" loading="lazy"><b>Lianeum</b><small>Smart contracts</small></li><li><img src="app/images/societes/GPD.webp" alt="" width="256" height="256" loading="lazy"><b>Guépard Chain</b><small>Blockchain rapide</small></li><li><img src="app/images/societes/PNT.webp" alt="" width="256" height="256" loading="lazy"><b>Pontoon</b><small>Couche 2</small></li><li><img src="app/images/societes/CLP.webp" alt="" width="256" height="256" loading="lazy"><b>ColibriPay</b><small>Paiements</small></li><li><img src="app/images/societes/TKN.webp" alt="" width="256" height="256" loading="lazy"><b>Toucan Token</b><small>Token de plateforme</small></li><li><img src="app/images/societes/MGO.webp" alt="" width="256" height="256" loading="lazy"><b>Mangue Swap</b><small>DeFi</small></li><li><img src="app/images/societes/ORC.webp" alt="" width="256" height="256" loading="lazy"><b>Hibou Oracle</b><small>Oracle</small></li><li><img src="app/images/societes/ARN.webp" alt="" width="256" height="256" loading="lazy"><b>Jungle Arena</b><small>Jeux et NFT</small></li><li><img src="app/images/societes/SGE.webp" alt="" width="256" height="256" loading="lazy"><b>SingeCoin</b><small>Memecoin</small></li><li><img src="app/images/societes/JUSD.webp" alt="" width="256" height="256" loading="lazy"><b>Jungle Dollar</b><small>Stablecoin</small></li><li><img src="app/images/societes/JEUR.webp" alt="" width="256" height="256" loading="lazy"><b>Jungle Euro</b><small>Stablecoin</small></li></ul>
+  <section class="fin" aria-labelledby="t-fin">
+    <div class="wrap">
+      <img src="app/images/jack/jack-lit.webp" alt="" width="433" height="415" loading="lazy">
+      <h2 id="t-fin">Prêt à ouvrir le livre ?</h2>
+      <p class="solde">10 000,00 €</p>
+      <p>Fictifs, et ils t'attendent. Pas d'inscription, rien à installer : tout reste dans ton navigateur.</p>
+      <div class="actions"><a class="bouton" href="app/index.html">Commencer maintenant</a></div>
     </div>
   </section>
+</main>
 
-  <section class="v5-section" id="jackworld">
-    <div class="v5-wrap v5-jw">
-      <img src="app/images/niveaux/jw.webp" alt="" width="256" height="256" loading="lazy">
-      <div><p class="eyebrow">Bonus Jack World</p><h2>Le groupe NEW DUC en Bourse, pour de faux.</h2><p>La maison mère et ses filiales (JACK22 Studio, J-DJ, Jack Radio, Jack Blabla, Jack Fusion, Jack Finance et Jack Bours) ont leur propre cotation inventée. Un cours pour comprendre une holding, la croissance et le rendement, puis la pratique.</p>
-      <a class="btn principal" href="app/index.html#/jackworld">Découvrir l'espace Jack World</a></div>
-    </div>
-  </section>
-
-  <section class="v5-section v5-fin">
-    <div class="v5-wrap v5-fin-boite">
-      <img src="app/images/jack/jack-hausse.webp" alt="" width="388" height="417" loading="lazy">
-      <div><h2>Prêt à ouvrir le livre ?</h2><p>10 000 € fictifs t'attendent. Pas d'inscription, rien à installer : tout reste dans ton navigateur.</p><a class="btn principal" href="app/index.html">Commencer maintenant</a></div>
-    </div>
-  </section>
-  </main>
-
-  <footer class="v-pied">
-    JACK BOURS · 2026 · Une création NEW DUC.<br>
-    Jack Bours est un outil d'apprentissage. Le marché, les entreprises, les cryptos et l'argent du simulateur sont fictifs.
-    Rien ici n'est un conseil en investissement : en Bourse comme en crypto, on peut perdre tout ou partie de son argent.
-  </footer>
-
-  <script src="app/marche.js"></script>
-  <script src="app/graphiques.js"></script>
-  <script>
-  (function () {
-    // Démo : le vrai moteur du simulateur, qui avance d'un jour toutes les 1,5 seconde
-    var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var M = window.JB_MARCHE, m = M.creer(), g = window.JB_GRAPH.creerBougies(document.getElementById("demo"));
-    function maj() { g.maj(M.bougies(m, "ARA"), { n: 50, mm20: true, volume: true, libelleJour: function (i) { return M.date(i).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); } }); }
-    maj();
-    if (!calme) setInterval(function () { M.avancer(m); maj(); }, 1500);
-    window.addEventListener("resize", maj);
-  })();
-  </script>
-  <script data-jack-world-nav src="../jack-world-nav.js" defer></script>
-  <script data-jack-pub src="../jack-pub.js" defer></script>
+<footer><div class="wrap">
+  <p>Jack Bours, 2026. Une création NEW DUC.</p>
+  <p>Jack Bours est un outil d'apprentissage. Le marché, les entreprises, les cryptos et l'argent du simulateur sont fictifs. Rien ici n'est un conseil en investissement : en Bourse comme en crypto, on peut perdre tout ou partie de son argent.</p>
+</div></footer>
+<script src="app/marche.js"></script>
+<script src="app/graphiques.js"></script>
+<script src="salle.js"></script>
+<script data-jack-world-nav src="../jack-world-nav.js" defer></script>
+<script data-jack-pub src="../jack-pub.js" defer></script>
 </body>
 </html>

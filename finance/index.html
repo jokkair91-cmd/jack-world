@@ -14,6 +14,13 @@
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
+<div class="porte-entree" aria-hidden="true">
+  <div class="porte-cercle">
+    <div class="anneau"></div>
+    <div class="volant"><i></i><i></i><i></i></div>
+    <img src="app/images/logo-jf.webp" alt="" width="120" height="120">
+  </div>
+</div>
 <header>
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Jack Finance, accueil"><img src="app/images/logo-jf.webp" alt="" width="46" height="46"><span>JACK FINANCE</span></a>
@@ -41,22 +48,15 @@
 
   <section class="section" id="fonctions" aria-labelledby="t-fonctions">
     <div class="wrap">
-      <div class="head"><div class="filet"></div><h2 id="t-fonctions">Tout ton argent, bien rangé.</h2><p>Six espaces simples, reliés entre eux.</p></div>
-      <div class="fonctions">
-        <article class="carte fonction"><img src="app/images/menu/tableau.webp" alt="" width="64" height="64" loading="lazy"><h3>Tableau de bord</h3><p>Patrimoine net, revenus, dépenses et épargne du mois, avec la comparaison au mois précédent.</p></article>
-        <article class="carte fonction"><img src="app/images/menu/comptes.webp" alt="" width="64" height="64" loading="lazy"><h3>Comptes</h3><p>Compte courant, compte joint, livrets d'épargne : chaque compte avec son solde et ses opérations.</p></article>
-        <article class="carte fonction"><img src="app/images/menu/operations.webp" alt="" width="64" height="64" loading="lazy"><h3>Opérations</h3><p>Le journal de tes entrées et sorties, par catégorie, avec recherche et export en tableur.</p></article>
-        <article class="carte fonction"><img src="app/images/menu/budgets.webp" alt="" width="64" height="64" loading="lazy"><h3>Budgets</h3><p>Un budget par catégorie et ce qu'il te reste à dépenser ce mois-ci.</p></article>
-        <article class="carte fonction"><img src="app/images/menu/objectifs.webp" alt="" width="64" height="64" loading="lazy"><h3>Objectifs d'épargne</h3><p>Un voyage, un apport, une voiture : fixe ton but, verse au fur et à mesure, regarde la barre avancer.</p></article>
-        <article class="carte fonction"><img src="app/images/menu/charges.webp" alt="" width="64" height="64" loading="lazy"><h3>Charges fixes</h3><p>Loyer, électricité, abonnements : coche ce qui est réglé, Jack Finance te montre ce qui reste à payer.</p></article>
-      </div>
+      <div class="head"><div class="filet"></div><h2 id="t-fonctions">Six coffres, tout ton argent bien rangé.</h2><p>Passe la souris sur un coffre, ou touche-le, pour l’ouvrir.</p></div>
+      <div class="coffrets"><article class="coffret" tabindex="0"><div class="interieur"><img src="app/images/menu/tableau.webp" alt="" width="64" height="64" loading="lazy"><p>Patrimoine net, revenus, dépenses et épargne du mois, avec la comparaison au mois précédent.</p></div><div class="porte-coffret"><span class="plaque">N° 01</span><img src="app/images/menu/tableau.webp" alt="" width="64" height="64" loading="lazy"><h3>Tableau de bord</h3><span class="serrure" aria-hidden="true"></span></div></article><article class="coffret" tabindex="0"><div class="interieur"><img src="app/images/menu/comptes.webp" alt="" width="64" height="64" loading="lazy"><p>Compte courant, compte joint, livrets d'épargne : chaque compte avec son solde et ses opérations.</p></div><div class="porte-coffret"><span class="plaque">N° 02</span><img src="app/images/menu/comptes.webp" alt="" width="64" height="64" loading="lazy"><h3>Comptes</h3><span class="serrure" aria-hidden="true"></span></div></article><article class="coffret" tabindex="0"><div class="interieur"><img src="app/images/menu/operations.webp" alt="" width="64" height="64" loading="lazy"><p>Le journal de tes entrées et sorties, par catégorie, avec recherche et export en tableur.</p></div><div class="porte-coffret"><span class="plaque">N° 03</span><img src="app/images/menu/operations.webp" alt="" width="64" height="64" loading="lazy"><h3>Opérations</h3><span class="serrure" aria-hidden="true"></span></div></article><article class="coffret" tabindex="0"><div class="interieur"><img src="app/images/menu/budgets.webp" alt="" width="64" height="64" loading="lazy"><p>Un budget par catégorie et ce qu'il te reste à dépenser ce mois-ci.</p></div><div class="porte-coffret"><span class="plaque">N° 04</span><img src="app/images/menu/budgets.webp" alt="" width="64" height="64" loading="lazy"><h3>Budgets</h3><span class="serrure" aria-hidden="true"></span></div></article><article class="coffret" tabindex="0"><div class="interieur"><img src="app/images/menu/objectifs.webp" alt="" width="64" height="64" loading="lazy"><p>Un voyage, un apport, une voiture : fixe ton but, verse au fur et à mesure, regarde la barre avancer.</p></div><div class="porte-coffret"><span class="plaque">N° 05</span><img src="app/images/menu/objectifs.webp" alt="" width="64" height="64" loading="lazy"><h3>Objectifs d'épargne</h3><span class="serrure" aria-hidden="true"></span></div></article><article class="coffret" tabindex="0"><div class="interieur"><img src="app/images/menu/charges.webp" alt="" width="64" height="64" loading="lazy"><p>Loyer, électricité, abonnements : coche ce qui est réglé, Jack Finance te montre ce qui reste à payer.</p></div><div class="porte-coffret"><span class="plaque">N° 06</span><img src="app/images/menu/charges.webp" alt="" width="64" height="64" loading="lazy"><h3>Charges fixes</h3><span class="serrure" aria-hidden="true"></span></div></article></div>
       <p class="note">Et l'espace <strong>Analyses</strong> : tes dépenses, ton épargne et tes revenus en graphiques, par mois, par trimestre ou sur l'année.</p>
     </div>
   </section>
 
   <section class="section" id="comment" aria-labelledby="t-comment">
     <div class="wrap">
-      <div class="head"><div class="filet"></div><h2 id="t-comment">Trois étapes, et tu y vois clair.</h2><p>Paul, le hibou de la maison, t'accompagne à chaque étape.</p></div>
+      <div class="head"><div class="filet"></div><h2 id="t-comment">Trois étapes, et tu y vois clair.</h2><p>Paul, ton banquier privé, t'accompagne à chaque étape.</p></div>
       <ol class="etapes">
         <li class="carte"><img src="app/images/paul/explique.webp" alt="" width="132" height="132" loading="lazy"><h3>Découvre</h3><p>L'appli s'ouvre avec des données d'exemple pour tout essayer sans rien saisir.</p></li>
         <li class="carte"><img src="app/images/paul/calcule.webp" alt="" width="132" height="132" loading="lazy"><h3>Pars de zéro</h3><p>Dans Paramètres, « Partir de zéro », puis ajoute tes comptes, tes charges et ton budget.</p></li>
@@ -102,6 +102,7 @@
   <span>Jack Finance, 2026. Une création NEW DUC.</span>
   <span>Un outil pour suivre ton argent, pas un conseil financier.</span>
 </div></footer>
+<script src="coffre.js" defer></script>
 <script data-jack-world-nav src="../jack-world-nav.js" defer></script>
 <script data-jack-pub src="../jack-pub.js" defer></script>
 </body>

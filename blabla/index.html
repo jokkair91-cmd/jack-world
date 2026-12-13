@@ -9,97 +9,84 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="blabla.css">
-<link rel="stylesheet" href="../retro.css">
+<link rel="preload" href="app/fonts/titan-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="passeport.css">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header>
+<header class="entete">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Jack Blabla, accueil"><img class="avatar" src="app/images/v4/logo-jack.webp" alt="" width="38" height="38"><span>Jack <b>Blabla</b></span></a>
-    <nav aria-label="Navigation principale"><a href="#langues">Les langues</a><a href="#rubriques">Le contenu</a><a href="#niveaux">Les niveaux</a><a href="#questions">Questions</a></nav>
-    <a class="cta" href="app/index.html" target="_blank" rel="noopener">Ouvrir l’appli <span aria-hidden="true">↗</span></a>
+    <a class="marque" href="index.html" aria-label="Jack Blabla, accueil"><img src="app/images/v4/logo-jack.webp" alt="" width="48" height="48"><span>Jack <b>Blabla</b></span></a>
+    <nav aria-label="Navigation principale"><a href="#langues">Les langues</a><a href="#contenu-cours">Le contenu</a><a href="#niveaux">Les niveaux</a><a href="#questions">Questions</a></nav>
+    <a class="bouton petit" href="app/index.html" target="_blank" rel="noopener">Ouvrir l’appli</a>
   </div>
 </header>
 
 <main id="contenu" tabindex="-1">
   <section class="hero" aria-labelledby="titre">
+    <img class="feuille-g" src="app/images/v4/feuille-coin-gauche.webp" alt="" width="503" height="554">
+    <img class="feuille-d" src="app/images/v4/feuille-coin-droit.webp" alt="" width="503" height="554">
     <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">JACK BLABLA · APPRENDRE LES LANGUES</p>
-        <h1 id="titre">Apprends une langue.<br><em>Blablate avec Jack.</em></h1>
-        <div class="bulle">Le perroquet qui t’apprend à blablater</div>
-        <p class="lead">Anglais, espagnol, allemand, italien, portugais, et le français façon Bescherelle : du premier « bonjour » jusqu’au niveau professionnel, avec un parcours de 6 mois. Après chaque erreur, Jack t’explique pourquoi, par écrit et à voix haute.</p>
-        <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Blabla <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#niveaux">Voir les niveaux <span aria-hidden="true">↓</span></a></div>
-        <p class="petit">Gratuit, dans ton navigateur, sans compte.</p>
+      <div class="passeport">
+        <div class="page-id">
+          <div class="entete-page"><span>PASSEPORT LINGUISTIQUE</span><span>N° JB-2026</span></div>
+          <div class="identite">
+            <img class="photo" src="app/images/v4/logo-jack2.webp" alt="Jack, le perroquet de Jack Blabla, avec son chapeau d’explorateur" width="400" height="400">
+            <dl class="champs">
+              <dt>NOM</dt><dd>Jack</dd>
+              <dt>PROFESSION</dt><dd>Perroquet polyglotte</dd>
+              <dt>LANGUES</dt><dd>EN · ES · DE · IT · PT · FR</dd>
+              <dt>VALABLE</dt><dd>Du premier « bonjour » au niveau pro</dd>
+            </dl>
+          </div>
+          <div class="tampon-hero" aria-hidden="true">BLABLA<br>APPROUVÉ</div>
+          <div class="mrz" aria-hidden="true">P&lt;JACK&lt;&lt;BLABLA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>JB2026&lt;&lt;6LANGUES&lt;&lt;6NIVEAUX&lt;&lt;26SEM&lt;&lt;&lt;&lt;</div>
+        </div>
+        <div class="page-titre">
+          <h1 id="titre">Apprends une langue. <span>Blablate avec Jack.</span></h1>
+          <p>Anglais, espagnol, allemand, italien, portugais, et le français façon Bescherelle : du premier « bonjour » jusqu’au niveau professionnel, avec un parcours de 6 mois. Après chaque erreur, Jack t’explique pourquoi, par écrit et à voix haute.</p>
+          <div class="actions"><a class="bouton" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Blabla</a><a class="bouton vert" href="#langues">Choisir ma langue</a></div>
+          <p class="petit-mot">Gratuit, dans ton navigateur, sans compte.</p>
+        </div>
+      </div>
+    </div>
+    <img class="hibiscus" src="app/images/v4/hibiscus.webp" alt="" width="488" height="430">
+  </section>
+
+  <section class="section papier" id="langues" aria-labelledby="t-langues">
+    <div class="wrap">
+      <div class="titre"><h2 id="t-langues">Six destinations, une carte postale chacune.</h2><p>Chaque langue a ses thèmes, sa grammaire, ses verbes et son Jack déguisé.</p></div>
+      <div class="cartes"><article class="carte-postale"><img class="vue" src="app/images/v4/pays-en.webp" alt="" width="546" height="459" loading="lazy"><span class="salut" aria-hidden="true">Hello!</span><span class="timbre" aria-hidden="true"><img src="app/images/v4/jack-en.webp" alt="" width="600" height="600" loading="lazy"></span><img class="perso" src="app/images/v4/jack-en.webp" alt="" width="600" height="600" loading="lazy"><h3>Anglais</h3><p>Avec le garde royal de Londres.</p></article><article class="carte-postale"><img class="vue" src="app/images/v4/pays-es.webp" alt="" width="546" height="459" loading="lazy"><span class="salut" aria-hidden="true">¡Hola!</span><span class="timbre" aria-hidden="true"><img src="app/images/v4/jack-es.webp" alt="" width="600" height="600" loading="lazy"></span><img class="perso" src="app/images/v4/jack-es.webp" alt="" width="600" height="600" loading="lazy"><h3>Espagnol</h3><p>Avec la danseuse de flamenco.</p></article><article class="carte-postale"><img class="vue" src="app/images/v4/pays-de.webp" alt="" width="546" height="459" loading="lazy"><span class="salut" aria-hidden="true">Hallo!</span><span class="timbre" aria-hidden="true"><img src="app/images/v4/jack-de.webp" alt="" width="600" height="600" loading="lazy"></span><img class="perso" src="app/images/v4/jack-de.webp" alt="" width="600" height="600" loading="lazy"><h3>Allemand</h3><p>Avec le bretzel de Bavière.</p></article><article class="carte-postale"><img class="vue" src="app/images/v4/pays-it.webp" alt="" width="546" height="459" loading="lazy"><span class="salut" aria-hidden="true">Ciao!</span><span class="timbre" aria-hidden="true"><img src="app/images/v4/jack-it.webp" alt="" width="600" height="600" loading="lazy"></span><img class="perso" src="app/images/v4/jack-it.webp" alt="" width="600" height="600" loading="lazy"><h3>Italien</h3><p>Avec la pizza napolitaine.</p></article><article class="carte-postale"><img class="vue" src="app/images/v4/pays-pt.webp" alt="" width="546" height="459" loading="lazy"><span class="salut" aria-hidden="true">Olá!</span><span class="timbre" aria-hidden="true"><img src="app/images/v4/jack-pt.webp" alt="" width="600" height="600" loading="lazy"></span><img class="perso" src="app/images/v4/jack-pt.webp" alt="" width="600" height="600" loading="lazy"><h3>Portugais</h3><p>Avec le coq de Barcelos, le portugais du Portugal.</p></article><article class="carte-postale"><img class="vue" src="app/images/v4/pays-fr.webp" alt="" width="546" height="459" loading="lazy"><span class="salut" aria-hidden="true">Bonjour !</span><span class="timbre" aria-hidden="true"><img src="app/images/v4/jack-fr.webp" alt="" width="600" height="600" loading="lazy"></span><img class="perso" src="app/images/v4/jack-fr.webp" alt="" width="600" height="600" loading="lazy"><h3>Français</h3><p>Orthographe, grammaire et conjugaison, comme avec un Bescherelle.</p></article></div>
+      <p class="note-centre">D’autres langues, comme le chinois, sont prévues plus tard.</p>
+    </div>
+  </section>
+
+  <img class="separateur" src="app/images/v4/feuilles-separateur.webp" alt="" width="1153" height="168" style="background:var(--papier);width:100%;max-width:none;padding:0 20%;" loading="lazy">
+
+  <section class="section papier carreaux" id="contenu-cours" aria-labelledby="t-contenu">
+    <div class="wrap">
+      <div class="titre"><h2 id="t-contenu">Le carnet de bord : six façons d’apprendre.</h2><p>Dans chaque niveau, tout est là pour progresser.</p></div>
+      <div class="carnet">
+        <div class="facons">
+          <div class="facon"><img src="app/images/v4/rub-vocabulaire.webp" alt="" width="400" height="400" loading="lazy"><div><h3>Vocabulaire</h3><p>Des thèmes de la vie de tous les jours.</p><ul><li>Leçon avec l’audio et quiz</li><li>Cartes mémoire, revues au bon moment</li><li>Parler au micro, et un vrai petit dialogue avec Jack</li></ul></div></div>
+          <div class="facon"><img src="app/images/v4/rub-grammaire.webp" alt="" width="400" height="400" loading="lazy"><div><h3>Grammaire</h3><p>Des explications en français, des exemples à écouter et des exercices.</p></div></div>
+          <div class="facon"><img src="app/images/v4/rub-conjugaison.webp" alt="" width="400" height="400" loading="lazy"><div><h3>Conjugaison</h3><p>Les tableaux de tous les temps que tu as débloqués, et un entraînement à taper, avec un clavier d’accents.</p></div></div>
+          <div class="facon"><img src="app/images/v4/rub-verbes.webp" alt="" width="400" height="400" loading="lazy"><div><h3>Verbes irréguliers</h3><p>Le tableau à apprendre, une recherche rapide et un entraînement.</p></div></div>
+          <div class="facon"><img src="app/images/v4/themes/theme-chantier.webp" alt="" width="400" height="400" loading="lazy"><div><h3>Le vocabulaire du bâtiment</h3><p>En anglais, espagnol, allemand, italien et portugais.</p><ul><li>« Sur le chantier » (Moyen) : outils, matériaux, sécurité</li><li>« Diriger un chantier » (Pro) : planning, réunions, réception</li></ul></div></div>
+          <div class="facon"><img src="app/images/v4/rub-explication.webp" alt="" width="400" height="400" loading="lazy"><div><h3>Une explication à chaque erreur</h3><p>Dans les exercices, les tests et au micro, Jack te dit pourquoi c’est faux, par écrit et à voix haute, puis redit la bonne réponse.</p></div></div>
+        </div>
+        <div class="autocollants" aria-hidden="true"><img src="app/images/v4/themes/theme-bonjour.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-cafe.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-voyage.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-famille.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-meteo.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-shopping.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-loisirs.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-sante.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-telephone.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-reunions.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-chantier.webp" alt="" width="92" height="92" loading="lazy"><img src="app/images/v4/themes/theme-emotions.webp" alt="" width="92" height="92" loading="lazy"></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="langues" aria-labelledby="t-langues">
+  <section class="section papier" id="niveaux" aria-labelledby="t-niveaux">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">SIX LANGUES, SIX NIVEAUX</p><h2 id="t-langues">Choisis ta langue,<br><em>Jack s’occupe du reste.</em></h2><p>Chaque langue a ses thèmes, sa grammaire, ses verbes et son personnage.</p></div>
-      <div class="grille langues-grille">
-        <article class="carte langue">
-          <div class="decor"><img src="app/images/v4/pays-en.webp" alt="" width="545" height="458" loading="lazy"><img class="jack-pays" src="app/images/v4/jack-en.webp" alt="Jack en tenue de Londres" width="600" height="600" loading="lazy"></div>
-          <div class="txt"><h3>Anglais</h3><span class="salut">Hello!</span><p>Avec le garde royal de Londres.</p></div>
-        </article>
-        <article class="carte langue">
-          <div class="decor"><img src="app/images/v4/pays-es.webp" alt="" width="545" height="458" loading="lazy"><img class="jack-pays" src="app/images/v4/jack-es.webp" alt="Jack en tenue de Barcelone" width="600" height="600" loading="lazy"></div>
-          <div class="txt"><h3>Espagnol</h3><span class="salut">¡Hola!</span><p>Avec la danseuse de flamenco.</p></div>
-        </article>
-        <article class="carte langue">
-          <div class="decor"><img src="app/images/v4/pays-de.webp" alt="" width="545" height="458" loading="lazy"><img class="jack-pays" src="app/images/v4/jack-de.webp" alt="Jack en tenue de Berlin" width="600" height="600" loading="lazy"></div>
-          <div class="txt"><h3>Allemand</h3><span class="salut">Hallo!</span><p>Avec le bretzel de Bavière.</p></div>
-        </article>
-        <article class="carte langue">
-          <div class="decor"><img src="app/images/v4/pays-it.webp" alt="" width="545" height="458" loading="lazy"><img class="jack-pays" src="app/images/v4/jack-it.webp" alt="Jack en tenue de Rome" width="600" height="600" loading="lazy"></div>
-          <div class="txt"><h3>Italien</h3><span class="salut">Ciao!</span><p>Avec la pizza napolitaine.</p></div>
-        </article>
-        <article class="carte langue">
-          <div class="decor"><img src="app/images/v4/pays-pt.webp" alt="" width="545" height="458" loading="lazy"><img class="jack-pays" src="app/images/v4/jack-pt.webp" alt="Jack en tenue de Lisbonne" width="600" height="600" loading="lazy"></div>
-          <div class="txt"><h3>Portugais</h3><span class="salut">Olá!</span><p>Avec le coq de Barcelos, le portugais du Portugal.</p></div>
-        </article>
-        <article class="carte langue">
-          <div class="decor"><img src="app/images/v4/pays-fr.webp" alt="" width="545" height="458" loading="lazy"><img class="jack-pays" src="app/images/v4/jack-fr.webp" alt="Jack en tenue de Paris" width="600" height="600" loading="lazy"></div>
-          <div class="txt"><h3>Français</h3><span class="salut">Bonjour !</span><p>Orthographe, grammaire et conjugaison, comme avec un Bescherelle.</p></div>
-        </article>
-      </div>
-      <p class="bientot">D’autres langues, comme le chinois, sont prévues plus tard.</p>
-    </div>
-  </section>
-
-  <section class="section" id="rubriques" aria-labelledby="t-rubriques">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">DANS CHAQUE NIVEAU</p><h2 id="t-rubriques">Six façons<br><em>d’apprendre.</em></h2></div>
-      <div class="rubriques">
-        <article class="carte rubrique"><h3><img class="ic" src="app/images/v4/rub-vocabulaire.webp" alt="" width="72" height="72" loading="lazy">Vocabulaire</h3><p>Des thèmes de la vie de tous les jours.</p><ul><li>Leçon avec l’audio</li><li>Quiz</li><li>Cartes mémoire, revues au bon moment</li><li>Parler au micro</li><li>Blabla avec Jack : un vrai petit dialogue</li></ul></article>
-        <article class="carte rubrique"><h3><img class="ic" src="app/images/v4/rub-grammaire.webp" alt="" width="72" height="72" loading="lazy">Grammaire</h3><p>Des explications en français, des exemples à écouter et des exercices.</p></article>
-        <article class="carte rubrique"><h3><img class="ic" src="app/images/v4/rub-conjugaison.webp" alt="" width="72" height="72" loading="lazy">Conjugaison</h3><p>Les tableaux de tous les temps que tu as débloqués, et un entraînement à taper, avec un clavier d’accents.</p></article>
-        <article class="carte rubrique"><h3><img class="ic" src="app/images/v4/rub-verbes.webp" alt="" width="72" height="72" loading="lazy">Verbes irréguliers</h3><p>Le tableau à apprendre, une recherche rapide et un entraînement.</p></article>
-        <article class="carte rubrique"><h3><img class="ic" src="app/images/v4/themes/theme-chantier.webp" alt="" width="72" height="72" loading="lazy">Le vocabulaire du bâtiment</h3><p>En anglais, espagnol, allemand, italien et portugais, deux thèmes pour le chantier.</p><ul><li>« Sur le chantier » (niveau Moyen) : outils, matériaux, sécurité</li><li>« Diriger un chantier » (niveau Pro) : planning, réunions, réception</li></ul></article>
-        <article class="carte rubrique"><h3><img class="ic" src="app/images/v4/rub-explication.webp" alt="" width="72" height="72" loading="lazy">Une explication à chaque erreur</h3><p>Dans les exercices, les tests et au micro, Jack te dit pourquoi c’est faux, par écrit et à voix haute, puis redit la bonne réponse.</p><ul><li>« Jack m’explique la leçon » : la règle lue à voix haute</li><li>« Écouter toute la leçon » : chaque mot et sa traduction</li><li>Au micro : ce qu’il a entendu, et comment mieux prononcer</li></ul></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="niveaux" aria-labelledby="t-niveaux">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">TA PROGRESSION</p><h2 id="t-niveaux">Six niveaux en 6 mois,<br><em>du débutant au pro.</em></h2><p>Le parcours dure 26 semaines, avec une séance de 30 à 45 minutes par jour. Jack prépare ta séance selon tes résultats et te dit si tu as de l’avance ou du retard.</p></div>
-      <ol class="niveaux">
-        <li class="carte niveau"><img class="em" src="app/images/v4/niv-amateur.webp" alt="" width="96" height="96" loading="lazy"><small>A1–A2 · sem. 1–4</small><h3>Amateur</h3><p>Les bases : se présenter, compter, commander, le présent.</p></li>
-        <li class="carte niveau"><img class="em" src="app/images/v4/niv-moyen.webp" alt="" width="96" height="96" loading="lazy"><small>A2–B1 · sem. 5–8</small><h3>Moyen</h3><p>Raconter au passé, parler du futur, la vie de tous les jours.</p></li>
-        <li class="carte niveau"><img class="em" src="app/images/v4/niv-autonome.webp" alt="" width="96" height="96" loading="lazy"><small>B1 · sem. 9–13</small><h3>Autonome</h3><p>Donner son avis, nuancer, le conditionnel, les expressions.</p></li>
-        <li class="carte niveau"><img class="em" src="app/images/v4/niv-avance.webp" alt="" width="96" height="96" loading="lazy"><small>B2 · sem. 14–18</small><h3>Avancé</h3><p>Argumenter, raconter avec précision, comprendre les médias.</p></li>
-        <li class="carte niveau"><img class="em" src="app/images/v4/niv-pro.webp" alt="" width="96" height="96" loading="lazy"><small>B2–C1 · sem. 19–23</small><h3>Pro</h3><p>Mails, réunions, téléphone, présenter et négocier au travail.</p></li>
-        <li class="carte niveau"><img class="em" src="app/images/v4/niv-expert.webp" alt="" width="96" height="96" loading="lazy"><small>C1 · sem. 24–26</small><h3>Expert</h3><p>Nuances, registres, tournures avancées : parler comme un natif.</p></li>
-      </ol>
-      <p class="passage"><img src="app/images/v4/jack-diplome.webp" alt="" width="72" height="72" loading="lazy"><span>Pour débloquer le niveau suivant, réussis le <strong>test de passage</strong> : 7 bonnes réponses sur 10. En 6 mois, avec une séance par jour, on vise un bon B2 et l’aisance au travail ; le niveau Expert se consolide ensuite avec la pratique.</span></p>
-      <div class="defile">
-        <table class="tableau">
-          <caption class="petit" style="caption-side:bottom;text-align:left">Les temps de conjugaison étudiés à chaque niveau.</caption>
+      <div class="titre"><h2 id="t-niveaux">Six visas en 6 mois, du débutant au pro.</h2><p>Le parcours dure 26 semaines, avec une séance de 30 à 45 minutes par jour. Jack prépare ta séance selon tes résultats et te dit si tu as de l’avance ou du retard.</p></div>
+      <div class="visas"><article class="visa"><img src="app/images/v4/niv-amateur.webp" alt="" width="400" height="400" loading="lazy"><span class="duree">A1–A2 · semaines 1 à 4</span><h3>Amateur</h3><p>Les bases : se présenter, compter, commander, le présent.</p></article><article class="visa"><img src="app/images/v4/niv-moyen.webp" alt="" width="400" height="400" loading="lazy"><span class="duree">A2–B1 · semaines 5 à 8</span><h3>Moyen</h3><p>Raconter au passé, parler du futur, la vie de tous les jours.</p></article><article class="visa"><img src="app/images/v4/niv-autonome.webp" alt="" width="400" height="400" loading="lazy"><span class="duree">B1 · semaines 9 à 13</span><h3>Autonome</h3><p>Donner son avis, nuancer, le conditionnel, les expressions.</p></article><article class="visa"><img src="app/images/v4/niv-avance.webp" alt="" width="400" height="400" loading="lazy"><span class="duree">B2 · semaines 14 à 18</span><h3>Avancé</h3><p>Argumenter, raconter avec précision, comprendre les médias.</p></article><article class="visa"><img src="app/images/v4/niv-pro.webp" alt="" width="400" height="400" loading="lazy"><span class="duree">B2–C1 · semaines 19 à 23</span><h3>Pro</h3><p>Mails, réunions, téléphone, présenter et négocier au travail.</p></article><article class="visa"><img src="app/images/v4/niv-expert.webp" alt="" width="400" height="400" loading="lazy"><span class="duree">C1 · semaines 24 à 26</span><h3>Expert</h3><p>Nuances, registres, tournures avancées : parler comme un natif.</p></article></div>
+      <p class="regle">Pour obtenir le visa suivant, réussis le test de passage : <strong>7 bonnes réponses sur 10</strong>. En 6 mois, avec une séance par jour, on vise un bon B2 et l’aisance au travail ; le niveau Expert se consolide ensuite avec la pratique.</p>
+      <div class="tableau-zone"><table class="tableau">
+          <caption style="caption-side:bottom;text-align:left">Les temps de conjugaison étudiés à chaque niveau.</caption>
           <thead><tr><th scope="col">Langue</th><th scope="col">Amateur</th><th scope="col">Moyen</th><th scope="col">Autonome</th><th scope="col">Avancé</th><th scope="col">Pro</th><th scope="col">Expert</th></tr></thead>
           <tbody>
             <tr><th scope="row">Anglais</th><td>présent simple, présent continu</td><td>prétérit, futur</td><td>present perfect, conditionnel</td><td>past continuous, past perfect</td><td>present perfect continuous</td><td>future perfect, conditionnel passé</td></tr>
@@ -107,36 +94,28 @@
             <tr><th scope="row">Allemand</th><td>Präsens</td><td>Perfekt, Futur</td><td>Präteritum</td><td>Plusquamperfekt</td><td>Konjunktiv II</td><td>Konjunktiv I (leçon)</td></tr>
             <tr><th scope="row">Français</th><td>présent, passé composé</td><td>imparfait, futur</td><td>plus-que-parfait, conditionnel</td><td>subjonctif, futur antérieur</td><td>passé simple, conditionnel passé</td><td>tous les temps</td></tr>
           </tbody>
-        </table>
-      </div>
+        </table></div>
     </div>
   </section>
 
-  <section class="section faq" id="questions" aria-labelledby="t-questions">
+  <section class="section sombre" id="questions" aria-labelledby="t-questions">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">QUESTIONS</p><h2 id="t-questions">Tu te demandes…</h2></div>
-      <details><summary>Faut-il créer un compte ?</summary><p>Non. Ta progression est enregistrée dans ton navigateur, sur cet appareil. Si tu changes de navigateur ou d’appareil, tu repars de zéro.</p></details>
-      <details><summary>Le micro marche partout ?</summary><p>L’exercice « Parler » a besoin de la reconnaissance vocale : elle marche dans Chrome et dans Edge. Le navigateur te demande l’autorisation d’utiliser le micro.</p></details>
-      <details><summary>Pour qui est Jack Blabla ?</summary><p>Pour les francophones : toutes les explications sont en français. On commence au tout début (Amateur) et on peut aller jusqu’au niveau Expert. La section Français sert à maîtriser l’orthographe, la grammaire et la conjugaison.</p></details>
-      <details><summary>Jack parle dans toutes les langues ?</summary><p>Jack utilise les voix de ton appareil. Dans Edge ou Chrome connectés à Internet, il y a des voix pour toutes les langues. Sinon, installe la voix dans Windows : Paramètres → Heure et langue → Voix → Ajouter des voix. Le bouton « Pas de son ? » de l’appli t’aide.</p></details>
-      <details><summary>D’autres langues arrivent ?</summary><p>Oui, c’est prévu : le chinois, puis d’autres. Pour l’instant : anglais, espagnol, allemand, italien, portugais et français.</p></details>
+      <div class="titre"><h2 id="t-questions">Tu demandes, Jack répond.</h2></div>
+      <div class="discussion"><div class="echange"><p class="question">Faut-il créer un compte ?</p><div class="reponse"><img src="app/images/v4/logo-jack.webp" alt="Jack" width="52" height="52" loading="lazy"><p>Non. Ta progression est enregistrée dans ton navigateur, sur cet appareil. Si tu changes de navigateur ou d’appareil, tu repars de zéro.</p></div></div><div class="echange"><p class="question">Le micro marche partout ?</p><div class="reponse"><img src="app/images/v4/logo-jack.webp" alt="Jack" width="52" height="52" loading="lazy"><p>L’exercice « Parler » a besoin de la reconnaissance vocale : elle marche dans Chrome et dans Edge. Le navigateur te demande l’autorisation d’utiliser le micro.</p></div></div><div class="echange"><p class="question">Pour qui est Jack Blabla ?</p><div class="reponse"><img src="app/images/v4/logo-jack.webp" alt="Jack" width="52" height="52" loading="lazy"><p>Pour les francophones : toutes les explications sont en français. On commence au tout début (Amateur) et on peut aller jusqu’au niveau Expert. La section Français sert à maîtriser l’orthographe, la grammaire et la conjugaison.</p></div></div><div class="echange"><p class="question">Jack parle dans toutes les langues ?</p><div class="reponse"><img src="app/images/v4/logo-jack.webp" alt="Jack" width="52" height="52" loading="lazy"><p>Jack utilise les voix de ton appareil. Dans Edge ou Chrome connectés à Internet, il y a des voix pour toutes les langues. Sinon, installe la voix dans Windows : Paramètres → Heure et langue → Voix → Ajouter des voix. Le bouton « Pas de son ? » de l’appli t’aide.</p></div></div><div class="echange"><p class="question">D’autres langues arrivent ?</p><div class="reponse"><img src="app/images/v4/logo-jack.webp" alt="Jack" width="52" height="52" loading="lazy"><p>Oui, c’est prévu : le chinois, puis d’autres. Pour l’instant : anglais, espagnol, allemand, italien, portugais et français.</p></div></div></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="t-fin">
+  <section class="fin" aria-labelledby="t-fin">
     <div class="wrap">
-      <div class="fin">
-        <img class="jack-fin" src="app/images/v4/jack-bravo.webp" alt="" width="150" height="150" loading="lazy">
-        <div><h2 id="t-fin">Prêt à <em>blablater</em> ?</h2><p>Jack t’attend dans la jungle. Un petit quiz aujourd’hui ?</p>
-          <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Blabla <span aria-hidden="true">↗</span></a></div></div>
+      <div class="diplome">
+        <img src="app/images/v4/jack-diplome.webp" alt="" width="600" height="600" loading="lazy">
+        <div><h2 id="t-fin">La dernière page de ton passeport : le diplôme.</h2><p>Jack t’attend dans la jungle. Un petit quiz aujourd’hui ?</p><div class="actions"><a class="bouton" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Blabla</a></div></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">
-  <span>JACK BLABLA · 2026 · Une création NEW DUC</span>
-</div></footer>
+<footer><div class="wrap"><span>Jack Blabla, 2026. Une création NEW DUC.</span><span>Apprendre les langues avec Jack, le perroquet.</span></div></footer>
 <script data-jack-world-nav src="../jack-world-nav.js" defer></script>
 <script data-jack-pub src="../jack-pub.js" defer></script>
 </body>

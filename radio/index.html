@@ -9,96 +9,187 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../retro.css">
-<link rel="stylesheet" href="site-v5.css">
+<link rel="preload" href="fonts/monoton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tuner.css">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="haut">
+<div class="decor" aria-hidden="true"><img data-decor="accueil" class="actif" src="scenes/accueil.webp" alt=""><img data-decor="paris" src="scenes/paris.webp" alt="" loading="lazy"><img data-decor="ny" src="scenes/ny.webp" alt="" loading="lazy"><img data-decor="uk" src="scenes/uk.webp" alt="" loading="lazy"><img data-decor="martinique" src="scenes/martinique.webp" alt="" loading="lazy"><img data-decor="cote-divoire" src="scenes/cote-divoire.webp" alt="" loading="lazy"><img data-decor="maroc" src="scenes/maroc.webp" alt="" loading="lazy"><img data-decor="espagne" src="scenes/espagne.webp" alt="" loading="lazy"><img data-decor="allemagne" src="scenes/allemagne.webp" alt="" loading="lazy"></div>
+<header class="entete">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Jack Radio, accueil"><img src="scenes/logo-icone.webp" alt="" width="36" height="36"><span><b>JACK</b> <i>RADIO</i></span></a>
-    <nav aria-label="Navigation principale"><a href="#principe">Le principe</a><a href="#destinations">Destinations</a><a href="#radios">Les radios</a><a href="#questions">Questions</a></nav>
-    <a class="cta" href="studio.html">Écouter</a>
+    <a class="marque" href="index.html" aria-label="Jack Radio, accueil"><img src="scenes/logo-icone.webp" alt="" width="40" height="40"><span>JACK RADIO</span></a>
+    <nav aria-label="Navigation principale"><a href="#principe">Le principe</a><a href="#st-paris">Les stations</a><a href="#fonctions">Les fonctions</a><a href="#questions">Questions</a></nav>
+    <a class="bouton petit" href="studio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Écouter</a>
   </div>
 </header>
 
 <main id="contenu" tabindex="-1">
-  <section class="hero" aria-labelledby="titre">
-    <img class="hero-fond" src="scenes/accueil.webp" alt="" width="1672" height="941">
+  <section class="hero" data-freq="87.9" data-decor="accueil" data-nom="JACK RADIO" aria-labelledby="titre">
     <div class="wrap">
-      <div class="hero-texte">
-        <p class="eyebrow">En direct du monde entier</p>
-        <h1 id="titre">La fréquence<br>du bloc.</h1>
-        <p class="lead">Rap, R&amp;B, shatta, dancehall, afro et reggaeton. Tourne la roulette, la radio arrive au centre dans le décor de sa ville, et tu écoutes directement ici.</p>
-        <div class="actions"><a class="btn" href="studio.html">▶ Écouter Jack Radio</a><a class="btn ghost" href="#radios">Voir les 46 radios</a></div>
-        <p class="petit">Gratuit, sans compte, dans ton navigateur.</p>
+      <img class="logo-icone" src="scenes/logo-icone.webp" alt="" width="640" height="640">
+      <h1 id="titre">JACK <span>RADIO</span></h1>
+      <p class="slogan">La fréquence du bloc.</p>
+      <p class="chapo">46 radios rap, R&amp;B, shatta, dancehall, afro et reggaeton, en direct de huit destinations. Tourne la roulette, la radio arrive au centre dans le décor de sa ville, et tu écoutes ici.</p>
+      <div class="actions"><a class="bouton" href="studio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Écouter Jack Radio</a><a class="bouton creux" href="#st-paris">Parcourir les stations</a></div>
+      <p class="petit-mot">Gratuit, sans compte, dans ton navigateur.</p>
+    </div>
+  </section>
+
+  <div class="ondes">
+  <div class="cadran-zone">
+    <div class="wrap">
+      <div class="cadran" role="img" aria-label="Cadran FM : l'aiguille suit la destination affichée">
+        <div class="ecran-lcd"><small>FM · JACK RADIO</small><b>87.9</b></div>
+        <div class="echelle">
+          <div class="graduations"></div>
+          <a class="arret" href="#st-paris" data-freq="89.4">France</a><a class="arret" href="#st-ny" data-freq="93.5">USA</a><a class="arret" href="#st-uk" data-freq="96.1">Royaume-Uni</a><a class="arret" href="#st-martinique" data-freq="98.7">Caraïbes</a><a class="arret" href="#st-cote-divoire" data-freq="101.2">Afrique</a><a class="arret" href="#st-maroc" data-freq="103.4">Maghreb</a><a class="arret" href="#st-espagne" data-freq="105.0">Espagne</a><a class="arret" href="#st-allemagne" data-freq="106.8">Allemagne</a>
+          <div class="chiffres"><span style="left:2.44%">88</span><span style="left:21.95%">92</span><span style="left:41.46%">96</span><span style="left:60.98%">100</span><span style="left:80.49%">104</span><span style="left:100.00%">108</span></div>
+          <div class="aiguille"></div>
+        </div>
       </div>
-      <img class="hero-logo" src="scenes/logo-icone.webp" alt="Logo Jack Radio : une cassette avec un casque, néons vert citron et lilas" width="640" height="640">
+    </div>
+  </div>
+
+  <section class="station" id="st-paris" data-freq="89.4" data-decor="paris" data-nom="FRANCE" aria-labelledby="t-paris">
+    <div class="wrap">
+      <div>
+        <div class="freq" aria-hidden="true">89.4<small>FM</small></div>
+        <h2 id="t-paris">France</h2>
+        <p class="desc">Paris : Skyrock, Mouv' et les webradios Générations.</p>
+        <span class="compte">10 radios</span>
+      </div>
+      <ul class="badges"><li><img src="badges/skyrock.webp" alt="" width="256" height="256" loading="lazy">Skyrock</li><li><img src="badges/skyfr.webp" alt="" width="256" height="256" loading="lazy">Skyrock 100% FR</li><li><img src="badges/skyclassics.webp" alt="" width="256" height="256" loading="lazy">Skyrock Klassiks</li><li><img src="badges/mouv.webp" alt="" width="256" height="256" loading="lazy">Mouv&#x27;</li><li><img src="badges/tropiquesshatta.webp" alt="" width="256" height="256" loading="lazy">Tropiques Shatta</li><li><img src="badges/genrnb.webp" alt="" width="256" height="256" loading="lazy">Générations R&amp;B</li><li><img src="badges/genafro.webp" alt="" width="256" height="256" loading="lazy">Générations Afrobeat</li><li><img src="badges/gendance.webp" alt="" width="256" height="256" loading="lazy">Générations Dancehall</li><li><img src="badges/genreggaeton.webp" alt="" width="256" height="256" loading="lazy">Générations Reggaeton</li><li><img src="badges/genuk.webp" alt="" width="256" height="256" loading="lazy">Générations Rap UK</li></ul>
+    </div>
+  </section>
+  <section class="station" id="st-ny" data-freq="93.5" data-decor="ny" data-nom="USA" aria-labelledby="t-ny">
+    <div class="wrap">
+      <div>
+        <div class="freq" aria-hidden="true">93.5<small>FM</small></div>
+        <h2 id="t-ny">USA</h2>
+        <p class="desc">New York et Los Angeles, du Bronx à la côte Ouest.</p>
+        <span class="compte">9 radios</span>
+      </div>
+      <ul class="badges"><li><img src="badges/hot97.webp" alt="" width="256" height="256" loading="lazy">Hot 97</li><li><img src="badges/hot108.webp" alt="" width="256" height="256" loading="lazy">NY Hot 108</li><li><img src="badges/kday.webp" alt="" width="256" height="256" loading="lazy">93.5 KDAY</li><li><img src="badges/westcoast.webp" alt="" width="256" height="256" loading="lazy">West Coast G-Funk</li><li><img src="badges/oldschool.webp" alt="" width="256" height="256" loading="lazy">181.FM Old School</li><li><img src="badges/gotradio.webp" alt="" width="256" height="256" loading="lazy">GotRadio Hip Hop</li><li><img src="badges/bounce.webp" alt="" width="256" height="256" loading="lazy">105.1 The Bounce</li><li><img src="badges/fubu.webp" alt="" width="256" height="256" loading="lazy">FUBU Radio</li><li><img src="badges/sensi.webp" alt="" width="256" height="256" loading="lazy">Sensimedia Hip-Hop</li></ul>
+    </div>
+  </section>
+  <section class="station" id="st-uk" data-freq="96.1" data-decor="uk" data-nom="ROYAUME-UNI" aria-labelledby="t-uk">
+    <div class="wrap">
+      <div>
+        <div class="freq" aria-hidden="true">96.1<small>FM</small></div>
+        <h2 id="t-uk">Royaume-Uni</h2>
+        <p class="desc">Londres : grime, drill et R&amp;B.</p>
+        <span class="compte">6 radios</span>
+      </div>
+      <ul class="badges"><li><img src="badges/capital.webp" alt="" width="256" height="256" loading="lazy">Capital Xtra</li><li><img src="badges/reload.webp" alt="" width="256" height="256" loading="lazy">Xtra Reloaded</li><li><img src="badges/reprezent.webp" alt="" width="256" height="256" loading="lazy">Reprezent Radio</li><li><img src="badges/kisstory.webp" alt="" width="256" height="256" loading="lazy">CJ Carlos</li><li><img src="badges/funkysx.webp" alt="" width="256" height="256" loading="lazy">SD Radio</li><li><img src="badges/chocolate.webp" alt="" width="256" height="256" loading="lazy">Chocolate Radio</li></ul>
+    </div>
+  </section>
+  <section class="station" id="st-martinique" data-freq="98.7" data-decor="martinique" data-nom="CARAÏBES ET DOM" aria-labelledby="t-martinique">
+    <div class="wrap">
+      <div>
+        <div class="freq" aria-hidden="true">98.7<small>FM</small></div>
+        <h2 id="t-martinique">Caraïbes et DOM</h2>
+        <p class="desc">Guadeloupe, Martinique, Guyane, Haïti.</p>
+        <span class="compte">5 radios</span>
+      </div>
+      <ul class="badges"><li><img src="badges/antilles.webp" alt="" width="256" height="256" loading="lazy">Antilles Média Kompa</li><li><img src="badges/dancehall.webp" alt="" width="256" height="256" loading="lazy">RCI Dancehall</li><li><img src="badges/guyane.webp" alt="" width="256" height="256" loading="lazy">Guyane 1ère</li><li><img src="badges/kiskeya.webp" alt="" width="256" height="256" loading="lazy">Radio Kiskeya</li><li><img src="badges/mole.webp" alt="" width="256" height="256" loading="lazy">Mole FM</li></ul>
+    </div>
+  </section>
+  <section class="station" id="st-cote-divoire" data-freq="101.2" data-decor="cote-divoire" data-nom="AFRIQUE" aria-labelledby="t-cote-divoire">
+    <div class="wrap">
+      <div>
+        <div class="freq" aria-hidden="true">101.2<small>FM</small></div>
+        <h2 id="t-cote-divoire">Afrique</h2>
+        <p class="desc">Côte d'Ivoire, Cameroun, Congo, Mali, Ghana.</p>
+        <span class="compte">7 radios</span>
+      </div>
+      <ul class="badges"><li><img src="badges/traceci.webp" alt="" width="256" height="256" loading="lazy">Trace FM Abidjan</li><li><img src="badges/skyci.webp" alt="" width="256" height="256" loading="lazy">Skyrock Abidjan</li><li><img src="badges/camerhits.webp" alt="" width="256" height="256" loading="lazy">Camerhits</li><li><img src="badges/onair237.webp" alt="" width="256" height="256" loading="lazy">237Onair</li><li><img src="badges/tracecg.webp" alt="" width="256" height="256" loading="lazy">Trace FM Congo</li><li><img src="badges/kledu.webp" alt="" width="256" height="256" loading="lazy">Radio Klédu</li><li><img src="badges/shatta.webp" alt="" width="256" height="256" loading="lazy">Shatta Movement</li></ul>
+    </div>
+  </section>
+  <section class="station" id="st-maroc" data-freq="103.4" data-decor="maroc" data-nom="MAGHREB" aria-labelledby="t-maroc">
+    <div class="wrap">
+      <div>
+        <div class="freq" aria-hidden="true">103.4<small>FM</small></div>
+        <h2 id="t-maroc">Maghreb</h2>
+        <p class="desc">Maroc, Algérie, Tunisie.</p>
+        <span class="compte">6 radios</span>
+      </div>
+      <ul class="badges"><li><img src="badges/hitmaroc.webp" alt="" width="256" height="256" loading="lazy">Hit Radio Maroc</li><li><img src="badges/casarap.webp" alt="" width="256" height="256" loading="lazy">Skyrock Casablanca</li><li><img src="badges/lbeldi.webp" alt="" width="256" height="256" loading="lazy">Rap Lbeldi Maroc</li><li><img src="badges/algerrap.webp" alt="" width="256" height="256" loading="lazy">Skyrock Alger</li><li><img src="badges/jowrap.webp" alt="" width="256" height="256" loading="lazy">Jow Radio Rap</li><li><img src="badges/tunisrap.webp" alt="" width="256" height="256" loading="lazy">Skyrock Tunis</li></ul>
+    </div>
+  </section>
+  <section class="station" id="st-espagne" data-freq="105.0" data-decor="espagne" data-nom="ESPAGNE" aria-labelledby="t-espagne">
+    <div class="wrap">
+      <div>
+        <div class="freq" aria-hidden="true">105.0<small>FM</small></div>
+        <h2 id="t-espagne">Espagne</h2>
+        <p class="desc">Madrid et l'urbain latino.</p>
+        <span class="compte">1 radio</span>
+      </div>
+      <ul class="badges un"><li><img src="badges/losurban.webp" alt="" width="256" height="256" loading="lazy">LOS40 Urban</li></ul>
+    </div>
+  </section>
+  <section class="station" id="st-allemagne" data-freq="106.8" data-decor="allemagne" data-nom="ALLEMAGNE" aria-labelledby="t-allemagne">
+    <div class="wrap">
+      <div>
+        <div class="freq" aria-hidden="true">106.8<small>FM</small></div>
+        <h2 id="t-allemagne">Allemagne</h2>
+        <p class="desc">Berlin et le Deutschrap.</p>
+        <span class="compte">2 radios</span>
+      </div>
+      <ul class="badges un"><li><img src="badges/deutschrap.webp" alt="" width="256" height="256" loading="lazy">RM.FM Deutschrap</li><li><img src="badges/declassic.webp" alt="" width="256" height="256" loading="lazy">RM.FM Deutschrap Classic</li></ul>
+    </div>
+  </section>
+  <p class="note-badges wrap">Les badges sont des illustrations Jack Radio. Les radios et leurs marques appartiennent à leurs diffuseurs.</p>
+  </div>
+
+  <section class="bloc sombre" id="principe" aria-labelledby="t-principe">
+    <div class="wrap">
+      <div class="titre-bloc"><h2 id="t-principe">Trois touches, et ça joue.</h2><p>Pas de réglage compliqué : le poste fait le reste.</p></div>
+      <div class="touches">
+        <div class="touche"><div class="led"></div><h3>Choisis</h3><p>Une destination, un style, ou cherche une radio par son nom.</p></div>
+        <div class="touche"><div class="led"></div><h3>Tourne</h3><p>La roulette amène la radio au centre, avec le décor de sa ville en fond.</p></div>
+        <div class="touche"><div class="led"></div><h3>Écoute</h3><p>Appuie et écoute en direct, sans quitter Jack Radio.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="principe" aria-labelledby="t-principe">
+  <section class="bloc sombre" id="fonctions" aria-labelledby="t-fonctions">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Le principe</p><h2 id="t-principe">Trois gestes, et ça joue.</h2></div>
-      <ol class="etapes">
-        <li><b>1</b><h3>Choisis</h3><p>Une destination, un style, ou cherche une radio par son nom.</p></li>
-        <li><b>2</b><h3>Tourne</h3><p>La roulette amène la radio au centre, avec le décor de sa ville en fond.</p></li>
-        <li><b>3</b><h3>Écoute</h3><p>Appuie et écoute en direct, sans quitter Jack Radio.</p></li>
-      </ol>
+      <div class="titre-bloc"><h2 id="t-fonctions">Six présélections.</h2><p>Tout ce qu'il faut pour rester branché.</p></div>
+      <div class="presets">
+        <article class="preset"><b>P1</b><div><h3>Filtres par style</h3><p>Rap, R&amp;B, shatta, dancehall, afro, reggaeton : la roulette ne garde que ce que tu veux.</p></div></article>
+        <article class="preset"><b>P2</b><div><h3>Favoris et recherche</h3><p>Garde tes radios préférées et retrouve une station par son nom.</p></div></article>
+        <article class="preset"><b>P3</b><div><h3>Partage</h3><p>Envoie à un ami un lien direct vers la radio que tu écoutes.</p></div></article>
+        <article class="preset"><b>P4</b><div><h3>Radio de secours</h3><p>Si un flux coupe, Jack Radio passe tout seul sur une radio du même style.</p></div></article>
+        <article class="preset"><b>P5</b><div><h3>Écran verrouillé</h3><p>Sur téléphone, change de radio ou mets en pause sans déverrouiller.</p></div></article>
+        <article class="preset"><b>P6</b><div><h3>Comme une appli</h3><p>Installe Jack Radio sur ton écran d'accueil, avec son icône cassette.</p></div></article>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="destinations" aria-labelledby="t-destinations">
+  <section class="bloc sombre" id="questions" aria-labelledby="t-questions">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Les destinations</p><h2 id="t-destinations">Huit destinations, un seul bloc.</h2><p>Chaque pays a son décor : quand tu changes de radio, l'arrière-plan t'emmène dans sa ville.</p></div>
-      <div class="destinations"><article class="dest"><img src="scenes/paris.webp" alt="" loading="lazy" width="1672" height="941"><div><h3>France</h3><p>Paris : Skyrock, Mouv' et les webradios Générations.</p><span>10 radios</span></div></article><article class="dest"><img src="scenes/ny.webp" alt="" loading="lazy" width="1672" height="941"><div><h3>USA</h3><p>New York et Los Angeles, du Bronx à la côte Ouest.</p><span>9 radios</span></div></article><article class="dest"><img src="scenes/uk.webp" alt="" loading="lazy" width="1672" height="941"><div><h3>Royaume-Uni</h3><p>Londres : grime, drill et R&amp;B.</p><span>6 radios</span></div></article><article class="dest"><img src="scenes/martinique.webp" alt="" loading="lazy" width="1672" height="941"><div><h3>Caraïbes et DOM</h3><p>Guadeloupe, Martinique, Guyane, Haïti.</p><span>5 radios</span></div></article><article class="dest"><img src="scenes/cote-divoire.webp" alt="" loading="lazy" width="1672" height="941"><div><h3>Afrique</h3><p>Côte d'Ivoire, Cameroun, Congo, Mali, Ghana.</p><span>7 radios</span></div></article><article class="dest"><img src="scenes/maroc.webp" alt="" loading="lazy" width="1672" height="941"><div><h3>Maghreb</h3><p>Maroc, Algérie, Tunisie.</p><span>6 radios</span></div></article><article class="dest"><img src="scenes/espagne.webp" alt="" loading="lazy" width="1672" height="941"><div><h3>Espagne</h3><p>Madrid et l'urbain latino.</p><span>1 radio</span></div></article><article class="dest"><img src="scenes/allemagne.webp" alt="" loading="lazy" width="1672" height="941"><div><h3>Allemagne</h3><p>Berlin et le Deutschrap.</p><span>2 radios</span></div></article></div>
+      <div class="titre-bloc"><h2 id="t-questions">Tu te demandes…</h2></div>
+      <div class="faq">
+        <details><summary>Faut-il un compte ?</summary><p>Non. Tu ouvres Jack Radio et tu écoutes. Tes favoris sont gardés dans ton navigateur, sur cet appareil.</p></details>
+        <details><summary>Pourquoi une radio ne marche pas ?</summary><p>Chaque radio est diffusée par sa station : son flux peut être coupé ou bloqué dans certains pays. La radio de secours prend alors le relais avec une station du même style.</p></details>
+        <details><summary>Ça marche sur téléphone ?</summary><p>Oui, dans le navigateur du téléphone. Tu peux aussi contrôler la lecture depuis l'écran verrouillé.</p></details>
+        <details><summary>C'est quoi, « la fréquence du bloc » ?</summary><p>Le slogan de Jack Radio : les sons des quartiers du monde entier, réunis sur une seule fréquence.</p></details>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="radios" aria-labelledby="t-radios">
+  <section class="fin" data-freq="87.9" data-decor="accueil" data-nom="JACK RADIO" aria-labelledby="t-fin">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">Les radios</p><h2 id="t-radios">46 radios, chacune son badge.</h2><p>Les badges sont des illustrations Jack Radio. Les radios et leurs marques appartiennent à leurs diffuseurs.</p></div>
-      <div class="radios"><div class="groupe"><h3>France</h3><ul><li><img src="badges/skyrock.webp" alt="" loading="lazy" width="256" height="256"><span>Skyrock</span></li><li><img src="badges/skyfr.webp" alt="" loading="lazy" width="256" height="256"><span>Skyrock 100% FR</span></li><li><img src="badges/skyclassics.webp" alt="" loading="lazy" width="256" height="256"><span>Skyrock Klassiks</span></li><li><img src="badges/mouv.webp" alt="" loading="lazy" width="256" height="256"><span>Mouv&#x27;</span></li><li><img src="badges/tropiquesshatta.webp" alt="" loading="lazy" width="256" height="256"><span>Tropiques Shatta</span></li><li><img src="badges/genrnb.webp" alt="" loading="lazy" width="256" height="256"><span>Générations R&amp;B</span></li><li><img src="badges/genafro.webp" alt="" loading="lazy" width="256" height="256"><span>Générations Afrobeat</span></li><li><img src="badges/gendance.webp" alt="" loading="lazy" width="256" height="256"><span>Générations Dancehall</span></li><li><img src="badges/genreggaeton.webp" alt="" loading="lazy" width="256" height="256"><span>Générations Reggaeton</span></li><li><img src="badges/genuk.webp" alt="" loading="lazy" width="256" height="256"><span>Générations Rap UK</span></li></ul></div><div class="groupe"><h3>USA</h3><ul><li><img src="badges/hot97.webp" alt="" loading="lazy" width="256" height="256"><span>Hot 97</span></li><li><img src="badges/hot108.webp" alt="" loading="lazy" width="256" height="256"><span>NY Hot 108</span></li><li><img src="badges/kday.webp" alt="" loading="lazy" width="256" height="256"><span>93.5 KDAY</span></li><li><img src="badges/westcoast.webp" alt="" loading="lazy" width="256" height="256"><span>West Coast G-Funk</span></li><li><img src="badges/oldschool.webp" alt="" loading="lazy" width="256" height="256"><span>181.FM Old School</span></li><li><img src="badges/gotradio.webp" alt="" loading="lazy" width="256" height="256"><span>GotRadio Hip Hop</span></li><li><img src="badges/bounce.webp" alt="" loading="lazy" width="256" height="256"><span>105.1 The Bounce</span></li><li><img src="badges/fubu.webp" alt="" loading="lazy" width="256" height="256"><span>FUBU Radio</span></li><li><img src="badges/sensi.webp" alt="" loading="lazy" width="256" height="256"><span>Sensimedia Hip-Hop</span></li></ul></div><div class="groupe"><h3>Royaume-Uni</h3><ul><li><img src="badges/capital.webp" alt="" loading="lazy" width="256" height="256"><span>Capital Xtra</span></li><li><img src="badges/reload.webp" alt="" loading="lazy" width="256" height="256"><span>Xtra Reloaded</span></li><li><img src="badges/reprezent.webp" alt="" loading="lazy" width="256" height="256"><span>Reprezent Radio</span></li><li><img src="badges/kisstory.webp" alt="" loading="lazy" width="256" height="256"><span>CJ Carlos</span></li><li><img src="badges/funkysx.webp" alt="" loading="lazy" width="256" height="256"><span>SD Radio</span></li><li><img src="badges/chocolate.webp" alt="" loading="lazy" width="256" height="256"><span>Chocolate Radio</span></li></ul></div><div class="groupe"><h3>Caraïbes et DOM</h3><ul><li><img src="badges/antilles.webp" alt="" loading="lazy" width="256" height="256"><span>Antilles Média Kompa</span></li><li><img src="badges/dancehall.webp" alt="" loading="lazy" width="256" height="256"><span>RCI Dancehall</span></li><li><img src="badges/guyane.webp" alt="" loading="lazy" width="256" height="256"><span>Guyane 1ère</span></li><li><img src="badges/kiskeya.webp" alt="" loading="lazy" width="256" height="256"><span>Radio Kiskeya</span></li><li><img src="badges/mole.webp" alt="" loading="lazy" width="256" height="256"><span>Mole FM</span></li></ul></div><div class="groupe"><h3>Afrique</h3><ul><li><img src="badges/traceci.webp" alt="" loading="lazy" width="256" height="256"><span>Trace FM Abidjan</span></li><li><img src="badges/skyci.webp" alt="" loading="lazy" width="256" height="256"><span>Skyrock Abidjan</span></li><li><img src="badges/camerhits.webp" alt="" loading="lazy" width="256" height="256"><span>Camerhits</span></li><li><img src="badges/onair237.webp" alt="" loading="lazy" width="256" height="256"><span>237Onair</span></li><li><img src="badges/tracecg.webp" alt="" loading="lazy" width="256" height="256"><span>Trace FM Congo</span></li><li><img src="badges/kledu.webp" alt="" loading="lazy" width="256" height="256"><span>Radio Klédu</span></li><li><img src="badges/shatta.webp" alt="" loading="lazy" width="256" height="256"><span>Shatta Movement</span></li></ul></div><div class="groupe"><h3>Maghreb</h3><ul><li><img src="badges/hitmaroc.webp" alt="" loading="lazy" width="256" height="256"><span>Hit Radio Maroc</span></li><li><img src="badges/casarap.webp" alt="" loading="lazy" width="256" height="256"><span>Skyrock Casablanca</span></li><li><img src="badges/lbeldi.webp" alt="" loading="lazy" width="256" height="256"><span>Rap Lbeldi Maroc</span></li><li><img src="badges/algerrap.webp" alt="" loading="lazy" width="256" height="256"><span>Skyrock Alger</span></li><li><img src="badges/jowrap.webp" alt="" loading="lazy" width="256" height="256"><span>Jow Radio Rap</span></li><li><img src="badges/tunisrap.webp" alt="" loading="lazy" width="256" height="256"><span>Skyrock Tunis</span></li></ul></div><div class="groupe"><h3>Espagne</h3><ul><li><img src="badges/losurban.webp" alt="" loading="lazy" width="256" height="256"><span>LOS40 Urban</span></li></ul></div><div class="groupe"><h3>Allemagne</h3><ul><li><img src="badges/deutschrap.webp" alt="" loading="lazy" width="256" height="256"><span>RM.FM Deutschrap</span></li><li><img src="badges/declassic.webp" alt="" loading="lazy" width="256" height="256"><span>RM.FM Deutschrap Classic</span></li></ul></div></div>
-    </div>
-  </section>
-
-  <section class="section" id="fonctions" aria-labelledby="t-fonctions">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Les fonctions</p><h2 id="t-fonctions">Tout pour rester branché.</h2></div>
-      <dl class="fonctions">
-        <div><dt>Filtres par style</dt><dd>Rap, R&amp;B, shatta, dancehall, afro, reggaeton : la roulette ne garde que ce que tu veux.</dd></div>
-        <div><dt>Favoris et recherche</dt><dd>Garde tes radios préférées et retrouve une station par son nom.</dd></div>
-        <div><dt>Partage</dt><dd>Envoie à un ami un lien direct vers la radio que tu écoutes.</dd></div>
-        <div><dt>Radio de secours</dt><dd>Si un flux coupe, Jack Radio passe tout seul sur une radio du même style.</dd></div>
-        <div><dt>Écran verrouillé</dt><dd>Sur téléphone, change de radio ou mets en pause sans déverrouiller.</dd></div>
-        <div><dt>Comme une appli</dt><dd>Installe Jack Radio sur ton écran d'accueil, avec son icône cassette.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section faq" id="questions" aria-labelledby="t-questions">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Questions</p><h2 id="t-questions">Tu te demandes…</h2></div>
-      <details><summary>Faut-il un compte ?</summary><p>Non. Tu ouvres Jack Radio et tu écoutes. Tes favoris sont gardés dans ton navigateur, sur cet appareil.</p></details>
-      <details><summary>Pourquoi une radio ne marche pas ?</summary><p>Chaque radio est diffusée par sa station : son flux peut être coupé ou bloqué dans certains pays. La radio de secours prend alors le relais avec une station du même style.</p></details>
-      <details><summary>Ça marche sur téléphone ?</summary><p>Oui, dans le navigateur du téléphone. Tu peux aussi contrôler la lecture depuis l'écran verrouillé.</p></details>
-      <details><summary>C'est quoi, « la fréquence du bloc » ?</summary><p>Le slogan de Jack Radio : les sons des quartiers du monde entier, réunis sur une seule fréquence.</p></details>
-    </div>
-  </section>
-
-  <section class="section fin" aria-labelledby="t-fin">
-    <div class="wrap">
-      <img src="scenes/logo-icone.webp" alt="" width="640" height="640" loading="lazy">
-      <div><h2 id="t-fin">Monte le son.</h2><p>La roulette t'attend. Choisis ta destination et appuie sur play.</p><a class="btn" href="studio.html">▶ Écouter Jack Radio</a></div>
+      <a class="on" href="studio.html" aria-label="Allumer Jack Radio"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg><span>ON</span></a>
+      <h2 id="t-fin">Monte le son.</h2>
+      <p>La roulette t'attend. Choisis ta destination et appuie sur play.</p>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">
-  <span class="logo-pied"><b>JACK</b> <i>RADIO</i></span>
-  <span>2026 · Une création NEW DUC · Les radios appartiennent à leurs diffuseurs.</span>
-</div></footer>
+<footer><div class="wrap"><span>Jack Radio, 2026. Une création NEW DUC.</span><span>Les radios appartiennent à leurs diffuseurs.</span></div></footer>
+<script src="tuner.js" defer></script>
 <script data-jack-world-nav src="../jack-world-nav.js" defer></script>
 <script data-jack-pub src="../jack-pub.js" defer></script>
 </body>
