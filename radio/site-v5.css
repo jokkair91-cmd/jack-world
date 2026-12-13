@@ -5,13 +5,13 @@
 @font-face{font-family:"Manrope";src:url("fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
 
 :root,.site-radio{
-  --citron:#d2ff1f;--citron-ink:#121a00;
+  --citron:#ff4fd8;--citron-ink:#121a00;
   --nacre:linear-gradient(100deg,#b896ff 0%,#7ff2d2 40%,#ff9fe0 75%,#b896ff 100%);
   --lilas:#c7b2ff;--encre:#08080b;--panneau:#111118;--trait:#ffffff1a;--texte:#f3f1f7;--doux:#aaa5b8;
   --titre:"Unbounded","Manrope",system-ui,sans-serif;--ui:"Manrope",system-ui,sans-serif;
   --retro-font:var(--ui);--site-font:var(--ui);
-  --c1:#d2ff1f;--c2:#7ff2d2;--c3:#c7b2ff;--c4:#ff9fe0;--c5:#d2ff1f;
-  --retro-degrade:linear-gradient(90deg,#d2ff1f,#7ff2d2 50%,#c7b2ff);
+  --c1:#ff4fd8;--c2:#7ff2d2;--c3:#c7b2ff;--c4:#ff9fe0;--c5:#ff4fd8;
+  --retro-degrade:linear-gradient(90deg,#ff4fd8,#7ff2d2 50%,#c7b2ff);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -30,7 +30,7 @@ a{color:inherit}
 .logo,.logo-pied{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 19px/1 var(--titre);letter-spacing:-.03em}
 .logo img{width:36px;height:36px;filter:drop-shadow(0 0 10px #b896ff55)}
 .logo b,.logo-pied b{background:var(--nacre);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo i,.logo-pied i{font-style:normal;font-weight:500;letter-spacing:.04em;color:var(--citron);text-shadow:0 0 16px #d2ff1f55}
+.logo i,.logo-pied i{font-style:normal;font-weight:500;letter-spacing:.04em;color:var(--citron);text-shadow:0 0 16px #ff4fd855}
 .haut nav{display:flex;gap:22px;margin-left:auto}
 .site-radio .haut nav a{text-decoration:none;font-size:14px!important;font-weight:600}
 .cta{background:var(--citron);color:var(--citron-ink);text-decoration:none;font:700 14px/1 var(--ui);padding:11px 18px;border-radius:999px}
@@ -45,7 +45,7 @@ h3{font-weight:600;font-size:17px;line-height:1.2}
 
 /* Boutons */
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 14px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 15px/1 var(--ui);padding:15px 22px;border-radius:999px;background:var(--citron);color:var(--citron-ink);box-shadow:0 10px 30px #d2ff1f2e}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 15px/1 var(--ui);padding:15px 22px;border-radius:999px;background:var(--citron);color:var(--citron-ink);box-shadow:0 10px 30px #ff4fd82e}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:#ffffff0f;color:var(--texte);box-shadow:none;border:1px solid #ffffff30}
 .btn.ghost:hover{border-color:var(--lilas)}
@@ -138,12 +138,18 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 /* Thème « Tube néon » : logo Monoton, jaune néon et violet, textes simples */
 @font-face{font-family:"Monoton";src:url("fonts/monoton-latin-400-normal.woff2") format("woff2");font-display:swap}
-:root,.site-radio{--citron:#ffe600;--citron-ink:#111;--lilas:#b26bff;--nacre:linear-gradient(#ffe600,#ffe600);--titre:"Manrope",system-ui,sans-serif;
-  --c1:#ffe600;--c2:#b26bff;--c3:#ffe600;--c4:#b26bff;--c5:#ffe600;--retro-degrade:linear-gradient(90deg,#ffe600,#b26bff)}
+:root,.site-radio{--citron:#ff4fd8;--citron-ink:#111;--lilas:#a66bff;--nacre:linear-gradient(#ff4fd8,#ff4fd8);--titre:"Manrope",system-ui,sans-serif;
+  --c1:#ff4fd8;--c2:#a66bff;--c3:#ff4fd8;--c4:#a66bff;--c5:#ff4fd8;--retro-degrade:linear-gradient(90deg,#ff4fd8,#a66bff)}
 body{background:#0a0a12}
 .logo,.logo-pied{font:400 20px/1 "Monoton",var(--titre);letter-spacing:.04em}
-.logo b,.logo-pied b{background:none;color:var(--citron);-webkit-text-fill-color:var(--citron);text-shadow:0 0 6px #ffe60099,0 0 18px #ffe60055}
-.logo i,.logo-pied i{font-weight:400;letter-spacing:.04em;color:var(--lilas);text-shadow:0 0 8px #b26bff99}
+.logo b,.logo-pied b{background:none;color:var(--citron);-webkit-text-fill-color:var(--citron);text-shadow:0 0 6px #ff4fd899,0 0 18px #ff4fd855}
+.logo i,.logo-pied i{font-weight:400;letter-spacing:.04em;color:var(--lilas);text-shadow:0 0 8px #a66bff99}
 .hero h1{background:none;color:#fff;-webkit-text-fill-color:#fff;font-weight:800;letter-spacing:-.02em}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em}
-.btn,.cta{box-shadow:0 0 22px #ffe60044}
+.btn,.cta{box-shadow:0 0 22px #ff4fd844}
+
+/* Rose et violet (13/12) */
+:root,.site-radio{--citron:#ff4fd8;--citron-ink:#1a0016;--lilas:#a66bff;--nacre:linear-gradient(#ff4fd8,#ff4fd8);--c1:#ff4fd8;--retro-degrade:linear-gradient(90deg,#ff4fd8,#ff4fd8)}
+.logo b,.logo-pied b{color:var(--citron);-webkit-text-fill-color:var(--citron);text-shadow:0 0 6px #ff4fd899,0 0 18px #ff4fd855}
+.logo i,.logo-pied i{color:var(--lilas);text-shadow:0 0 8px #a66bff99}
+.btn,.cta{box-shadow:0 0 22px #ff4fd844}
