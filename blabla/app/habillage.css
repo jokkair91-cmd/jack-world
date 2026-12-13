@@ -14,14 +14,14 @@
   --line: #245146;
   --brand: #ef4b2f;       /* rouge ara */
   --brand-dark: #b4321c;
-  --jaune: #ffc83d;       /* ailes */
+  --jaune: #5ac8fa;       /* ailes */
   --turquoise: #2fc4b2;   /* plumes bleu-vert */
   --green: #3cc47c;
   --green-bg: #164a34;
   --red: #ff6b5e;
   --red-bg: #4b2125;
   --blue: #3fd0de;
-  --bubble-jack: #3a3216;
+  --bubble-jack: #123547;
   --bubble-toi: #163f48;
   --shadow: 0 4px 0 rgba(0, 0, 0, .35);
   color-scheme: dark;
@@ -58,7 +58,7 @@ body::after { /* voile sombre + lucioles */
 .logo b { color: var(--jaune); }
 .country-brand { display: inline-flex; margin-left: 4px; }
 .country-brand[hidden] { display: none; }
-.pastille { background: rgba(255, 200, 61, .16); color: var(--jaune); }
+.pastille { background: rgba(90, 200, 250, .16); color: var(--jaune); }
 .pastille.ok { background: var(--green-bg); color: #9ff0c2; }
 
 /* ---------- Avatar de Jack (découpé dans l'illustration) ---------- */
@@ -108,7 +108,7 @@ body::after { /* voile sombre + lucioles */
 .accueil-jungle .accroche { color: #d8eadf; font-size: 1.05rem; margin: 0 0 22px; }
 .accueil-jungle .btn { font-size: 1.1rem; padding: 14px 24px; }
 
-.bulle { background: var(--bubble-jack); color: var(--ink); border: 1px solid rgba(255, 200, 61, .35); }
+.bulle { background: var(--bubble-jack); color: var(--ink); border: 1px solid rgba(90, 200, 250, .35); }
 
 /* ---------- Petit en-tête avec Jack (pages intérieures) ---------- */
 .hero .perroquet { display: none; }
@@ -169,17 +169,17 @@ body::after { /* voile sombre + lucioles */
 .tile-pays .titre { font-size: 1.4rem; }
 .nom-local { display: block; font-family: "Nunito", sans-serif; font-size: .85rem; font-weight: 700; color: var(--muted); }
 .bulle-pays {
-  background: var(--bubble-jack); border: 1px solid rgba(255, 200, 61, .35); border-radius: 14px;
+  background: var(--bubble-jack); border: 1px solid rgba(90, 200, 250, .35); border-radius: 14px;
   padding: 4px 12px; font-weight: 800; color: var(--jaune);
 }
 .country-brand { align-items: center; }
 
 /* ---------- Aide pour le son ---------- */
 .lien-son {
-  background: rgba(255, 200, 61, .12); border: 1px solid rgba(255, 200, 61, .4); color: var(--jaune);
+  background: rgba(90, 200, 250, .12); border: 1px solid rgba(90, 200, 250, .4); color: var(--jaune);
   border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: .9rem;
 }
-.lien-son:hover { background: rgba(255, 200, 61, .22); }
+.lien-son:hover { background: rgba(90, 200, 250, .22); }
 .aide-son {
   position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px;
   background: rgba(4, 16, 14, .72); backdrop-filter: blur(4px);
@@ -221,7 +221,7 @@ h2.section small { font-size: .9rem; font-weight: 700; }
 .faire .non { color: #ffaba3; }
 .faire .non s { text-decoration-thickness: 2px; }
 .faire-fr { color: var(--muted); font-size: .93rem; margin-top: 2px; }
-.faire-pq { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 200, 61, .09); font-size: .95rem; }
+.faire-pq { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(90, 200, 250, .09); font-size: .95rem; }
 .fin-cours { margin-top: 22px; }
 .test-carte h3 { margin: 18px 0 6px; }
 .check { list-style: none; padding: 0; margin: 0 0 10px; }
@@ -259,7 +259,7 @@ h2.section small { font-size: .9rem; font-weight: 700; }
 
 :root:not([data-habillage="off"]) {
   --bg: #0b2621; --card: #12352e; --card2: #153d35; --line: #2c5a4d;
-  --jaune: #ffc83d; --jaune-fonce: #d99a1a; --turquoise: #2fc4b2; --orange: #ef4b2f; --vert: #3cc47c;
+  --jaune: #5ac8fa; --jaune-fonce: #d99a1a; --turquoise: #2fc4b2; --orange: #ef4b2f; --vert: #3cc47c;
   --ok-bg: #14573a; --ok-line: #3cc47c; --ko-bg: #5a3322; --ko-line: #ef7a4f;
   --radius: 20px;
 }
@@ -302,16 +302,16 @@ main { max-width: 1140px; padding: 22px 20px 70px; }
 .stats { gap: 10px; }
 .stats > span {
   padding: 6px 14px; border-radius: 999px; background: rgba(6, 26, 22, .55);
-  border: 1px solid rgba(255, 200, 61, .35); font-weight: 900;
+  border: 1px solid rgba(90, 200, 250, .35); font-weight: 900;
 }
 .stats .pastille { color: var(--jaune); font-weight: 700; }
 
 /* ---------- Boutons ---------- */
 .btn {
-  background: linear-gradient(180deg, #ffd65a, var(--jaune)); color: #2a1d00; font-weight: 900;
+  background: linear-gradient(180deg, #8fdcff, var(--jaune)); color: #2a1d00; font-weight: 900;
   border-radius: 14px; box-shadow: 0 4px 0 var(--jaune-fonce), 0 8px 16px rgba(0, 0, 0, .3);
 }
-.btn:hover { background: linear-gradient(180deg, #ffe27e, #ffd24d); }
+.btn:hover { background: linear-gradient(180deg, #a6e4ff, #5ac8fa); }
 .btn:active { box-shadow: 0 2px 0 var(--jaune-fonce); }
 .btn:disabled { background: #2a4a40; color: #8fa89c; box-shadow: none; opacity: 1; }
 .btn.secondaire { background: #1b4a3f; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
@@ -374,7 +374,7 @@ h2.section small { color: #4a2a08; }
 .tile-pays .badge-pays > * { display: none; }
 .tile-pays:hover .badge-pays { animation: hop 1.2s ease-in-out infinite; }
 .tile-pays .titre { font-size: 1.3rem; }
-.tile-pays .bulle-pays { background: rgba(255, 200, 61, .14); }
+.tile-pays .bulle-pays { background: rgba(90, 200, 250, .14); }
 .tile-pays .sous { color: var(--jaune); font-weight: 700; font-size: .85rem; }
 .tile-pays[data-langue="en"] { --pays-photo: url("images/v4/pays-en.webp"); --pays-jack: url("images/v4/jack-en.webp"); }
 .tile-pays[data-langue="es"] { --pays-photo: url("images/v4/pays-es.webp"); --pays-jack: url("images/v4/jack-es.webp"); }
@@ -386,7 +386,7 @@ h2.section small { color: #4a2a08; }
 /* ---------- Page d'une langue ---------- */
 .titre-jack .avatar-jack { width: 72px; height: 72px; background: url("images/v4/logo-jack.webp") center / cover no-repeat; }
 .titre-jack h1 { font-size: clamp(2rem, 3.6vw, 2.5rem); }
-.parcours-carte { border-color: rgba(255, 200, 61, .55); }
+.parcours-carte { border-color: rgba(90, 200, 250, .55); }
 .parcours-carte .big {
   font-size: 0; width: 70px; height: 70px; flex: 0 0 70px;
   background: url("images/v4/hero-jack.webp") center / contain no-repeat;
@@ -409,11 +409,11 @@ h2.section small { color: #4a2a08; }
   background: url("images/v4/ico-cadenas.webp") center / contain no-repeat; filter: none;
 }
 .niveau.verrou b { color: #b9cbc2; }
-.niveau.actif { border: 2px solid var(--jaune); background: linear-gradient(180deg, #2d5a3a, #1d4433); box-shadow: 0 0 0 3px rgba(255, 200, 61, .2), 0 8px 22px rgba(0, 0, 0, .3); }
+.niveau.actif { border: 2px solid var(--jaune); background: linear-gradient(180deg, #2d5a3a, #1d4433); box-shadow: 0 0 0 3px rgba(90, 200, 250, .2), 0 8px 22px rgba(0, 0, 0, .3); }
 
 .etape { padding: 14px 16px; }
 .etape b { font-size: 1.2rem; }
-.etape.actif { border: 0; background: linear-gradient(180deg, #ffd65a, var(--jaune)); color: #2a1d00; box-shadow: 0 4px 0 var(--jaune-fonce); }
+.etape.actif { border: 0; background: linear-gradient(180deg, #8fdcff, var(--jaune)); color: #2a1d00; box-shadow: 0 4px 0 var(--jaune-fonce); }
 .etape.actif small { color: #5a4300; }
 .etape.actif .etape-num { background: #2a1d00; color: var(--jaune); }
 
@@ -437,7 +437,7 @@ h2.section small { color: #4a2a08; }
   background: #1b4a3f; border: 1px solid var(--line); box-shadow: 0 3px 0 rgba(0, 0, 0, .35);
 }
 .onglet:hover { border-color: var(--jaune); }
-.onglet.actif { background: linear-gradient(180deg, #ffd65a, var(--jaune)); color: #2a1d00; border-color: var(--jaune); box-shadow: 0 4px 0 var(--jaune-fonce); }
+.onglet.actif { background: linear-gradient(180deg, #8fdcff, var(--jaune)); color: #2a1d00; border-color: var(--jaune); box-shadow: 0 4px 0 var(--jaune-fonce); }
 
 /* Jack qui accompagne les exercices (grand écran) */
 @media (min-width: 1100px) {
@@ -472,7 +472,7 @@ h2.section small { color: #4a2a08; }
 .feedback.ok::before { background-image: url("images/v4/jack-bravo.webp"); }
 .feedback.ko { background: rgba(90, 51, 34, .92); border: 1px solid var(--ko-line); }
 .feedback.ko::before { background-image: url("images/v4/jack-oups.webp"); }
-.explic { background: rgba(255, 200, 61, .1); border-color: rgba(255, 200, 61, .45); }
+.explic { background: rgba(90, 200, 250, .1); border-color: rgba(90, 200, 250, .45); }
 
 .flashcard {
   background: linear-gradient(180deg, #fff7df, #f6e6bd); color: #2c2410; border: 3px solid #e8c56a;
@@ -484,18 +484,18 @@ h2.section small { color: #4a2a08; }
 .flashcard::after { right: -8px; bottom: -8px; background-image: url("images/v4/feuille-coin-droit.webp"); }
 
 .saisie { background: #0c2c26; border: 1px solid var(--line); border-radius: 12px; }
-.saisie:focus { border-color: var(--jaune); box-shadow: 0 0 0 3px rgba(255, 200, 61, .2); }
+.saisie:focus { border-color: var(--jaune); box-shadow: 0 0 0 3px rgba(90, 200, 250, .2); }
 .accents button { background: #1b4a3f; border: 1px solid var(--line); color: var(--ink); }
 .accents button:hover { border-color: var(--jaune); color: var(--jaune); }
-.hp { background: rgba(255, 200, 61, .12); border: 1px solid rgba(255, 200, 61, .5); }
-.hp:hover { background: rgba(255, 200, 61, .25); border-color: var(--jaune); }
+.hp { background: rgba(90, 200, 250, .12); border: 1px solid rgba(90, 200, 250, .5); }
+.hp:hover { background: rgba(90, 200, 250, .25); border-color: var(--jaune); }
 .micro { background: linear-gradient(180deg, #ff6a4d, var(--orange)); }
 .msg.jack { background: #fff3d6; color: #3a2400; }
 .msg.jack .trad, .msg.jack .qui { color: #7a5a20; }
 .msg.toi { background: #1c5a4c; }
 .puce.actif { background: var(--jaune); color: #2a1d00; }
 .irr th { color: var(--jaune); }
-.frise > div.ici { border-color: var(--jaune); background: rgba(255, 200, 61, .14); }
+.frise > div.ici { border-color: var(--jaune); background: rgba(90, 200, 250, .14); }
 .frise > div.fait { border-color: var(--vert); }
 /* Frise du parcours : les blasons du pack à la place des emojis */
 .frise { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -688,12 +688,12 @@ h2.section small { color: #4a2a08; }
 
 /* ===== V4.2 — on utilise tout le pack d'icônes et de décors ===== */
 /* Boutons son et micro : les vraies icônes à la place des emojis */
-.hp { font-size: 0; background: url("images/v4/ico-son.webp") center / 78% no-repeat, rgba(255, 200, 61, .1); border-radius: 12px; }
-.hp:hover { background-color: rgba(255, 200, 61, .25); }
+.hp { font-size: 0; background: url("images/v4/ico-son.webp") center / 78% no-repeat, rgba(90, 200, 250, .1); border-radius: 12px; }
+.hp:hover { background-color: rgba(90, 200, 250, .25); }
 .hp.petit { border-radius: 10px; }
 .micro {
   font-size: 0; width: 104px; height: 104px; border-radius: 26px;
-  background: url("images/v4/ico-micro.webp") center / 100% no-repeat; box-shadow: 0 6px 0 #6b4c0c, 0 0 0 6px rgba(255, 200, 61, .18);
+  background: url("images/v4/ico-micro.webp") center / 100% no-repeat; box-shadow: 0 6px 0 #6b4c0c, 0 0 0 6px rgba(90, 200, 250, .18);
 }
 .micro.ecoute { background: url("images/v4/ico-micro.webp") center / 100% no-repeat; box-shadow: 0 6px 0 #6b4c0c, 0 0 0 10px rgba(239, 75, 47, .45); }
 
@@ -715,7 +715,7 @@ h2.section small { color: #4a2a08; }
 .retour { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
 .retour::before {
   content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%;
-  background: var(--jaune, #ffc83d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d2b12' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / 17px no-repeat;
+  background: var(--jaune, #5ac8fa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d2b12' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / 17px no-repeat;
   box-shadow: 0 3px 10px #0005; transition: transform .15s;
 }
 .retour:hover::before { transform: translateX(-3px); }
@@ -855,7 +855,7 @@ h2.section { font-size: 1.1rem; }
 /* Tableaux */
 .irr th { font-size: .8rem; letter-spacing: .02em; }
 .irr td, .conj td { font-size: 1rem; }
-.irr tr:hover td, .conj tr:hover td { background: rgba(255, 200, 61, .06); }
+.irr tr:hover td, .conj tr:hover td { background: rgba(90, 200, 250, .06); }
 
 /* Barre de progression : plus fine et lumineuse */
 .barre { height: 10px; background: rgba(0, 0, 0, .35); }
@@ -944,3 +944,18 @@ h2, h3 { color: #fff; }
 .logo b { color: var(--fuchsia); }
 .btn:not(.vert):not(.rouge):not(.secondaire) { background: var(--fuchsia); color: #fff; box-shadow: 0 4px 0 var(--brand-dark); }
 .retour::before { background-color: var(--fuchsia); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }
+
+/* Thème « Perroquet bleu » (13/12) : même police, titres bleu ciel, boutons verts */
+:root:not([data-habillage="off"]) {
+  --jaune: #5ac8fa;
+  --brand: #2ecc71; --brand-dark: #1b8a4a; --fuchsia: #2ecc71;
+}
+.logo { color: #5ac8fa; }
+.logo b { color: #3ddc84; }
+.btn:not(.vert):not(.rouge):not(.secondaire) { background: #2ecc71; color: #062414; box-shadow: 0 4px 0 #1b8a4a; }
+.btn:not(.vert):not(.rouge):not(.secondaire):hover { background: #3ddc84; }
+.retour::before { background-color: #2ecc71; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062414' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }
+:root:not([data-habillage="off"]) { --jaune-fonce: #2a8fc0; }
+.onglet.actif, .puce.actif { color: #062033; }
+.titre-jack .bulle { border-image: none !important; border: 2px solid #5ac8fa !important; border-radius: 14px !important; background: #e9f8ff !important; color: #0d2b45 !important; padding: 6px 14px !important; }
+.bulle { background: #e9f8ff; color: #0d2b45; border-color: #5ac8fa; }

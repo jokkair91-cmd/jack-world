@@ -1,6 +1,6 @@
 /* Jack Blabla — site vitrine. Couleurs et polices reprises de l'appli (app/habillage.css). */
 :root{--bg:#0b2621;--card:#12352e;--card2:#153d35;--ink:#f2f7ef;--muted:#a9c3b6;--line:#245146;
-  --rouge:#ef4b2f;--rouge-fonce:#b4321c;--jaune:#ffc83d;--turquoise:#2fc4b2;--vert:#3cc47c;color-scheme:dark}
+  --rouge:#ef4b2f;--rouge-fonce:#b4321c;--jaune:#5ac8fa;--turquoise:#2fc4b2;--vert:#3cc47c;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;line-height:1.6;overflow-x:clip}
@@ -46,7 +46,7 @@ header nav a:hover{color:var(--ink)}
 .hero-copy{max-width:540px;padding:48px 0}
 .eyebrow{margin:0 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.18em;color:var(--turquoise)}
 .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);text-shadow:0 3px 14px rgba(0,0,0,.5)}
-.bulle{display:inline-block;margin:16px 0 4px;padding:8px 16px;border-radius:16px 16px 16px 4px;background:#3a3216;border:1px solid rgba(255,200,61,.35);font-weight:700}
+.bulle{display:inline-block;margin:16px 0 4px;padding:8px 16px;border-radius:16px 16px 16px 4px;background:#123547;border:1px solid rgba(90, 200, 250,.35);font-weight:700}
 .lead{font-size:1.12rem;color:#d8eadf;margin:14px 0 0}
 .petit{font-size:.9rem;color:var(--muted);margin:16px 0 0}
 
@@ -63,7 +63,7 @@ header nav a:hover{color:var(--ink)}
 .medaille{position:relative;width:84px;height:84px}
 .medaille .drapeau{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--pays),0 10px 22px rgba(0,0,0,.45)}
 .medaille span{position:absolute;right:-10px;bottom:-8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.45rem;background:#fff8e6;box-shadow:0 0 0 3px var(--pays)}
-.salut{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--jaune);background:#3a3216;border:1px solid rgba(255,200,61,.35);border-radius:14px;padding:2px 12px}
+.salut{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--jaune);background:#123547;border:1px solid rgba(90, 200, 250,.35);border-radius:14px;padding:2px 12px}
 .bientot{margin-top:18px;color:var(--muted);font-size:.95rem}
 
 /* Rubriques */
@@ -94,7 +94,7 @@ header nav a:hover{color:var(--ink)}
 .faq p{margin:0 0 14px;color:var(--muted)}
 
 /* Fin et pied de page */
-.fin{display:flex;align-items:center;gap:28px;padding:32px;border-radius:24px;background:linear-gradient(120deg,#2a3a1c,#12352e);border:1px solid rgba(255,200,61,.35)}
+.fin{display:flex;align-items:center;gap:28px;padding:32px;border-radius:24px;background:linear-gradient(120deg,#2a3a1c,#12352e);border:1px solid rgba(90, 200, 250,.35)}
 .fin .avatar{width:110px;height:110px;background-size:550px auto;background-position:-342px -27px;box-shadow:0 0 0 4px var(--jaune),0 10px 24px rgba(0,0,0,.4)}
 .fin h2{margin-top:0}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem;background:rgba(5,20,17,.8)}
@@ -130,3 +130,8 @@ footer a:hover{color:var(--ink)}
 h1,h2,h3,.logo,.salut,.tableau thead th,.btn{font-family:"Bagel Fat One","Nunito",sans-serif;font-weight:400;letter-spacing:.005em}
 h1{color:var(--jaune)}
 .logo{color:var(--jaune)} .logo b{color:var(--fuchsia)}
+
+/* Thème « Perroquet bleu » (13/12) */
+:root{--jaune:#5ac8fa;--rouge:#2ecc71;--rouge-fonce:#1b8a4a;--fuchsia:#2ecc71}
+.logo{color:#5ac8fa} .logo b{color:#3ddc84}
+.btn:not(.ghost),.cta{color:#062414}

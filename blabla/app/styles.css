@@ -158,8 +158,8 @@ main { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
 .pastille.ok { background: var(--green-bg); }
 .niveaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; } /* 6 niveaux = 2 rangées de 3 */
 /* ---------- Explications après une erreur ---------- */
-.explic { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 200, 61, .12); border: 1px solid rgba(255, 200, 61, .4); color: var(--ink); font-weight: 600; line-height: 1.5; text-align: left; }
-.explic b { color: var(--jaune, #ffc83d); }
+.explic { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(90, 200, 250, .12); border: 1px solid rgba(90, 200, 250, .4); color: var(--ink); font-weight: 600; line-height: 1.5; text-align: left; }
+.explic b { color: var(--jaune, #5ac8fa); }
 /* ---------- Parcours 6 mois ---------- */
 .parcours-carte { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; text-align: left; width: 100%; }
 .parcours-carte .big { font-size: 2rem; }
