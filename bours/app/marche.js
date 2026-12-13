@@ -29,7 +29,25 @@
     { sym: "JBS", nom: "Jack Bours", secteur: "Éducation", img: "jbs", prix: 27, vol: 0.3, tend: 0.1, beta: 1.1, per: 22, div: 0.01, profil: "Croissance", desc: "L'appli que vous êtes en train d'utiliser ! Elle apprend la Bourse avec de l'argent fictif. Croissance correcte, petit dividende." }
   ].map(a => Object.assign(a, { groupe: "jack" }));
   const FILIALES = JACK.filter(a => !a.holding), HOLDING = JACK.find(a => a.holding);
-  const TOUS = ACTIFS.concat(JACK);
+
+  /* Les cryptomonnaies (inventées). Pas d'entreprise derrière : ni PER, ni dividende. Très volatiles.
+     Le stablecoin JEUR vise 1,00 € en permanence. Pour rester simple, elles bougent aux mêmes « jours » que le reste
+     (en vrai, le marché crypto ne ferme jamais). */
+  const CRYPTO = [
+    { sym: "JGC", nom: "JungleCoin", secteur: "Réserve de valeur", prix: 2400, vol: 0.7, tend: 0.2, beta: 0.4, per: 0, div: 0, desc: "La première crypto de la jungle, avec un nombre d'unités limité. On l'appelle « l'or numérique ». Les autres cryptos suivent souvent ses mouvements." },
+    { sym: "LNA", nom: "Lianeum", secteur: "Smart contracts", prix: 180, vol: 0.85, tend: 0.18, beta: 0.5, per: 0, div: 0, desc: "Le réseau des programmes automatiques (smart contracts) : la plupart des applications crypto tournent dessus." },
+    { sym: "GPD", nom: "Guépard Chain", secteur: "Blockchain rapide", prix: 95, vol: 1.05, tend: 0.15, beta: 0.6, per: 0, div: 0, desc: "Une blockchain très rapide et peu chère. Concurrente de Lianeum : plus agitée, avec des pannes déjà arrivées." },
+    { sym: "PNT", nom: "Pontoon", secteur: "Couche 2", prix: 1.8, vol: 1.15, tend: 0.08, beta: 0.6, per: 0, div: 0, desc: "Une « couche 2 » : un réseau construit au-dessus de Lianeum pour faire des transactions plus vite et moins cher." },
+    { sym: "CLP", nom: "ColibriPay", secteur: "Paiements", prix: 0.55, vol: 0.95, tend: 0.06, beta: 0.5, per: 0, div: 0, desc: "Une crypto pensée pour envoyer de l'argent d'un pays à l'autre en quelques secondes. Très sensible aux décisions des autorités." },
+    { sym: "TKN", nom: "Toucan Token", secteur: "Token de plateforme", prix: 310, vol: 0.75, tend: 0.12, beta: 0.5, per: 0, div: 0, desc: "Le jeton d'une grande plateforme d'échange : il donne des réductions de frais. Son sort dépend de la santé de la plateforme." },
+    { sym: "MGO", nom: "Mangue Swap", secteur: "DeFi", prix: 7.5, vol: 1.2, tend: 0.1, beta: 0.6, per: 0, div: 0, desc: "Le jeton d'un échange décentralisé (DeFi) : on y échange des cryptos sans banque ni plateforme centrale. Risque de piratage." },
+    { sym: "ORC", nom: "Hibou Oracle", secteur: "Oracle", prix: 14, vol: 1.1, tend: 0.12, beta: 0.6, per: 0, div: 0, desc: "Un « oracle » : il apporte aux blockchains des infos du monde réel (prix, météo, résultats sportifs)." },
+    { sym: "ARN", nom: "Jungle Arena", secteur: "Jeux et NFT", prix: 0.9, vol: 1.35, tend: 0.0, beta: 0.7, per: 0, div: 0, desc: "Le jeton d'un jeu vidéo où les objets sont des NFT. Peut exploser si le jeu cartonne… et s'effondrer s'il est abandonné." },
+    { sym: "SGE", nom: "SingeCoin", secteur: "Memecoin", prix: 1.2, vol: 1.6, tend: -0.05, beta: 0.6, per: 0, div: 0, desc: "Un « memecoin » né d'une blague sur les réseaux sociaux. Aucun projet derrière : il peut tripler ou s'effondrer en quelques jours." },
+    { sym: "JUSD", nom: "Jungle Dollar", secteur: "Stablecoin", stable: true, prix: 0.92, vol: 0.004, tend: 0, beta: 0, per: 0, div: 0, desc: "Un stablecoin qui vise 1 dollar. Affiché en euros, son prix bouge donc un peu avec le dollar. Stable ne veut pas dire sans risque." },
+    { sym: "JEUR", nom: "Jungle Euro", secteur: "Stablecoin", stable: true, prix: 1, vol: 0.004, tend: 0, beta: 0, per: 0, div: 0, desc: "Un stablecoin qui vise 1,00 € grâce à des réserves. Sert d'abri entre deux achats de cryptos. Stable ne veut pas dire sans risque." }
+  ].map(a => Object.assign(a, { groupe: "crypto" }));
+  const TOUS = ACTIFS.concat(JACK, CRYPTO);
 
   const ETF = { sym: "JB10", nom: "ETF JB10", secteur: "ETF", etf: true, groupe: "jungle", desc: "ETF qui copie l'indice JUNGLE 10 : en l'achetant, vous avez un peu des 10 entreprises d'un coup. Il est « capitalisant » : les dividendes sont réinvestis dans le fonds au lieu d'être versés." };
   const INDICES = {
@@ -43,6 +61,8 @@
   const NEWS_MOINS = ["{nom} déçoit avec ses résultats", "{nom} rappelle des produits défectueux", "Enquête des autorités sur {nom}", "{nom} perd un client important", "{nom} abaisse ses prévisions pour l'année"];
   const NEWS_PLUS_JACK = ["{nom} sort une nouvelle version, les utilisateurs adorent", "{nom} dépasse un million d'utilisateurs", "{nom} signe un partenariat avec une grande marque", "{nom} publie des résultats meilleurs que prévu", "{nom} cartonne sur les réseaux sociaux"];
   const NEWS_MOINS_JACK = ["{nom} : une mise à jour ratée fâche les utilisateurs", "{nom} déçoit avec ses résultats", "{nom} perd un partenaire important", "Panne de plusieurs heures chez {nom}", "{nom} repousse le lancement de sa nouvelle version"];
+  const NEWS_PLUS_CRYPTO = ["Une grande plateforme ajoute {nom}", "{nom} : un grand fonds annonce en acheter", "Les réseaux sociaux s'emballent pour {nom}"];
+  const NEWS_MOINS_CRYPTO = ["Piratage d'une plateforme : {nom} chute", "Les autorités enquêtent sur la promotion de {nom}", "Un gros détenteur vend tous ses {nom}"];
   const NEWS_GROUPE = [
     ["Jack World bat son record de visiteurs : tout le groupe en profite", 1], ["NEW DUC annonce une nouvelle filiale, les investisseurs applaudissent le groupe", 1],
     ["Panne géante sur tous les sites Jack World : le groupe recule", -1], ["NEW DUC change de directeur surprise : tout le groupe tangue", -1]
@@ -100,7 +120,7 @@
     TOUS.forEach(a => { if (!(a.secteur in secteurs)) secteurs[a.secteur] = gauss() * 0.006; });
     let marche = 0.0003 + gauss() * 0.009;
     if (choc) marche = -choc.force + gauss() * 0.018;
-    return { marche, secteurs, fJack: gauss() * 0.007, choc, news: null, groupe: 0 };
+    return { marche, secteurs, fJack: gauss() * 0.007, fCrypto: gauss() * 0.028, choc, news: null, groupe: 0 };
   }
 
   /* Calcule la bougie du jour j pour chaque actif de la liste (les filiales avant la holding). */
@@ -122,12 +142,16 @@
         // La maison mère suit la moyenne de ses filiales, avec un peu de bruit
         gap = sg / nf * 0.9 + gauss() * sd * 0.1;
         ret = sr / nf * 0.9 + a.tend / 252 * 0.1 + gauss() * sd * 0.3;
+      } else if (a.stable) {
+        // Stablecoin : revient toujours vers 1,00 €
+        gap = 0; ret = a.sym === "JUSD" ? -Math.log(prev / a.prix) * 0.05 + gauss() * 0.003 : -Math.log(prev / a.prix) * 0.6 + gauss() * 0.0006; // le dollar bouge un peu face à l'euro
       } else {
         gap = gauss() * sd * 0.25;
         if (a.groupe === "jack" && ctx.groupe) gap += ctx.groupe;
         if (ctx.news && ctx.news.sym === a.sym) { gap += ctx.news.ampleur; volMult = 3 + alea() * 2; }
         if (ctx.choc && a.sym === "LNS") gap += 0.01; // la santé résiste un peu mieux
         ret = a.tend / 252 + a.beta * ctx.marche + ctx.secteurs[a.secteur] + (a.groupe === "jack" ? ctx.fJack : 0) + gauss() * sd * 0.75;
+        if (a.groupe === "crypto") ret += ctx.fCrypto * (a.vol / 0.7) + (ctx.choc ? -0.012 : 0); // les cryptos bougent ensemble, et fort
       }
       if (a.groupe === "jack" && ctx.groupe) volMult = Math.max(volMult, 2.5);
       if (a.groupe === "jack" && !a.holding) { sg += gap; sr += ret; nf++; }
@@ -167,10 +191,10 @@
     }
     // Actualité d'une entreprise
     if (alea() < 0.045) {
-      const a = tirer(TOUS.filter(x => !x.holding));
+      const a = tirer(TOUS.filter(x => !x.holding && !x.stable));
       const plus = alea() < 0.55;
       const ampleur = (0.04 + alea() * 0.09) * (plus ? 1 : -1);
-      const liste = a.groupe === "jack" ? (plus ? NEWS_PLUS_JACK : NEWS_MOINS_JACK) : (plus ? NEWS_PLUS : NEWS_MOINS);
+      const liste = a.groupe === "jack" ? (plus ? NEWS_PLUS_JACK : NEWS_MOINS_JACK) : a.groupe === "crypto" ? (plus ? NEWS_PLUS_CRYPTO : NEWS_MOINS_CRYPTO) : (plus ? NEWS_PLUS : NEWS_MOINS);
       ctx.news = { sym: a.sym, ampleur };
       evts.push({ type: "news", sym: a.sym, texte: (plus ? "🟢 " : "🔴 ") + tirer(liste).replace("{nom}", a.nom) });
     }
@@ -221,5 +245,5 @@
     return d;
   }
 
-  window.JB_MARCHE = { ACTIFS, JACK, FILIALES, HOLDING, ETF, INDICES, JOURS_HISTO, PERIODE_DIVIDENDE, creer, completer, avancer, bougies, prix, variation, info, estIndice, per, rendement, date, tous: () => ACTIFS.concat([ETF], JACK) };
+  window.JB_MARCHE = { ACTIFS, JACK, CRYPTO, FILIALES, HOLDING, ETF, INDICES, JOURS_HISTO, PERIODE_DIVIDENDE, creer, completer, avancer, bougies, prix, variation, info, estIndice, per, rendement, date, tous: () => ACTIFS.concat([ETF], JACK, CRYPTO) };
 })();

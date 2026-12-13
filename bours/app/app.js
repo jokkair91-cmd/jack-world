@@ -45,7 +45,15 @@
     const t = document.createElement("div"); t.className = "toast " + (type || ""); t.innerHTML = html;
     $("#toasts").appendChild(t); setTimeout(() => t.classList.add("part"), 3800); setTimeout(() => t.remove(), 4300);
   }
-  function jack(html, classe) { return `<div class="jack ${classe || ""}"><img src="images/icone.svg" alt="" class="jack-avatar"><div class="jack-bulle"><b>Jack</b><div>${html}</div></div></div>`; }
+  // Logo d'un actif : filiales Jack World (icônes des applis) ou badge de la jungle (entreprises, ETF, indices)
+  // Icônes illustrées des leçons (ajoutées lot par lot) ; sinon l'emoji d'origine
+  const ICONES_LECONS = new Set(["bourse","action","acheter","indices","risque","bougies","tendances","supports","volume","moyennes","ordres","stoploss","taille","diversif","ratio","resultats","per","dividende","etf","composes","biais","krachs","obligations","fiscalite","methode","jw-groupe","jw-croissance","jw-ensemble","crypto","crypto-securite","enveloppes","levier","decouvert","devises","matieres","immobilier","macro","vie-action","bitcoin","ethereum","familles-crypto","wallets","acheter-crypto","defi","nft","cycles-crypto","fisc-crypto","arnaques-crypto","indices-monde","carnet","indicateurs","styles","fonds","bilan","calendrier","secteurs","courtier","risque-avance"]);
+  const iconeLecon = (l, cls = "ic-lecon") => ICONES_LECONS.has(l.id) ? `<img class="${cls}" src="images/lecons/${l.id}.webp" alt="">` : l.emoji;
+  function iconeActif(a) { return a.img ? `images/jack/${a.img}.png` : `images/societes/${a.sym}.webp`; }
+  function jack(html, classe, pose) {
+    // Jack le caméléon : une pose selon la situation (vert si ça va bien, gêné si c'est raté)
+    pose = pose || (classe === "ok" ? "hausse" : classe === "ko" ? "oups" : "");
+    return `<div class="jack ${classe || ""}"><img src="images/jack/jack${pose ? "-" + pose : ""}.webp" alt="" class="jack-avatar"><div class="jack-bulle"><b>Jack</b><div>${html}</div></div></div>`; }
 
   /* ---------- voix ---------- */
   let voixFr = null;
@@ -132,6 +140,8 @@
     const h = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
     const v = h[0] || "accueil";
     majNav(v);
+    { const ind = S.m.indice, a = ind[ind.length - 1].c, b = (ind[ind.length - 2] || ind[ind.length - 1]).c;
+      document.body.dataset.marche = a >= b ? "hausse" : "baisse"; } // Jack vert ou rouge selon le marché
     const vue = $("#vue");
     vue.className = "vue vue-" + v;
     ({ accueil: vueAccueil, apprendre: vueApprendre, lecon: () => vueLecon(h[1], h[2]), quiz: () => vueQuiz("lecon", h[1], h[2]), test: () => vueQuiz("test", h[1]), cartes: vueCartes, glossaire: vueGlossaire, simulateur: vueSimulateur, jackworld: vueJackWorld, reglages: vueReglages }[v] || vueAccueil)(vue);
@@ -149,14 +159,14 @@
     const nbM = Object.keys(P.missions).length;
     vue.innerHTML = `
       <section class="bienvenue">
-        ${jack(`${P.prenom ? "Salut " + esc(P.prenom) + " !" : "Salut !"} ${suite ? "On continue ?" : "Tu as tout terminé, bravo !"}<br><span class="doux">💡 ${esc(astuce)}</span>`)}
+        ${jack(`${P.prenom ? "Salut " + esc(P.prenom) + " !" : "Salut !"} ${suite ? "On continue ?" : "Tu as tout terminé, bravo !"}<br><span class="doux">💡 ${esc(astuce)}</span>`, "", document.body.dataset.marche)}
       </section>
       <div class="grille-accueil">
         <section class="carte">
           <h2>📚 Ma progression</h2>
           <div class="niveaux-mini">${N.map((n, i) => `
             <a class="niveau-mini ${niveauDebloque(i) ? "" : "verrou"}" href="#/apprendre">
-              <span class="em">${niveauDebloque(i) ? n.emoji : "🔒"}</span>
+              <span class="em"><img class="badge-niv ${niveauDebloque(i) ? "" : "ferme"}" src="images/niveaux/${n.id}.webp" alt=""></span>
               <span class="nom">${esc(n.nom)}<small>${esc(n.sousTitre)}</small></span>
               <span class="barre"><span style="width:${avancementNiveau(n)}%"></span></span>
               <span class="val">${(P.tests[n.id] || 0) >= REUSSITE ? "✅" : avancementNiveau(n) + " %"}</span>
@@ -184,7 +194,7 @@
       </a>
       <section class="carte">
         <h2>🏅 Missions <span class="doux">${nbM} / ${MISSIONS.length}</span></h2>
-        <div class="missions">${MISSIONS.map(m => `<div class="mission ${P.missions[m.id] ? "faite" : ""}"><span class="em">${P.missions[m.id] ? "✅" : m.emoji}</span><div><b>${esc(m.titre)}</b><small>${esc(m.texte)}</small></div></div>`).join("")}</div>
+        <div class="missions">${MISSIONS.map(m => `<div class="mission ${P.missions[m.id] ? "faite" : ""}"><span class="em"><img class="med-mission" src="images/missions/${m.id}.webp" alt="">${P.missions[m.id] ? `<i class="coche" aria-label="réussie"></i>` : ""}</span><div><b>${esc(m.titre)}</b><small>${esc(m.texte)}</small></div></div>`).join("")}</div>
       </section>
       <p class="avertissement">Tout est fictif : argent, entreprises et prix. Jack Bours sert à apprendre, ce n'est pas un conseil en investissement.</p>`;
   }
@@ -196,12 +206,12 @@
       ${N.map((n, i) => {
         const ok = niveauDebloque(i), t = P.tests[n.id];
         return `<section class="niveau carte ${ok ? "" : "verrou"} ${n.bonus ? "bonus" : ""}">
-          <div class="niveau-tete"><span class="em">${ok ? n.emoji : "🔒"}</span><div><h2>${n.bonus ? "Bonus" : "Niveau " + (i + 1)} · ${esc(n.nom)}</h2><p class="doux">${esc(n.sousTitre)}</p></div>
+          <div class="niveau-tete"><span class="em"><img class="badge-niv grand ${ok ? "" : "ferme"}" src="images/niveaux/${n.id}.webp" alt=""></span><div><h2>${n.bonus ? "Bonus" : "Niveau " + (i + 1)} · ${esc(n.nom)}</h2><p class="doux">${esc(n.sousTitre)}</p></div>
             <div class="niveau-test">${ok ? `<a class="btn ${avancementNiveau(n) === 100 && !(t >= REUSSITE) ? "principal" : ""}" href="#/test/${n.id}">🎓 Test de passage${t != null ? " · " + Math.round(t / 10) + "/10" : ""}</a>` : `<span class="doux">Réussis le test du niveau ${i} pour débloquer</span>`}</div></div>
           <div class="lecons">${n.lecons.map(l => {
             const s = P.quiz[l.id];
             return `<a class="lecon-tuile ${ok ? "" : "inactif"}" ${ok ? `href="#/lecon/${n.id}/${l.id}"` : ""}>
-              <span class="em">${l.emoji}</span><b>${esc(l.titre)}</b>
+              <span class="em">${iconeLecon(l)}</span><b>${esc(l.titre)}</b>
               <small>${s != null ? (s >= REUSSITE ? "✅ " : "🔁 ") + "Quiz : " + s + " %" : P.lues[l.id] ? "Lue · quiz à faire" : "Nouvelle"}</small></a>`;
           }).join("")}</div></section>`;
       }).join("")}`;
@@ -226,16 +236,16 @@
     const idx = n.lecons.indexOf(l), prec = n.lecons[idx - 1], suiv = n.lecons[idx + 1];
     const mission = l.mission && MISSIONS.find(m => m.id === l.mission);
     vue.innerHTML = `
-      <nav class="fil"><a href="${n.bonus ? "#/jackworld" : "#/apprendre"}">${n.bonus ? "Espace Jack World" : "Apprendre"}</a> › ${n.emoji} ${esc(n.nom)} › ${esc(l.titre)}</nav>
+      <nav class="fil"><a href="${n.bonus ? "#/jackworld" : "#/apprendre"}">${n.bonus ? "Espace Jack World" : "Apprendre"}</a> › ${esc(n.nom)} › ${esc(l.titre)}</nav>
       <article class="lecon carte">
-        <h1><span class="em">${l.emoji}</span> ${esc(l.titre)}</h1>
+        <h1><span class="em">${iconeLecon(l, "ic-lecon grand")}</span> ${esc(l.titre)}</h1>
         <div class="actions-voix"><button class="btn" id="ecouter">🔊 Jack m'explique</button><button class="btn discret" id="stop">⏹ Stop</button></div>
         ${l.texte.map(p => `<p>${esc(p)}</p>`).join("")}
         ${illustration(l)}
         <div class="retenir"><h3>📌 À retenir</h3><ul>${l.retenir.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
         <h3>🃏 Cartes mémoire <small class="doux">(clique pour retourner)</small></h3>
         <div class="flips">${l.cartes.map(c => `<button class="flip"><span class="recto">${esc(c.r)}</span><span class="verso">${esc(c.v)}</span></button>`).join("")}</div>
-        ${mission ? `<a class="mission-lien" href="#/simulateur">${mission.emoji} <b>À essayer dans le simulateur :</b> ${esc(mission.texte)} ${P.missions[mission.id] ? "✅" : "→"}</a>` : ""}
+        ${mission ? `<a class="mission-lien" href="#/simulateur"><img class="med-mission petit" src="images/missions/${mission.id}.webp" alt=""> <b>À essayer dans le simulateur :</b> ${esc(mission.texte)} ${P.missions[mission.id] ? "✅" : "→"}</a>` : ""}
         <div class="bas-lecon">
           <a class="btn principal large" href="#/quiz/${n.id}/${l.id}">✏️ Faire le quiz (${l.quiz.length} questions)${P.quiz[l.id] != null ? " · meilleur : " + P.quiz[l.id] + " %" : ""}</a>
           <div class="prec-suiv">${prec ? `<a class="btn discret" href="#/lecon/${n.id}/${prec.id}">← ${esc(prec.titre)}</a>` : "<span></span>"}${suiv ? `<a class="btn discret" href="#/lecon/${n.id}/${suiv.id}">${esc(suiv.titre)} →</a>` : `<a class="btn discret" href="#/test/${n.id}">🎓 Test du niveau →</a>`}</div>
@@ -256,7 +266,7 @@
       const l = n.lecons.find(x => x.id === lid); if (!l) { location.hash = "#/apprendre"; return; }
       titre = "Quiz · " + l.titre; questions = melanger(l.quiz).map(q => preparer(q, l)); retour = `#/lecon/${n.id}/${l.id}`; cleScore = l.id;
     } else {
-      titre = "Test de passage · " + n.emoji + " " + n.nom;
+      titre = "Test de passage · " + n.nom;
       const tout = []; n.lecons.forEach(l => l.quiz.forEach(q => tout.push(preparer(q, l))));
       questions = melanger(tout).slice(0, 10); retour = n.bonus ? "#/jackworld" : "#/apprendre"; cleScore = n.id;
     }
@@ -301,7 +311,7 @@
       const msg = reussi ? (debloque ? `🎉 Niveau ${esc(NS.nom)} débloqué !` : "Bravo, c'est validé !") : `Il faut ${REUSSITE} % pour valider. Relis la leçon et réessaie, tu vas y arriver.`;
       vue.innerHTML = `<section class="quiz carte fin-quiz">
         <div class="score ${reussi ? "hausse" : "baisse"}">${bons} / ${questions.length}</div>
-        ${jack(msg, reussi ? "ok" : "ko")}
+        ${jack(msg, reussi ? "ok" : "ko", reussi ? "trophee" : "oups")}
         <div class="bas-lecon">${suite}<button class="btn" id="refaire">🔁 Recommencer</button></div></section>`;
       parler(reussi ? (debloque ? "Bravo ! Niveau " + NS.nom + " débloqué !" : "Bravo, c'est validé !") : "Il faut 70 pour cent pour valider. Tu vas y arriver.");
       $("#refaire").onclick = () => vueQuiz(mode, nid, lid, vue);
@@ -312,7 +322,7 @@
   /* ================= CARTES MÉMOIRE ================= */
   function vueCartes(vue, toutes) {
     const actives = cartesActives(), file = melanger(toutes ? actives : cartesDues());
-    if (!actives.length) { vue.innerHTML = `<h1>🃏 Réviser</h1>${jack("Ouvre une première leçon : ses cartes mémoire arriveront ici automatiquement.")}<a class="btn principal" href="#/apprendre">Aller aux leçons</a>`; return; }
+    if (!actives.length) { vue.innerHTML = `<h1>🃏 Réviser</h1>${jack("Ouvre une première leçon : ses cartes mémoire arriveront ici automatiquement.", "", "lit")}<a class="btn principal" href="#/apprendre">Aller aux leçons</a>`; return; }
     if (!file.length) {
       const prochaine = Math.min(...actives.map(c => P.cartes[c.cle] ? P.cartes[c.cle].prochaine : Date.now()));
       vue.innerHTML = `<h1>🃏 Réviser</h1>${jack(`Rien à réviser pour l'instant, tout est frais dans ta tête ! Prochaine révision : <b>${new Date(prochaine).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</b>.`)}
@@ -322,7 +332,7 @@
     }
     let i = 0, sues = 0;
     function afficher() {
-      if (i >= file.length) { vue.innerHTML = `<h1>🃏 Réviser</h1>${jack(`Séance terminée : ${sues} / ${file.length} sues du premier coup. À demain !`, "ok")}${boites(actives)}<a class="btn principal" href="#/accueil">Retour à l'accueil</a>`; return; }
+      if (i >= file.length) { vue.innerHTML = `<h1>🃏 Réviser</h1>${jack(`Séance terminée : ${sues} / ${file.length} sues du premier coup. À demain !`, "ok", "trophee")}${boites(actives)}<a class="btn principal" href="#/accueil">Retour à l'accueil</a>`; return; }
       const c = file[i];
       vue.innerHTML = `<h1>🃏 Réviser <span class="doux">${i + 1} / ${file.length}</span></h1>
         <div class="grande-carte" id="gc"><div class="gc-niveau">${c.niveau.emoji} ${esc(c.lecon.titre)}</div><div class="gc-recto">${esc(c.r)}</div><div class="gc-verso" hidden>${esc(c.v)}</div></div>
@@ -377,6 +387,7 @@
     reussirMission("premier-achat");
     if (sym === "JB10") reussirMission("acheter-etf");
     if (M.info(sym).groupe === "jack") reussirMission("action-jack");
+    if (M.info(sym).groupe === "crypto") reussirMission("premiere-crypto");
     if (sym === "NDC") reussirMission("maison-mere");
     if (type === "limite") reussirMission("ordre-limite");
     return true;
@@ -515,7 +526,7 @@
       </div>
       <div class="sim-grille">
         <aside class="carte sim-liste"><h3>Le marché <small class="doux">(fictif)</small></h3>
-          <div class="segm segm-marche" id="marches">${[["tout", "Tout"], ["jungle", "🌴 Jungle"], ["jack", "🌍 Jack"]].map(([v, t]) => `<button data-m="${v}">${t}</button>`).join("")}</div>
+          <div class="segm segm-marche" id="marches">${[["tout", "Tout"], ["jungle", "Jungle"], ["jack", "Jack"], ["crypto", "Crypto"]].map(([v, t]) => `<button data-m="${v}">${t}</button>`).join("")}</div>
           <div id="liste"></div></aside>
         <section class="carte sim-centre">
           <div id="entete"></div>
@@ -588,13 +599,15 @@
     const ligne = a => {
       const sym = a.sym, v = M.variation(S.m, sym), pos = S.positions[sym], idx = M.estIndice(sym);
       return `<button class="actif ${S.selection === sym ? "on" : ""} ${idx ? "indice" : ""}" data-sym="${sym}">
-        <span class="a-nom"><b>${idx ? "📊" : a.img ? `<img class="a-ico" src="images/jack/${a.img}.png" alt="">` + sym : sym}</b> ${esc(idx ? a.court : a.nom)}<small>${esc(a.secteur)}${pos ? " · 💼 " + pos.qte : ""}</small></span>
+        <span class="a-nom"><img class="a-ico" src="${iconeActif(a)}" alt=""><b>${esc(idx ? a.court : a.nom)}</b><small>${idx ? "" : sym + " · "}${esc(a.secteur)}${pos ? " · 💼 " + pos.qte : ""}</small></span>
         <canvas class="spark" data-spark="${sym}"></canvas>
         <span class="a-prix">${nb(M.prix(S.m, sym))}<small class="${signe(v)}">${pct(v)}</small></span></button>`;
     };
     const jungle = [M.INDICES.INDICE].concat(M.ACTIFS, [M.ETF]), jackL = [M.INDICES.IJW, M.HOLDING].concat(M.FILIALES);
-    $("#liste").innerHTML = (S.vue.marche !== "jack" ? (S.vue.marche === "tout" ? `<div class="liste-titre">🌴 Marché de la jungle</div>` : "") + jungle.map(ligne).join("") : "") +
-      (S.vue.marche !== "jungle" ? `<div class="liste-titre">🌍 Groupe Jack World <small>cotation inventée</small></div>` + jackL.map(ligne).join("") : "");
+    const voir = g => S.vue.marche === "tout" || S.vue.marche === g;
+    $("#liste").innerHTML = (voir("jungle") ? (S.vue.marche === "tout" ? `<div class="liste-titre">🌴 Marché de la jungle</div>` : "") + jungle.map(ligne).join("") : "") +
+      (voir("jack") ? `<div class="liste-titre">🌍 Groupe Jack World <small>cotation inventée</small></div>` + jackL.map(ligne).join("") : "") +
+      (voir("crypto") ? `<div class="liste-titre">🪙 Cryptomonnaies <small>inventées, très volatiles</small></div>` + M.CRYPTO.map(ligne).join("") : "");
     $$("canvas[data-spark]").forEach(cv => {
       const sym = cv.dataset.spark, b = M.bougies(S.m, sym), vals = b.slice(-30).map(x => x.c);
       G.mini(cv, vals, vals[vals.length - 1] >= vals[0] ? getComputedStyle(document.documentElement).getPropertyValue("--vert") : getComputedStyle(document.documentElement).getPropertyValue("--rouge"));
@@ -604,7 +617,7 @@
   function majEntete() {
     const sym = S.selection, idx = M.estIndice(sym), info = M.info(sym);
     const b = M.bougies(S.m, sym), der = b[b.length - 1], v = M.variation(S.m, sym);
-    $("#entete").innerHTML = `<div class="entete-actif"><div><h2>${info.img ? `<img class="titre-ico" src="images/jack/${info.img}.png" alt="">` : ""}${esc(info.nom)} <small class="doux">${idx ? "" : sym}</small></h2><span class="tag">${esc(info.secteur)}</span>${info.profil ? ` <span class="tag">${esc(info.profil)}</span>` : ""}${info.groupe === "jack" ? ` <span class="tag jw">🌍 Groupe Jack World</span>` : ""}</div>
+    $("#entete").innerHTML = `<div class="entete-actif"><div><h2><img class="titre-ico" src="${iconeActif(info)}" alt="">${esc(info.nom)} <small class="doux">${idx ? "" : sym}</small></h2><span class="tag">${esc(info.secteur)}</span>${info.profil ? ` <span class="tag">${esc(info.profil)}</span>` : ""}${info.groupe === "jack" ? ` <span class="tag jw">🌍 Groupe Jack World</span>` : ""}</div>
       <div class="entete-prix"><b>${idx ? nb(der.c) + " pts" : eur(der.c)}</b><span class="${signe(v)}">${pct(v)} aujourd'hui</span></div></div>`;
     const per = idx ? null : M.per(S.m, sym), rdt = idx ? 0 : M.rendement(sym), pos = S.positions[sym];
     const b20 = b.slice(-20), haut20 = Math.max(...b20.map(x => x.h)), bas20 = Math.min(...b20.map(x => x.l));
@@ -614,8 +627,8 @@
         <div><small>Sur 1 mois</small><b class="${signe(v20)}">${pct(v20)}</b></div>
         <div><small>Plus haut 1 mois</small><b>${nb(haut20)}</b></div>
         <div><small>Plus bas 1 mois</small><b>${nb(bas20)}</b></div>
-        ${per ? `<div title="Prix ÷ bénéfice par action"><small>PER</small><b>${nb(per, 1)}</b></div>` : !idx && !info.etf ? `<div title="Pas de bénéfice : le PER ne veut rien dire"><small>PER</small><b>aucun (pas de bénéfice)</b></div>` : ""}
-        ${!idx && !info.etf ? `<div title="Dividende annuel ÷ prix"><small>Rendement dividende</small><b>${rdt ? nb(rdt, 1) + " %" : "aucun"}</b></div>` : ""}
+        ${per ? `<div title="Prix ÷ bénéfice par action"><small>PER</small><b>${nb(per, 1)}</b></div>` : info.groupe === "crypto" ? `<div title="Une crypto n'a pas d'entreprise derrière"><small>PER</small><b>sans objet</b></div>` : !idx && !info.etf ? `<div title="Pas de bénéfice : le PER ne veut rien dire"><small>PER</small><b>aucun (pas de bénéfice)</b></div>` : ""}
+        ${!idx && !info.etf && info.groupe !== "crypto" ? `<div title="Dividende annuel ÷ prix"><small>Rendement dividende</small><b>${rdt ? nb(rdt, 1) + " %" : "aucun"}</b></div>` : ""}
         ${pos ? `<div><small>Ma position</small><b>${pos.qte} × PRU ${nb(pos.pru)}</b></div>` : ""}
       </div>`;
   }
@@ -634,12 +647,12 @@
     const t = $("#ticket"); if (!t) return;
     const sym = S.selection;
     if (sym === "INDICE") {
-      t.innerHTML = `<h3>🛒 Passer un ordre</h3>${jack("On ne peut pas acheter un indice directement. Pour avoir tout le JUNGLE 10 d'un coup, achète l'<b>ETF JB10</b> : il le copie.")}<button class="btn principal large" id="vers-etf">Voir l'ETF JB10</button>`;
+      t.innerHTML = `<h3>🛒 Passer un ordre</h3>${jack("On ne peut pas acheter un indice directement. Pour avoir tout le JUNGLE 10 d'un coup, achète l'<b>ETF JB10</b> : il le copie.", "", "explique")}<button class="btn principal large" id="vers-etf">Voir l'ETF JB10</button>`;
       $("#vers-etf").onclick = () => choisir("JB10");
       return;
     }
     if (sym === "IJW") {
-      t.innerHTML = `<h3>🛒 Passer un ordre</h3>${jack("L'indice JACK WORLD ne s'achète pas. Pour avoir un bout de tout le groupe d'un coup, achète la maison mère, <b>NEW DUC</b> : elle possède toutes les filiales.")}<button class="btn principal large" id="vers-ndc">Voir NEW DUC</button>`;
+      t.innerHTML = `<h3>🛒 Passer un ordre</h3>${jack("L'indice JACK WORLD ne s'achète pas. Pour avoir un bout de tout le groupe d'un coup, achète la maison mère, <b>NEW DUC</b> : elle possède toutes les filiales.", "", "explique")}<button class="btn principal large" id="vers-ndc">Voir NEW DUC</button>`;
       $("#vers-ndc").onclick = () => choisir("NDC");
       return;
     }
@@ -812,7 +825,7 @@
       <section class="carte">
         <h2>📚 Le cours <span class="doux">${nj.lecons.filter(leconReussie).length} / ${nj.lecons.length} leçons</span></h2>
         <div class="lecons">${nj.lecons.map(l => { const s = P.quiz[l.id];
-          return `<a class="lecon-tuile" href="#/lecon/${nj.id}/${l.id}"><span class="em">${l.emoji}</span><b>${esc(l.titre)}</b><small>${s != null ? (s >= REUSSITE ? "✅ " : "🔁 ") + "Quiz : " + s + " %" : P.lues[l.id] ? "Lue · quiz à faire" : "Nouvelle"}</small></a>`; }).join("")}
+          return `<a class="lecon-tuile" href="#/lecon/${nj.id}/${l.id}"><span class="em">${iconeLecon(l)}</span><b>${esc(l.titre)}</b><small>${s != null ? (s >= REUSSITE ? "✅ " : "🔁 ") + "Quiz : " + s + " %" : P.lues[l.id] ? "Lue · quiz à faire" : "Nouvelle"}</small></a>`; }).join("")}
           <a class="lecon-tuile" href="#/test/${nj.id}"><span class="em">🎓</span><b>Test Jack World</b><small>${t != null ? (t >= REUSSITE ? "✅ " : "🔁 ") + Math.round(t / 10) + "/10" : "10 questions"}</small></a>
         </div>
       </section>
@@ -831,7 +844,7 @@
 
       <section class="carte">
         <h2>🏅 Missions Jack World <span class="doux">${mJack.filter(m => P.missions[m.id]).length} / ${mJack.length}</span></h2>
-        <div class="missions">${mJack.map(m => `<div class="mission ${P.missions[m.id] ? "faite" : ""}"><span class="em">${P.missions[m.id] ? "✅" : m.emoji}</span><div><b>${esc(m.titre)}</b><small>${esc(m.texte)}</small></div></div>`).join("")}</div>
+        <div class="missions">${mJack.map(m => `<div class="mission ${P.missions[m.id] ? "faite" : ""}"><span class="em"><img class="med-mission" src="images/missions/${m.id}.webp" alt="">${P.missions[m.id] ? `<i class="coche" aria-label="réussie"></i>` : ""}</span><div><b>${esc(m.titre)}</b><small>${esc(m.texte)}</small></div></div>`).join("")}</div>
       </section>
       <p class="avertissement">Cotations inventées : NEW DUC et ses filiales ne sont pas en Bourse. Jack Bours sert à apprendre, ce n'est pas un conseil en investissement.</p>`;
 
@@ -897,7 +910,23 @@
   }
 
   /* ---------- démarrage ---------- */
-  $("#nav").innerHTML = NAV.map(([v, e, t]) => `<a href="#/${v}" data-v="${v}"><span class="em">${e}</span><span>${t}</span></a>`).join("");
+  $("#nav").innerHTML = NAV.map(([v, e, t]) => `<a href="#/${v}" data-v="${v}"><img class="nav-ico" src="images/menu/${v}.webp" alt=""><span>${t}</span></a>`).join("");
   window.addEventListener("hashchange", route);
   route();
+
+  /* Finition V5 : plus d'émojis en tête des titres, boutons et étiquettes (les icônes illustrées les remplacent).
+     Ne touche qu'à l'affichage : les textes des cours, des actualités et des messages restent intacts. */
+  const EMOJI_DEBUT = /^\s*(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})(?:\uFE0F|\u200D\p{Extended_Pictographic})*\s*)+/u;
+  const A_NETTOYER = "h1, h2, h3, .btn, .liste-titre, .segm button, .niveau-test a, .sim-barre button";
+  function nettoyerEmojis(racine) {
+    racine.querySelectorAll(A_NETTOYER).forEach(el => {
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP });
+      const t = w.nextNode();
+      if (t && EMOJI_DEBUT.test(t.nodeValue)) { const reste = t.nodeValue.replace(EMOJI_DEBUT, ""); if (reste.trim() || el.textContent.trim() !== t.nodeValue.trim()) t.nodeValue = reste; }
+    });
+  }
+  let nettoyagePrevu = false;
+  new MutationObserver(() => { if (!nettoyagePrevu) { nettoyagePrevu = true; requestAnimationFrame(() => { nettoyagePrevu = false; nettoyerEmojis(document.body); }); } })
+    .observe(document.body, { childList: true, subtree: true });
+  nettoyerEmojis(document.body);
 })();
