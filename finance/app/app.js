@@ -18,6 +18,15 @@ const PAGES = [
   { id: 'analyses', nom: 'Analyses', icone: 'barres' },
 ];
 
+/* ---------- Icônes 3D (bleu nuit et or) ---------- */
+const IMG3D = new Set(['maison','panier','couverts','carburant','eclair','manette','sac','coeur','salaire','cadeau','wifi','bouclier','telephone','ecran','avion','voiture','tirelire','banque','pieces','livre','plante','sport','enfant','animal']);
+function ic3(nom) { return IMG3D.has(nom) ? `<img class="ic3d" src="images/cat/${nom}.webp" alt="" loading="lazy">` : ic(nom); }
+/* Paul, le hibou banquier : une pose et une phrase selon la situation */
+function paul(pose, html, action = '') {
+  return `<div class="carte paul"><img class="paul-img" src="images/paul/${pose}.webp" alt=""><div class="paul-bulle"><b>Paul</b><p>${html}</p></div>${action}</div>`;
+}
+const imgMenu = id => `<img class="ic-menu" src="images/menu/${id}.webp" alt="">`;
+
 /* ---------- Outils d'affichage ---------- */
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('visible');
@@ -58,11 +67,20 @@ function progres(pct, classe = '') {
   const c = classe || (pct > 100 ? 'depasse' : pct >= 90 ? 'proche' : '');
   return `<div class="progres ${c}"><span style="width:${Math.min(100, Math.max(0, pct))}%"></span></div>`;
 }
+function imageCompte(c) {
+  const n = `${c.id || ''} ${c.nom || ''}`.toLowerCase();
+  if (c.type === 'courant') return /joint/.test(n) ? 'joint' : 'courant';
+  if (c.type === 'epargne') return /ldd|lep|pel|cel|codevi/.test(n) ? 'livret2' : 'livret';
+  if (c.type === 'placement') return /assurance/.test(n) ? 'assurance' : 'bourse';
+  return '';
+}
 function badgeBanque(c) {
+  const img = imageCompte(c);
+  if (img) return `<span class="logo-banque logo-compte"><img src="images/comptes/${img}.webp" alt=""></span>`;
   const init = (c.banque || c.nom).split(/\s+/).map(m => m[0]).join('').slice(0, 3).toUpperCase();
   return `<span class="logo-banque" style="background:${echapper(c.couleur || '#555')}">${echapper(init)}</span>`;
 }
-function puceCategorie(cat) { return `<span class="etiquette-cat">${ic(cat.icone)}${echapper(cat.nom)}</span>`; }
+function puceCategorie(cat) { return `<span class="etiquette-cat">${ic3(cat.icone)}${echapper(cat.nom)}</span>`; }
 function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
 function budgetTotal() { return arrondi(categoriesDepense().reduce((s, c) => s + (Number(c.budget) || 0), 0)); }
 function moisEstCourant() { return moisSel === moisCourant(); }
@@ -88,8 +106,12 @@ function alertes() {
 /* ---------- Structure : menu et en-tête ---------- */
 function rendreMenu(page) {
   const nbCharges = etat.charges.filter(c => !chargeRegleeCeMois(c, moisSel)).length;
-  $('#menu').innerHTML = PAGES.map(p => `<a href="#/${p.id}" class="${p.id === page ? 'actif' : ''}">${ic(p.icone)}<span>${p.nom}</span>${p.id === 'charges' && nbCharges ? `<span class="compteur" title="Charges à régler ce mois">${nbCharges}</span>` : ''}</a>`).join('');
-  $('#menu-bas').innerHTML = `<a href="#" data-action="presentation">${ic('etoile')}<span>Présentation</span></a><a href="#/parametres" class="${page === 'parametres' ? 'actif' : ''}">${ic('reglages')}<span>Paramètres</span></a>`;
+  $('#menu').innerHTML = PAGES.map(p => `<a href="#/${p.id}" class="${p.id === page ? 'actif' : ''}">${imgMenu(p.id)}<span>${p.nom}</span>${p.id === 'charges' && nbCharges ? `<span class="compteur" title="Charges à régler ce mois">${nbCharges}</span>` : ''}</a>`).join('');
+  // Téléphone : barre d'onglets en bas (4 rubriques + « Plus » qui ouvre le menu complet)
+  $('#barre-bas').innerHTML = [['tableau', 'Accueil'], ['comptes', 'Comptes'], ['budgets', 'Budgets'], ['objectifs', 'Objectifs']]
+    .map(([id, nom]) => `<a href="#/${id}" class="${id === page ? 'actif' : ''}">${imgMenu(id)}<span>${nom}</span></a>`).join('')
+    + `<button type="button" id="bas-plus" class="${['operations', 'charges', 'analyses', 'parametres'].includes(page) ? 'actif' : ''}"><span class="plus-ic">${ic('menu')}</span><span>Plus</span></button>`;
+  $('#menu-bas').innerHTML = `<a href="#" data-action="presentation">${ic('etoile')}<span>Présentation</span></a><a href="#/parametres" class="${page === 'parametres' ? 'actif' : ''}">${imgMenu('reglages')}<span>Paramètres</span></a>`;
 }
 function rendreEntete(titre, sousTitre) {
   $('#entete-titre').innerHTML = `<h1>${titre}</h1>${sousTitre ? `<p>${sousTitre}</p>` : ''}`;
@@ -121,11 +143,17 @@ function vueTableau() {
 
   rendreEntete(`Bonjour${prenom ? ' ' + echapper(prenom) : ''},`, `Voici la synthèse de vos finances pour ${libelleMois(m).toLowerCase()}.`);
 
-  const bandeau = etat.exemple ? `<div class="carte" style="display:flex;gap:12px;align-items:center;background:var(--beige-2)">${ic('info')}<div style="flex:1">Ce sont des <strong>données d'exemple</strong> pour vous montrer l'application. Quand vous êtes prêt, allez dans Paramètres → « Partir de zéro ».</div><a class="btn petit" href="#/parametres">Paramètres</a></div>` : '';
+  const bandeau = etat.exemple
+    ? paul('accueil', `Bonjour, moi c'est Paul. Ce sont des <strong>données d'exemple</strong> pour vous montrer l'application. Quand vous êtes prêt, allez dans Paramètres → « Partir de zéro ».`, `<a class="btn petit" href="#/parametres">Paramètres</a>`)
+    : bt && t.depenses > bt ? paul('inquiet', `Attention : <strong>${euros(t.depenses)}</strong> dépensés ce mois-ci, c'est plus que votre budget de ${euros(bt)}. Regardons ensemble où ça part.`, `<a class="btn petit" href="#/budgets">Voir les budgets</a>`)
+    : t.solde > 0 ? paul('content', `Beau mois : <strong>${euros(t.solde)}</strong> mis de côté, soit ${taux} % de vos revenus. Continuez comme ça !`)
+    : t.revenus || t.depenses ? paul('reflechit', `Ce mois-ci, vos dépenses dépassent vos revenus de <strong>${euros(-t.solde)}</strong>. Un petit tour dans les budgets ?`, `<a class="btn petit" href="#/budgets">Voir les budgets</a>`)
+    : paul('explique', `Ajoutez vos premières opérations avec le bouton « Opération » : je m'occupe des calculs.`);
 
   // Tuiles
   const tuiles = `<div class="grille g-tuiles">
     <div class="carte tuile vedette">
+      <img class="vedette-illu" src="images/comptes/bourse.webp" alt="">
       <div class="vedette-corps">
         <div class="etiquette">${ic('pieces')} Patrimoine net <span data-tip="Somme de tous vos comptes à la fin du mois (courants, épargne, placements).">${ic('info')}</span></div>
         <div class="valeur">${nb(pat)}</div>
@@ -135,9 +163,9 @@ function vueTableau() {
         </div>
       </div>
     </div>
-    <div class="carte tuile txt-bleu"><span class="ic-tuile positif">${ic('telecharger')}</span><div><div class="etiquette">Revenus (mois)</div><div class="valeur">${nb(t.revenus)}</div><small class="discret">${comparaison(t.revenus, tPrec.revenus, true, refComp)}</small></div></div>
-    <div class="carte tuile txt-bleu"><span class="ic-tuile negatif">${ic('importer')}</span><div><div class="etiquette">Dépenses (mois)</div><div class="valeur">${nb(t.depenses)}</div><small class="discret">${comparaison(t.depenses, tPrec.depenses, false, refComp)}</small></div></div>
-    <div class="carte tuile txt-vert"><span class="ic-tuile">${ic('tirelire')}</span><div><div class="etiquette">Épargne du mois</div><div class="valeur ${t.solde < 0 ? 'negatif' : ''}">${nb(t.solde)}</div><small class="discret">${t.revenus ? `${taux} % des revenus` : '—'}</small></div></div>
+    <div class="carte tuile txt-bleu ton-revenus"><span class="ic-tuile positif"><img class="ic3d" src="images/cat/pieces.webp" alt=""></span><div><div class="etiquette">Revenus (mois)</div><div class="valeur">${nb(t.revenus)}</div><small class="discret">${comparaison(t.revenus, tPrec.revenus, true, refComp)}</small></div></div>
+    <div class="carte tuile txt-bleu ton-depenses"><span class="ic-tuile negatif"><img class="ic3d" src="images/cat/panier.webp" alt=""></span><div><div class="etiquette">Dépenses (mois)</div><div class="valeur">${nb(t.depenses)}</div><small class="discret">${comparaison(t.depenses, tPrec.depenses, false, refComp)}</small></div></div>
+    <div class="carte tuile txt-vert ton-epargne"><span class="ic-tuile"><img class="ic3d" src="images/cat/tirelire.webp" alt=""></span><div><div class="etiquette">Épargne du mois</div><div class="valeur ${t.solde < 0 ? 'negatif' : ''}">${nb(t.solde)}</div><small class="discret">${t.revenus ? `${taux} % des revenus` : '—'}</small></div></div>
   </div>`;
 
   // Budget mensuel (vedette)
@@ -218,8 +246,16 @@ function vueTableau() {
     return `${barre}${evolution.replace(grapheEvolution(), grapheEvolution(1000))}
     <div class="grille g-2"><div class="carte">${tete('Patrimoine sur 12 mois', `<span class="note">${evol12 >= 0 ? '+' : '−'} ${Math.abs(evol12).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</span>`)}${grapheCourbe(points, { largeur: 640, hauteur: 240 })}</div>${objectifs}</div>`;
   }
+  const acces = `<div class="carte acces-rapides">${tete('Accès rapides')}
+    <div class="acces-grille">
+      <button data-action="nouvelle-op"><img src="images/menu/operations.webp" alt=""><span>Nouvelle opération</span></button>
+      <button data-action="nouveau-compte"><img src="images/menu/comptes.webp" alt=""><span>Ajouter un compte</span></button>
+      <button data-action="nouvel-objectif"><img src="images/menu/objectifs.webp" alt=""><span>Nouvel objectif</span></button>
+      <a href="#/analyses"><img src="images/menu/analyses.webp" alt=""><span>Analyse détaillée</span></a>
+    </div></div>`;
   return `${barre}${bandeau}${tuiles}
-    <div class="grille g-3">${budget}${comptes}${bilan}</div>`;
+    <div class="grille g-3">${budget}${comptes}${bilan}</div>
+    <div class="grille g-3">${repartition.replace("Répartition des dépenses", "Budgets du mois")}${objectifs}${acces}</div>`;
 }
 function comparaison(v, avant, hausseBonne, ref = 'vs mois précédent') {
   if (!avant) return `${ref} : —`;
@@ -258,18 +294,18 @@ function grapheEvolution(largeur = 520) {
 /* Lignes réutilisées */
 function ligneOperation(o) {
   const cat = categorieParId(o.categorieId), cpt = compteParId(o.compteId);
-  return `<li data-action="modifier-op" data-id="${o.id}"><span class="date">${dateCourte(o.date)}</span><span class="ic-ligne">${ic(cat.icone)}</span><div class="lib"><strong>${echapper(o.libelle)}</strong><small>${echapper(cat.nom)}${cpt ? ' · ' + echapper(cpt.nom) : ''}</small></div><span class="mt ${o.montant > 0 ? 'positif' : ''}">${eurosSigne(o.montant)}</span></li>`;
+  return `<li data-action="modifier-op" data-id="${o.id}"><span class="date">${dateCourte(o.date)}</span><span class="ic-ligne">${ic3(cat.icone)}</span><div class="lib"><strong>${echapper(o.libelle)}</strong><small>${echapper(cat.nom)}${cpt ? ' · ' + echapper(cpt.nom) : ''}</small></div><span class="mt ${o.montant > 0 ? 'positif' : ''}">${eurosSigne(o.montant)}</span></li>`;
 }
 function ligneCharge(c) {
   const op = chargeRegleeCeMois(c, moisSel);
   return `<div class="charge ${op ? 'reglee' : ''}"><button class="case ${op ? 'cochee' : ''}" data-action="charge-basculer" data-id="${c.id}" aria-pressed="${!!op}" aria-label="${op ? 'Marquer comme non réglée' : 'Marquer comme réglée'} : ${echapper(c.nom)}">${op ? ic('coche') : ''}</button>
-    <span class="ic-ligne" style="color:var(--texte-2)">${ic(c.icone)}</span>
+    <span class="ic-ligne" style="color:var(--texte-2)">${ic3(c.icone)}</span>
     <div class="lib" style="flex:1"><strong style="font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${echapper(c.nom)}</strong><small class="${op ? 'discret' : ''}" style="display:block;font-size:12px;${op ? '' : 'color:var(--alerte)'}">Le ${c.jour} · ${op ? 'réglée' : 'à régler'}</small></div>
     <span class="mt">${euros(c.montant)}</span></div>`;
 }
 function ligneObjectif(o) {
   const p = pct(o.actuel, o.cible);
-  return `<div class="objectif"><span class="ic-ligne">${ic(o.icone)}</span><span class="nom">${echapper(o.nom)}</span><span class="pct">${p} %</span>
+  return `<div class="objectif"><span class="ic-ligne">${ic3(o.icone)}</span><span class="nom">${echapper(o.nom)}</span><span class="pct">${p} %</span>
     <div class="barre-ligne">${progres(p, p >= 100 ? '' : 'normal')}</div><span class="chiffres">${euros(o.actuel, true)} sur ${euros(o.cible, true)}</span></div>`;
 }
 
@@ -368,7 +404,9 @@ function vueBudgets() {
       return `<tr><td>${puceCategorie(c)}</td><td class="num">${c.budget ? euros(c.budget) : '—'}</td><td class="num">${euros(d)}</td><td class="num ${c.budget && d > c.budget ? 'negatif' : ''}">${c.budget ? euros(c.budget - d) : '—'}</td><td class="num discret">${euros(moy / 3)}</td><td>${c.budget ? progres(pct(d, c.budget)) : ''}</td></tr>`;
     }).join('')}
     </tbody></table></div></div>`;
-  return `${barre}<div class="grille g-1-2">
+  const motPaul = horsBudget ? paul('inquiet', `${horsBudget} catégorie${horsBudget > 1 ? 's dépassent leur' : ' dépasse son'} budget ce mois-ci. Touchez une catégorie pour ajuster.`)
+    : bt ? paul('calcule', `Il vous reste <strong>${euros(Math.max(0, bt - t.depenses))}</strong> à dépenser ce mois-ci, sur un budget de ${euros(bt)}.`) : '';
+  return `${barre}${motPaul}<div class="grille g-1-2">
     <div class="carte budget-vedette">${tete('Budget mensuel')}
       <div class="gros">${nb(t.depenses, true)} <small>/ ${euros(bt, true)}</small></div>
       <div class="ligne-pct">${progres(pb, 'clair')}<strong>${pb} %</strong></div>
@@ -380,7 +418,7 @@ function vueBudgets() {
     <div class="carte">${tete('Dépenses par catégorie', `<span class="note">${euros(t.depenses)} au total</span>`)}
       <div class="cats">${cats.map(c => {
         const d = dep[c.id] || 0, p = pct(d, c.budget);
-        return `<button class="cat-tuile" data-action="modifier-categorie" data-id="${c.id}" title="Modifier le budget"><span class="ic-cat">${ic(c.icone)}</span><span class="nom">${echapper(c.nom)}</span>
+        return `<button class="cat-tuile" data-action="modifier-categorie" data-id="${c.id}" title="Modifier le budget"><span class="ic-cat">${ic3(c.icone)}</span><span class="nom">${echapper(c.nom)}</span>
           <span class="ligne"><span class="mt">${euros(d, true)}</span><span class="pct">${c.budget ? p + ' %' : 'sans budget'}</span></span>
           ${c.budget ? progres(p) : '<div class="progres"><span style="width:0"></span></div>'}<small class="discret">${c.budget ? (d > c.budget ? `<span class="negatif">${euros(d - c.budget, true)} de trop</span>` : `reste ${euros(c.budget - d, true)}`) : '&nbsp;'}</small></button>`;
       }).join('')}
@@ -393,7 +431,10 @@ function vueBudgets() {
 function vueObjectifs() {
   rendreEntete("Objectifs d'épargne", 'Mettez de côté pour vos projets, à votre rythme.');
   const tot = etat.objectifs.reduce((s, o) => s + o.actuel, 0), cib = etat.objectifs.reduce((s, o) => s + o.cible, 0);
-  return `<div class="barre-outils"><span class="discret">Déjà mis de côté : <strong style="color:var(--texte)">${euros(tot)}</strong> sur ${euros(cib)} (${pct(tot, cib)} %)</span><span class="espace"></span><button class="btn principal" data-action="nouvel-objectif">${ic('plus')} Nouvel objectif</button></div>
+  const atteint = etat.objectifs.find(o => o.cible && o.actuel >= o.cible);
+  const motPaul = atteint ? paul('trophee', `Bravo ! Objectif « ${echapper(atteint.nom)} » atteint.`)
+    : etat.objectifs.length ? paul('epargne', `Chaque versement compte : vous avez déjà atteint <strong>${pct(tot, cib)} %</strong> de vos objectifs.`) : '';
+  return `${motPaul}<div class="barre-outils"><span class="discret">Déjà mis de côté : <strong style="color:var(--texte)">${euros(tot)}</strong> sur ${euros(cib)} (${pct(tot, cib)} %)</span><span class="espace"></span><button class="btn principal" data-action="nouvel-objectif">${ic('plus')} Nouvel objectif</button></div>
   ${etat.objectifs.length ? `<div class="grille g-3">${etat.objectifs.map(o => {
     const p = pct(o.actuel, o.cible), reste = Math.max(0, o.cible - o.actuel);
     let rythme = '';
@@ -403,7 +444,7 @@ function vueObjectifs() {
       rythme = `<small class="discret">Pour ${libelleMois(o.echeance).toLowerCase()} : <strong style="color:var(--texte)">${euros(reste / nb)}</strong> par mois</small>`;
     }
     return `<div class="carte" style="display:grid;gap:10px">
-      <div style="display:flex;gap:12px;align-items:center"><span class="logo-banque" style="background:var(--vert-clair);color:var(--vert)">${ic(o.icone)}</span><strong style="flex:1;font-size:16px">${echapper(o.nom)}</strong>
+      <div style="display:flex;gap:12px;align-items:center"><span class="logo-banque" style="background:var(--vert-clair);color:var(--vert)">${ic3(o.icone)}</span><strong style="flex:1;font-size:16px">${echapper(o.nom)}</strong>
       <div class="actions-ligne"><button class="bouton-icone" data-action="modifier-objectif" data-id="${o.id}" aria-label="Modifier">${ic('crayon')}</button></div></div>
       <div style="font-family:var(--chiffres);font-weight:700;font-size:22px;letter-spacing:-.02em">${nb(o.actuel)} <span class="discret" style="font-size:14px;font-weight:500">/ ${euros(o.cible)}</span></div>
       <div style="display:flex;align-items:center;gap:10px">${progres(p, 'normal')}<strong>${p} %</strong></div>
@@ -514,7 +555,7 @@ function vueParametres() {
   </div>
   <div class="grille g-2">
     <div class="carte">${tete('Catégories', `<button class="btn petit" data-action="nouvelle-categorie">${ic('plus')} Ajouter</button>`)}
-      <ul class="liste">${etat.categories.map(c => `<li><span class="ic-ligne">${ic(c.icone)}</span><div class="lib"><strong>${echapper(c.nom)}</strong><small>${c.type === 'revenu' ? 'Revenu' : 'Dépense' + (c.budget ? ' · budget ' + euros(c.budget) : '')}</small></div><div class="actions-ligne"><button class="bouton-icone" data-action="modifier-categorie" data-id="${c.id}" aria-label="Modifier ${echapper(c.nom)}">${ic('crayon')}</button></div></li>`).join('')}</ul>
+      <ul class="liste">${etat.categories.map(c => `<li><span class="ic-ligne">${ic3(c.icone)}</span><div class="lib"><strong>${echapper(c.nom)}</strong><small>${c.type === 'revenu' ? 'Revenu' : 'Dépense' + (c.budget ? ' · budget ' + euros(c.budget) : '')}</small></div><div class="actions-ligne"><button class="bouton-icone" data-action="modifier-categorie" data-id="${c.id}" aria-label="Modifier ${echapper(c.nom)}">${ic('crayon')}</button></div></li>`).join('')}</ul>
     </div>
     <div class="carte">${tete('Mes données')}
       <p class="discret" style="margin-top:0">Tout est enregistré <strong>uniquement dans ce navigateur</strong>, sur cet ordinateur. Rien n'est envoyé sur Internet. Pensez à faire une sauvegarde de temps en temps.</p>
@@ -820,6 +861,14 @@ function importer(input) {
 $('#bouton-menu').innerHTML = ic('menu');
 $('#bouton-menu').addEventListener('click', () => { $('#barre').classList.add('ouverte'); $('#fond-menu').classList.add('visible'); });
 $('#fond-menu').addEventListener('click', fermerMenu);
+$('#barre-bas').addEventListener('click', e => { if (e.target.closest('#bas-plus')) { $('#barre').classList.add('ouverte'); $('#fond-menu').classList.add('visible'); } });
+// Écran de lancement : le coffre et le logo, une seconde et demie, puis directement le tableau de bord
+(function lancement() {
+  const l = $('#lancement'); if (!l) return;
+  if (sessionStorage.getItem('jf-lance') || matchMedia('(prefers-reduced-motion: reduce)').matches) { l.remove(); return; }
+  sessionStorage.setItem('jf-lance', '1');
+  setTimeout(() => l.classList.add('part'), 1500); setTimeout(() => l.remove(), 2200);
+})();
 function fermerMenu() { $('#barre').classList.remove('ouverte'); $('#fond-menu').classList.remove('visible'); }
 
 /* ---------- Navigation ---------- */
@@ -914,4 +963,10 @@ document.addEventListener('keydown', e => { if (!$('#presentation').hidden && (e
 
 $('#marque-logo').innerHTML = logoSvg('m');
 rendre();
-if (etat.profil?.intro !== false) ouvrirPresentation();
+(function poussiereOr() { // effet 4 : de fines paillettes d'or montent dans le fond
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const z = document.createElement('div'); z.className = 'poussiere-or'; z.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 34; i++) { const d = document.createElement('i'); d.style.left = (Math.random() * 100) + '%'; d.style.animationDuration = (9 + Math.random() * 10) + 's'; d.style.animationDelay = (-Math.random() * 18) + 's'; d.style.transform = `scale(${(.6 + Math.random()).toFixed(2)})`; z.appendChild(d); }
+  document.body.prepend(z);
+})();
+// L'écran de présentation ne s'ouvre plus tout seul : on arrive directement sur le tableau de bord (il reste dans le menu).

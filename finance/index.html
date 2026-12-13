@@ -3,14 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=0.8"><script>/*jack-mobile*/(function(){var BIG=0,m=document.querySelector('meta[name=viewport]');if(!m)return;var z=0.8,c=m.content.indexOf('viewport-fit')>-1?',viewport-fit=cover':'';function land(){return window.matchMedia?matchMedia('(orientation: landscape)').matches:innerWidth>innerHeight}function f(){var a=screen.width,b=screen.height,p=Math.min(a,b),g=Math.max(a,b);if(p>=700)return;var L=land(),o=L?g:p,w=Math.round(o/z);if(BIG&&L)w=Math.max(w,1180);m.setAttribute('content','width='+w+',initial-scale='+(o/w).toFixed(3)+c);if(BIG)tip(!L)}function tip(show){var d=document.getElementById('jack-tourne');if(!show){if(d)d.remove();return}if(d||sessionStorage.getItem('jackTourneVu'))return;var go=function(){if(document.getElementById('jack-tourne')||!document.body)return;d=document.createElement('div');d.id='jack-tourne';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,9,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';d.innerHTML='<div style="font-size:64px;line-height:1">&#128241;&#8635;</div><div>Tourne ton t\u00e9l\u00e9phone<br>en mode horizontal</div><div style="font-weight:400;font-size:14px;opacity:.75">Cette appli a besoin de place : en horizontal, tu vois tout l\u2019\u00e9cran.</div><button style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid #555;background:#1b1b22;color:#fff;font-size:15px">Continuer quand m\u00eame</button>';d.querySelector('button').onclick=function(){sessionStorage.setItem('jackTourneVu','1');d.remove()};document.body.appendChild(d)};document.body?go():document.addEventListener('DOMContentLoaded',go)}f();addEventListener('orientationchange',function(){setTimeout(f,250)});if(window.matchMedia)matchMedia('(orientation: landscape)').addEventListener('change',function(){setTimeout(f,250)})})();</script>
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" content="#06101f">
 <meta name="description" content="Jack Finance : tes comptes, ton budget, ton épargne et tes charges fixes au même endroit. Gratuit, sans compte, tes données restent dans ton navigateur.">
 <title>Jack Finance — Ton argent, enfin clair</title>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="../retro.css">
 </head>
@@ -18,9 +16,9 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header>
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Jack Finance, accueil"><img src="favicon.svg" alt="" width="36" height="36"><span>JACK FINANCE</span></a>
+    <a class="logo" href="index.html" aria-label="Jack Finance, accueil"><img src="app/images/logo-jf.webp" alt="" width="46" height="46"><span>JACK FINANCE</span></a>
     <nav aria-label="Navigation principale"><a href="#fonctions">Les fonctions</a><a href="#comment">Comment ça marche</a><a href="#confiance">Tes données</a><a href="#questions">Questions</a></nav>
-    <a class="cta" href="app/index.html" target="_blank" rel="noopener">Ouvrir l'appli <span aria-hidden="true">↗</span></a>
+    <a class="cta" href="app/index.html" target="_blank" rel="noopener">Ouvrir l'appli</a>
   </div>
 </header>
 
@@ -28,31 +26,29 @@
   <section class="hero" aria-labelledby="titre">
     <div class="wrap">
       <div>
-        <p class="eyebrow">JACK FINANCE · TES FINANCES PERSONNELLES</p>
-        <h1 id="titre">Ton argent,<br><em>enfin clair.</em></h1>
+        <h1 id="titre">Ton argent, enfin clair.</h1>
         <p class="lead">Tes comptes, tes dépenses, ton budget, ton épargne et tes charges fixes au même endroit. Tu vois en un coup d'œil où va ton argent et ce qu'il te reste pour le mois.</p>
-        <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Finance <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#fonctions">Voir les fonctions <span aria-hidden="true">↓</span></a></div>
+        <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Finance</a><a class="btn ghost" href="#fonctions">Voir les fonctions</a></div>
         <p class="petit">Gratuit, sans compte, sans connexion à ta banque. Tes chiffres restent dans ton navigateur.</p>
       </div>
       <div class="ecran">
-        <img src="apercu-tableau.jpg" alt="Le tableau de bord de Jack Finance avec ses données d'exemple : patrimoine net, revenus, dépenses, budget mensuel, comptes et charges fixes" width="800" height="506">
-        <p class="pastille" aria-hidden="true">Reste à dépenser<b>426,27 €</b></p>
+        <img class="apercu" src="apercu-jf.jpg" alt="Le tableau de bord de Jack Finance : patrimoine net, revenus, dépenses et épargne du mois, avec Paul le hibou" width="1200" height="750">
+        <img class="paul" src="app/images/paul/accueil.webp" alt="" width="256" height="256">
+        <p class="pastille">Patrimoine net<b>70 550 €</b></p>
       </div>
     </div>
   </section>
 
-  <div class="bande" aria-hidden="true"><div>COMPTES <span>◆</span> OPÉRATIONS <span>◆</span> BUDGETS <span>◆</span> ÉPARGNE <span>◆</span> CHARGES FIXES <span>◆</span> ANALYSES <span>◆</span> COMPTES <span>◆</span> OPÉRATIONS <span>◆</span> BUDGETS <span>◆</span> ÉPARGNE <span>◆</span> CHARGES FIXES <span>◆</span> ANALYSES <span>◆</span></div></div>
-
   <section class="section" id="fonctions" aria-labelledby="t-fonctions">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">LES FONCTIONS</p><h2 id="t-fonctions">Tout ton argent,<br><em>bien rangé.</em></h2><p>Sept espaces simples, reliés entre eux.</p></div>
+      <div class="head"><div class="filet"></div><h2 id="t-fonctions">Tout ton argent, bien rangé.</h2><p>Six espaces simples, reliés entre eux.</p></div>
       <div class="fonctions">
-        <article class="fonction"><span class="ic" aria-hidden="true">🏠</span><h3>Tableau de bord</h3><p>Patrimoine net, revenus, dépenses et épargne du mois, avec la comparaison au mois précédent.</p></article>
-        <article class="fonction"><span class="ic" aria-hidden="true">💳</span><h3>Comptes</h3><p>Compte courant, compte joint, livrets d'épargne : chaque compte avec son solde et ses opérations.</p></article>
-        <article class="fonction"><span class="ic" aria-hidden="true">⇄</span><h3>Opérations</h3><p>Le journal de tes entrées et sorties, par catégorie, avec recherche et export en tableur (CSV).</p></article>
-        <article class="fonction"><span class="ic" aria-hidden="true">◔</span><h3>Budgets</h3><p>Un budget par catégorie (courses, transports, sorties…) et ce qu'il te reste à dépenser ce mois-ci.</p></article>
-        <article class="fonction"><span class="ic" aria-hidden="true">🎯</span><h3>Objectifs d'épargne</h3><p>Un voyage, un apport, une voiture : fixe ton but, verse au fur et à mesure, regarde la barre avancer.</p></article>
-        <article class="fonction"><span class="ic" aria-hidden="true">📅</span><h3>Charges fixes</h3><p>Loyer, électricité, abonnements : coche ce qui est réglé, Jack Finance te signale ce qui reste à payer.</p></article>
+        <article class="carte fonction"><img src="app/images/menu/tableau.webp" alt="" width="64" height="64" loading="lazy"><h3>Tableau de bord</h3><p>Patrimoine net, revenus, dépenses et épargne du mois, avec la comparaison au mois précédent.</p></article>
+        <article class="carte fonction"><img src="app/images/menu/comptes.webp" alt="" width="64" height="64" loading="lazy"><h3>Comptes</h3><p>Compte courant, compte joint, livrets d'épargne : chaque compte avec son solde et ses opérations.</p></article>
+        <article class="carte fonction"><img src="app/images/menu/operations.webp" alt="" width="64" height="64" loading="lazy"><h3>Opérations</h3><p>Le journal de tes entrées et sorties, par catégorie, avec recherche et export en tableur.</p></article>
+        <article class="carte fonction"><img src="app/images/menu/budgets.webp" alt="" width="64" height="64" loading="lazy"><h3>Budgets</h3><p>Un budget par catégorie et ce qu'il te reste à dépenser ce mois-ci.</p></article>
+        <article class="carte fonction"><img src="app/images/menu/objectifs.webp" alt="" width="64" height="64" loading="lazy"><h3>Objectifs d'épargne</h3><p>Un voyage, un apport, une voiture : fixe ton but, verse au fur et à mesure, regarde la barre avancer.</p></article>
+        <article class="carte fonction"><img src="app/images/menu/charges.webp" alt="" width="64" height="64" loading="lazy"><h3>Charges fixes</h3><p>Loyer, électricité, abonnements : coche ce qui est réglé, Jack Finance te montre ce qui reste à payer.</p></article>
       </div>
       <p class="note">Et l'espace <strong>Analyses</strong> : tes dépenses, ton épargne et tes revenus en graphiques, par mois, par trimestre ou sur l'année.</p>
     </div>
@@ -60,21 +56,21 @@
 
   <section class="section" id="comment" aria-labelledby="t-comment">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">COMMENT ÇA MARCHE</p><h2 id="t-comment">Trois étapes,<br><em>et tu y vois clair.</em></h2></div>
+      <div class="head"><div class="filet"></div><h2 id="t-comment">Trois étapes, et tu y vois clair.</h2><p>Paul, le hibou de la maison, t'accompagne à chaque étape.</p></div>
       <ol class="etapes">
-        <li><h3>Découvre</h3><p>L'appli s'ouvre avec des données d'exemple pour tout essayer sans rien saisir.</p></li>
-        <li><h3>Pars de zéro</h3><p>Dans Paramètres, « Partir de zéro », puis ajoute tes comptes, tes charges et ton budget.</p></li>
-        <li><h3>Suis ton mois</h3><p>Note tes opérations au fil des jours : le tableau de bord se met à jour tout seul.</p></li>
+        <li class="carte"><img src="app/images/paul/explique.webp" alt="" width="132" height="132" loading="lazy"><h3>Découvre</h3><p>L'appli s'ouvre avec des données d'exemple pour tout essayer sans rien saisir.</p></li>
+        <li class="carte"><img src="app/images/paul/calcule.webp" alt="" width="132" height="132" loading="lazy"><h3>Pars de zéro</h3><p>Dans Paramètres, « Partir de zéro », puis ajoute tes comptes, tes charges et ton budget.</p></li>
+        <li class="carte"><img src="app/images/paul/trophee.webp" alt="" width="132" height="132" loading="lazy"><h3>Suis ton mois</h3><p>Note tes opérations au fil des jours : le tableau de bord se met à jour tout seul.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="section" id="confiance" aria-labelledby="t-confiance">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">TES DONNÉES</p><h2 id="t-confiance">Tes chiffres<br><em>restent chez toi.</em></h2></div>
+      <div class="head"><div class="filet"></div><h2 id="t-confiance">Tes chiffres restent chez toi.</h2></div>
       <div class="confiance">
-        <article><h3>🔒 Rien n'est envoyé</h3><p>Pas de compte à créer, pas de connexion à ta banque. Ce que tu saisis est gardé dans ton navigateur, sur cet appareil.</p></article>
-        <article><h3>💾 Ta sauvegarde</h3><p>Dans Paramètres, télécharge une sauvegarde et restaure-la quand tu veux, par exemple sur un autre ordinateur.</p></article>
+        <article class="carte"><img src="app/images/cat/bouclier.webp" alt="" width="58" height="58" loading="lazy"><div><h3>Rien n'est envoyé</h3><p>Pas de compte à créer, pas de connexion à ta banque. Ce que tu saisis est gardé dans ton navigateur, sur cet appareil.</p></div></article>
+        <article class="carte"><img src="app/images/cat/tirelire.webp" alt="" width="58" height="58" loading="lazy"><div><h3>Ta sauvegarde</h3><p>Dans Paramètres, télécharge une sauvegarde et restaure-la quand tu veux, par exemple sur un autre ordinateur.</p></div></article>
       </div>
       <p class="note">Jack Finance t'aide à suivre et organiser ton argent. Ce n'est pas un conseiller financier : il ne te dit pas où placer ton argent.</p>
     </div>
@@ -82,28 +78,28 @@
 
   <section class="section faq" id="questions" aria-labelledby="t-questions">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">QUESTIONS</p><h2 id="t-questions">Tu te demandes…</h2></div>
+      <div class="head"><div class="filet"></div><h2 id="t-questions">Tu te demandes…</h2></div>
       <details><summary>C'est gratuit ?</summary><p>Oui. Jack Finance s'ouvre dans ton navigateur, sans compte et sans abonnement.</p></details>
       <details><summary>Jack Finance se connecte à ma banque ?</summary><p>Non. Tu saisis toi-même tes comptes et tes opérations. Rien ne part vers ta banque ni ailleurs.</p></details>
       <details><summary>Je peux perdre mes chiffres ?</summary><p>Ils sont gardés dans le navigateur de cet appareil. Si tu effaces les données du navigateur ou changes d'appareil, ils ne suivent pas : pense à télécharger une sauvegarde dans Paramètres.</p></details>
-      <details><summary>Les chiffres au départ, ce sont les miens ?</summary><p>Non, ce sont des données d'exemple pour te montrer l'appli. « Partir de zéro » les efface, « Remettre les exemples » les fait revenir.</p></details>
-      <details><summary>Ça marche sur téléphone ?</summary><p>Oui, l'appli s'adapte à l'écran : le menu s'ouvre avec le bouton en haut.</p></details>
+      <details><summary>Les chiffres au départ, ce sont les miens ?</summary><p>Non, ce sont des données d'exemple. « Partir de zéro » les efface, « Remettre les exemples » les fait revenir.</p></details>
+      <details><summary>Ça marche sur téléphone ?</summary><p>Oui : sur téléphone, la barre du bas te donne l'accueil, les comptes, les budgets et les objectifs.</p></details>
     </div>
   </section>
 
   <section class="section" aria-labelledby="t-fin">
     <div class="wrap">
-      <div class="fin">
-        <img src="finance-logo.png" alt="" width="512" height="512" loading="lazy">
-        <div><h2 id="t-fin">Prends la main <em>sur ton mois.</em></h2><p>Ouvre Jack Finance, regarde l'exemple, puis lance-toi avec tes propres chiffres.</p>
-          <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Finance <span aria-hidden="true">↗</span></a></div></div>
+      <div class="carte fin">
+        <img src="app/images/logo-jf.webp" alt="" width="220" height="220" loading="lazy">
+        <div><h2 id="t-fin">Prends la main sur ton mois.</h2><p>Ouvre Jack Finance, regarde l'exemple, puis lance-toi avec tes propres chiffres.</p>
+          <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Finance</a></div></div>
       </div>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap">
-  <span>JACK FINANCE · 2026 · Une création NEW DUC</span>
+  <span>Jack Finance, 2026. Une création NEW DUC.</span>
   <span>Un outil pour suivre ton argent, pas un conseil financier.</span>
 </div></footer>
 <script data-jack-world-nav src="../jack-world-nav.js" defer></script>

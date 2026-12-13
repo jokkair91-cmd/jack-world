@@ -529,3 +529,298 @@ table.tableau { width: 100%; border-collapse: collapse; font-size: 14px; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
   .pr-revele { opacity: 1; transform: none; }
 }
+
+/* =========================================================================
+   Thème « Coffre-fort » (13/12) : banque privée. Lettres de banque (DM Serif Display),
+   texte et chiffres en Manrope, bleu nuit et or brossé ; vert = argent qui rentre, rouge = qui sort.
+   ========================================================================= */
+@font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display-latin-ext-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+:root {
+  --nuit: #0a1530; --nuit-2: #0f2347;
+  --or: #e3b75b; --or-clair: #f3dca0; --or-fonce: #a9822f;
+  --degrade-or: linear-gradient(120deg, #f7e3ad 0%, #e3b75b 45%, #b78a35 100%);
+  --degrade: linear-gradient(125deg, #0b1838 0%, #12295a 55%, #1a3a78 100%);
+  --degrade-doux: linear-gradient(90deg, #e3b75b, #b78a35);
+  --vert: #12a56b; --vert-vif: #2fd38a; --vert-clair: #e5f5ed; --vert-texte: #0e8a59;
+  --bleu: #12295a; --bleu-vif: #1f4fb8; --bleu-clair: #e9eef8; --bleu-texte: #1f4fb8;
+  --positif: #0f9a63; --negatif: #d14157;
+  --serif: "DM Serif Display", Georgia, serif;
+  --titre: "DM Serif Display", Georgia, serif;
+  --chiffres: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --fond: #f5f2ea; --carte: #ffffff; --beige: #ebe6da; --beige-2: #f6f3ec; --trait: #e7e1d3;
+  --texte: #0d1730; --texte-2: #4f5a70; --texte-3: #8a92a3;
+  --ombre: 0 1px 2px rgba(15, 35, 71, .05), 0 10px 28px rgba(15, 35, 71, .07);
+}
+body {
+  background:
+    radial-gradient(900px 520px at 0% -10%, rgba(227, 183, 91, .18), transparent 60%),
+    radial-gradient(900px 640px at 100% 0%, rgba(18, 41, 90, .08), transparent 62%),
+    linear-gradient(160deg, #f8f5ee 0%, #f3efe6 55%, #eef0f4 100%);
+  background-attachment: fixed;
+}
+/* Titres en lettres de banque ; les chiffres restent dans une police nette */
+.entete h1, .carte-tete h2, .modale-tete h2, .panneau-notifs h3, .pr-atout h3 { font-family: var(--titre); font-weight: 400; letter-spacing: .005em; }
+.entete h1 { font-size: 34px; }
+.carte-tete h2 { font-size: 19px; }
+.mt, .valeur, .num, .solde, .gros, .total, .chiffres, .reste { font-family: var(--chiffres); }
+/* Menu : bleu nuit, liseré d'or, icônes 3D */
+.barre { background: linear-gradient(170deg, #0f2347 0%, #0a1530 55%, #070f24 100%); }
+.barre::before { background: radial-gradient(closest-side, rgba(227, 183, 91, .14), transparent), radial-gradient(closest-side at 30% 60%, rgba(31, 79, 184, .22), transparent); }
+.marque-nom { font-family: var(--serif); font-weight: 400; letter-spacing: .16em; font-size: 22px; color: #f4ead2; }
+.marque-nom b { font-weight: 400; }
+.menu a, .menu-bas a { gap: 12px; padding: 8px 12px; color: #c4cbe0; }
+.ic-menu { width: 34px; height: 34px; object-fit: contain; flex: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35)); transition: transform .2s; }
+.menu a:hover .ic-menu, .menu-bas a:hover .ic-menu { transform: translateY(-1px) scale(1.06); }
+.menu a.actif, .menu-bas a.actif { background: linear-gradient(90deg, rgba(227, 183, 91, .2), rgba(227, 183, 91, .03)); box-shadow: inset 0 0 0 1px rgba(227, 183, 91, .3); }
+/* Carte vedette (patrimoine) : bleu nuit et filet d'or */
+.tuile.vedette, .carte.vedette { background: var(--degrade); box-shadow: 0 16px 36px rgba(10, 21, 48, .3); }
+.tuile.vedette::after { border-top-color: rgba(227, 183, 91, .45); }
+/* Boutons : l'or pour l'action principale */
+.btn.principal { background: var(--degrade-or); color: #1c1606; box-shadow: 0 6px 16px rgba(169, 130, 47, .3); }
+.btn.principal:hover { filter: brightness(1.05); }
+.bascule button.actif { background: var(--nuit-2); color: #f4ead2; }
+/* Icônes 3D des catégories */
+.ic3d { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 2px 3px rgba(10, 21, 48, .22)); }
+.liste .ic-ligne:has(.ic3d), .objectif .ic-ligne:has(.ic3d) { background: none; padding: 1px; }
+.cat-tuile .ic-cat .ic3d { width: 44px; height: 44px; }
+.cat-tuile .ic-cat:has(.ic3d) { background: none; }
+.etiquette-cat .ic3d { width: 18px; height: 18px; margin: -2px 0; }
+.etiquette-cat { background: var(--beige-2); color: var(--texte-2); border: 1px solid var(--trait); }
+.logo-banque:has(.ic3d) { background: none !important; padding: 0; }
+.carte.budget-vedette { background: linear-gradient(160deg, #12295a 0%, #0f2347 45%, #0a1530 100%); }
+.onglets button.actif { background: linear-gradient(160deg, #12295a, #0a1530); box-shadow: 0 6px 16px rgba(10, 21, 48, .25), inset 0 0 0 1px rgba(227, 183, 91, .35); }
+/* Écran de présentation : bleu nuit et or */
+.presentation { background: radial-gradient(1200px 700px at 50% -10%, #1a3a78 0%, transparent 60%), linear-gradient(165deg, #070f24 0%, #0a1530 55%, #0f2347 100%); }
+.pr-orbes span:nth-child(1) { background: #1f4fb8; opacity: .35; }
+.pr-orbes span:nth-child(2) { background: #12295a; }
+.pr-orbes span:nth-child(3) { background: #e3b75b; opacity: .22; }
+.pr-titre { font-family: var(--serif); font-weight: 400; letter-spacing: .03em; }
+
+/* Trois couleurs à part égale (13/12) : vert émeraude (l'argent, l'action), bleu roi (la structure), or (le prestige) */
+:root {
+  --vert: #0fa36b; --vert-vif: #22c98a; --vert-clair: #e2f6ec; --vert-texte: #0b8a5a;
+  --bleu: #1d4fc4; --bleu-vif: #2f6bff; --bleu-clair: #e6edfc; --bleu-texte: #1d4fc4;
+  --degrade: linear-gradient(125deg, #0b7a55 0%, #0f5d74 45%, #1a3f9e 100%);
+  --degrade-vert: linear-gradient(120deg, #13b97a 0%, #0c8f60 100%);
+}
+.barre { background: linear-gradient(172deg, #0b3a2d 0%, #0a2a3a 38%, #0c1f4a 75%, #091634 100%); }
+.barre::before { background: radial-gradient(closest-side, rgba(34, 201, 138, .22), transparent), radial-gradient(closest-side at 30% 60%, rgba(47, 107, 255, .24), transparent); }
+.tuile.vedette, .carte.vedette { background: var(--degrade); box-shadow: 0 16px 36px rgba(11, 60, 70, .3), inset 0 0 0 1px rgba(227, 183, 91, .45); }
+.carte.budget-vedette { background: linear-gradient(160deg, #0b3a2d 0%, #0c2c48 50%, #0c1f4a 100%); box-shadow: inset 0 0 0 1px rgba(227, 183, 91, .35); }
+.btn.principal { background: var(--degrade-vert); color: #fff; box-shadow: 0 6px 16px rgba(12, 143, 96, .3), inset 0 0 0 1px rgba(227, 183, 91, .55); }
+.onglets button.actif { background: linear-gradient(135deg, #0b7a55, #1a3f9e); box-shadow: 0 6px 16px rgba(11, 60, 70, .25), inset 0 0 0 1px rgba(227, 183, 91, .45); }
+.bascule button.actif { background: linear-gradient(135deg, #0b7a55, #1a3f9e); color: #fff; }
+.entete h1 { color: #0c2a4f; }
+.entete h1::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 8px; border-radius: 3px; background: linear-gradient(90deg, #22c98a, #2f6bff 55%, #e3b75b); }
+.carte-tete h2 { color: #0c2a4f; }
+.ic-tuile { background: var(--vert-clair); color: var(--vert); }
+.ic-tuile.negatif, .ic-tuile.bleu { background: var(--bleu-clair); color: var(--bleu); }
+.presentation { background: radial-gradient(1200px 700px at 50% -10%, #0e5a45 0%, transparent 60%), linear-gradient(165deg, #062a22 0%, #0a1f45 60%, #0a1530 100%); }
+.pr-orbes span:nth-child(1) { background: #13b97a; opacity: .4; }
+.pr-orbes span:nth-child(2) { background: #2f6bff; opacity: .45; }
+/* Nouveau logo (emblème 3D) */
+img.logo-jf { width: 100%; height: 100%; object-fit: contain; display: block; }
+.marque-logo { filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .35)); }
+.pr-logo img.logo-jf { animation: logo-entree 1.1s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes logo-entree { from { opacity: 0; transform: scale(.85) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pr-logo img.logo-jf { animation: none; } }
+/* Paul, le hibou banquier */
+.carte.paul { display: flex; align-items: center; gap: 16px; padding: 12px 20px 12px 12px; background: linear-gradient(120deg, #ffffff 0%, #f4f8f6 60%, #eef2fb 100%); border: 1px solid var(--trait); box-shadow: var(--ombre), inset 3px 0 0 #e3b75b; overflow: hidden; }
+.paul-img { width: 86px; height: 86px; object-fit: contain; flex: none; margin: -6px 0 -10px; filter: drop-shadow(0 6px 10px rgba(10, 21, 48, .2)); }
+.paul-bulle { flex: 1; min-width: 0; }
+.paul-bulle b { font-family: var(--titre); font-weight: 400; font-size: 17px; color: #0c2a4f; }
+.paul-bulle p { margin: 2px 0 0; color: var(--texte-2); line-height: 1.45; }
+.paul-bulle strong { color: var(--texte); }
+@media (max-width: 640px) { .paul-img { width: 64px; height: 64px; } .carte.paul { flex-wrap: wrap; } }
+.carte.paul { margin-bottom: 18px; }
+
+/* Image de fond : le hall de la banque de nuit, le coffre d'or (comme dans Jack Bours) */
+body { background: #07112a; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 12, 30, .88) 0%, rgba(5, 12, 30, .74) 45%, rgba(5, 12, 30, .5) 100%),
+    url("images/fond-pc.webp") center / cover no-repeat;
+}
+@media (max-width: 760px) {
+  body::before { background: linear-gradient(180deg, rgba(5, 12, 30, .55) 0%, rgba(5, 12, 30, .86) 40%, rgba(5, 12, 30, .9) 100%), url("images/fond-tel.webp") center top / cover no-repeat; }
+}
+/* Ce qui est posé directement sur le décor passe en clair ; les cartes restent blanches */
+.entete h1, .carte-tete h2.sur-fond { color: #f6efdc; }
+.entete p { color: #b9c4da; }
+.vue > .barre-outils .discret, .vue > .barre-outils .discret strong, .vue > .discret { color: #c9d2e6 !important; }
+.vue > .barre-outils .discret strong { color: #fff !important; }
+.carte { border-color: rgba(255, 255, 255, .6); }
+.onglets { background: rgba(255, 255, 255, .96); }
+.entete .bouton-icone, .selecteur-mois > * { box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.logo-banque.logo-compte { background: none !important; padding: 0; }
+.logo-banque.logo-compte img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(10, 21, 48, .25)); }
+
+/* =========================================================================
+   Design « Salle des coffres » (13/12, d'après les maquettes) : panneaux de verre sombre,
+   liserés d'or, lueurs vertes, gros chiffres en or métal, titres en métal vert et or,
+   poussière d'or dans le fond.
+   ========================================================================= */
+:root {
+  --carte: rgba(8, 22, 42, .8);
+  --texte: #eef3f6; --texte-2: #b7c3d1; --texte-3: #8594a7;
+  --trait: rgba(227, 183, 91, .24);
+  --beige: rgba(255, 255, 255, .09); --beige-2: rgba(255, 255, 255, .05);
+  --vert-clair: rgba(19, 185, 122, .16); --bleu-clair: rgba(47, 107, 255, .18);
+  --vert-texte: #3fe0a1; --bleu-texte: #8db6ff; --positif: #3fe0a1; --negatif: #ff6b7d; --alerte: #f3c35b;
+  --or-metal: linear-gradient(180deg, #fff2c4 0%, #f3cf72 38%, #c8952f 62%, #f6dc8e 100%);
+  --vert-or: linear-gradient(100deg, #0fae73 0%, #46e3a6 22%, #f7e3ad 46%, #e3b75b 60%, #0fae73 100%);
+  --lueur-verte: 0 0 0 1px rgba(227, 183, 91, .5), 0 0 18px rgba(19, 185, 122, .22);
+  --ombre: 0 12px 30px rgba(0, 0, 0, .38);
+}
+body::before { background: linear-gradient(90deg, rgba(4, 10, 26, .82) 0%, rgba(4, 10, 26, .6) 55%, rgba(4, 10, 26, .35) 100%), url("images/fond-pc.webp") center / cover no-repeat; }
+/* Poussière d'or (effet 4) */
+.poussiere-or { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.poussiere-or i { position: absolute; bottom: -8px; width: 3px; height: 3px; border-radius: 50%; background: #f3dca0; box-shadow: 0 0 7px #e3b75b; opacity: 0; animation: or-monte linear infinite; }
+@keyframes or-monte { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: .75; } 100% { transform: translateY(-105vh) translateX(30px); opacity: 0; } }
+.page { position: relative; z-index: 1; }
+/* Titres en métal vert et or, avec un reflet qui glisse (effet 7) */
+.entete h1, .marque-nom {
+  background: var(--vert-or); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: metal-brille 6s linear infinite; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .45));
+}
+.marque-nom b { background: none; -webkit-text-fill-color: inherit; color: inherit; }
+@keyframes metal-brille { to { background-position: -220% 0; } }
+.entete h1::after { background: linear-gradient(90deg, #13b97a, #e3b75b); }
+.entete p { color: #c3cddb; }
+.carte-tete h2 { color: #f3d99a; }
+/* Panneaux de verre sombre, liseré d'or */
+.carte { background: var(--carte); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); border: 1px solid rgba(227, 183, 91, .38); box-shadow: var(--ombre), inset 0 0 26px rgba(19, 185, 122, .05); color: var(--texte); }
+.vue .carte:not(.vedette):not(.budget-vedette):hover { box-shadow: var(--ombre), 0 0 0 1px rgba(227, 183, 91, .55), 0 0 22px rgba(19, 185, 122, .18); }
+/* Menu : panneau sombre, rubrique active en vert lumineux cerclé d'or */
+.barre { background: linear-gradient(180deg, rgba(6, 26, 30, .96) 0%, rgba(6, 18, 40, .96) 60%, rgba(5, 14, 32, .97) 100%); box-shadow: 0 0 30px rgba(0, 0, 0, .5); }
+.barre::after { width: 2px; background: linear-gradient(180deg, rgba(227, 183, 91, .1), #e3b75b 30%, #13b97a 85%, rgba(19, 185, 122, .4)); box-shadow: 0 0 14px rgba(19, 185, 122, .5); }
+.menu a, .menu-bas a { color: #d6dde8; font-weight: 600; }
+.menu a.actif, .menu-bas a.actif { background: linear-gradient(90deg, #0e9a66, #0b7a55); color: #fff; box-shadow: 0 0 0 1px #e3b75b, 0 0 18px rgba(19, 185, 122, .45); }
+.menu a.actif::before, .menu-bas a.actif::before { display: none; }
+.menu a:not(.actif):hover, .menu-bas a:not(.actif):hover { background: rgba(19, 185, 122, .1); }
+/* Carte patrimoine : grand chiffre en or métal, lingots à gauche */
+.tuile.vedette { background: linear-gradient(120deg, rgba(8, 70, 50, .92) 0%, rgba(8, 40, 60, .92) 50%, rgba(18, 48, 130, .92) 100%); box-shadow: 0 0 0 1.5px #e3b75b, 0 0 28px rgba(19, 185, 122, .28), var(--ombre); padding-left: 170px; min-height: 160px; }
+.vedette-illu { position: absolute; left: 18px; top: 50%; width: 140px; transform: translateY(-50%); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); pointer-events: none; }
+.tuile.vedette .valeur { font-family: var(--titre); font-size: clamp(38px, 4.4vw, 54px); line-height: 1.05; background: var(--or-metal); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 rgba(60, 35, 0, .55)); }
+.tuile.vedette .etiquette { color: #f3d99a; font-family: var(--titre); font-size: 18px; }
+@media (max-width: 640px) { .tuile.vedette { padding-left: 20px; } .vedette-illu { display: none; } }
+/* Revenus, dépenses, épargne : verre teinté vert, rouge, vert */
+.tuile.ton-revenus, .tuile.ton-epargne { background: linear-gradient(160deg, rgba(10, 90, 60, .72), rgba(6, 30, 40, .86)); box-shadow: 0 0 0 1px rgba(227, 183, 91, .55), 0 0 18px rgba(19, 185, 122, .25), var(--ombre); }
+.tuile.ton-depenses { background: linear-gradient(160deg, rgba(120, 20, 35, .7), rgba(40, 10, 22, .88)); box-shadow: 0 0 0 1px rgba(227, 183, 91, .55), 0 0 18px rgba(255, 80, 100, .25), var(--ombre); }
+.tuile.ton-revenus .valeur, .tuile.ton-epargne .valeur { color: #5ff0b4; }
+.tuile.ton-depenses .valeur { color: #ff7d8c; }
+.tuile[class*="ton-"] .etiquette { color: #f3d99a !important; font-weight: 700; }
+.tuile[class*="ton-"] small.discret { color: #c3cddb !important; }
+.tuile[class*="ton-"] .ic-tuile { width: 58px; height: 58px; background: none; }
+/* Budget mensuel */
+.carte.budget-vedette { background: linear-gradient(160deg, rgba(8, 60, 45, .88), rgba(8, 28, 60, .9)); box-shadow: 0 0 0 1px rgba(227, 183, 91, .55), 0 0 18px rgba(19, 185, 122, .2), var(--ombre); }
+/* Boutons : vert lumineux cerclé d'or */
+.btn { background: rgba(255, 255, 255, .06); border-color: rgba(227, 183, 91, .35); color: var(--texte); }
+.btn:hover { background: rgba(255, 255, 255, .1); }
+.btn.principal { background: linear-gradient(180deg, #17c587 0%, #0c8f60 100%); color: #fff; box-shadow: 0 0 0 1.5px #e3b75b, 0 0 16px rgba(19, 185, 122, .45); text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.onglets { background: rgba(8, 22, 42, .82) !important; border: 1px solid rgba(227, 183, 91, .3); }
+.onglets button { color: #c3cddb; }
+.onglets button.actif { background: linear-gradient(180deg, #17c587, #0c8f60); box-shadow: 0 0 0 1px #e3b75b, 0 0 14px rgba(19, 185, 122, .4); }
+.bascule { background: rgba(255, 255, 255, .05); }
+.bascule button { color: var(--texte-2); }
+.bascule button.actif { background: linear-gradient(180deg, #17c587, #0c8f60); }
+/* Champs, filtres, recherche, sélecteur de mois */
+.champ input, .champ select, .champ textarea, .filtre, .recherche-globale input, .selecteur-mois > *, .bouton-icone {
+  background: rgba(8, 22, 42, .85) !important; color: var(--texte) !important; border-color: rgba(227, 183, 91, .35) !important;
+}
+.champ select option, .filtre option { background: #0b1838; color: #eef3f6; }
+.choix-icones button { background: rgba(255, 255, 255, .05); }
+/* Listes et tableaux */
+.liste li, .tableau td, .tableau th { border-color: rgba(227, 183, 91, .14) !important; }
+.liste li:hover, .tableau tbody tr:hover { background: rgba(19, 185, 122, .08) !important; }
+.tableau th { color: #f3d99a; }
+.liste .ic-ligne { background: rgba(255, 255, 255, .05); }
+.etiquette-cat { background: rgba(255, 255, 255, .06); color: #d6dde8; border-color: rgba(227, 183, 91, .25); }
+.progres { background: rgba(255, 255, 255, .1); }
+.progres span { background: linear-gradient(90deg, #13b97a, #e3b75b); box-shadow: 0 0 10px rgba(19, 185, 122, .45); }
+.cat-tuile { background: rgba(255, 255, 255, .04); border-color: rgba(227, 183, 91, .22); color: var(--texte); }
+.cat-tuile:hover { border-color: rgba(227, 183, 91, .6); }
+/* Paul : bulle de verre vert, liseré d'or */
+.carte.paul { background: linear-gradient(120deg, rgba(8, 70, 50, .85), rgba(8, 26, 52, .9)); border: 0; box-shadow: 0 0 0 1px #e3b75b, 0 0 18px rgba(19, 185, 122, .25), var(--ombre); }
+.paul-bulle b { color: #f3d99a; font-size: 18px; }
+.paul-bulle p { color: #d8e1ec; }
+.paul-bulle strong { color: #5ff0b4; }
+/* Fenêtres, notifications, info-bulles */
+.modale { background: linear-gradient(160deg, #0b2438, #0a1530) !important; color: var(--texte); border: 1px solid rgba(227, 183, 91, .45); box-shadow: 0 0 30px rgba(0, 0, 0, .6), 0 0 22px rgba(19, 185, 122, .2); }
+.modale-tete h2 { color: #f3d99a; }
+.panneau-notifs, .notif { background: #0b1d36 !important; color: var(--texte); border-color: rgba(227, 183, 91, .35) !important; }
+.vue > .barre-outils .discret, .discret { color: var(--texte-3); }
+.lien { color: #8ff0c5; }
+@media (prefers-reduced-motion: reduce) { .entete h1, .marque-nom { animation: none; } .poussiere-or { display: none; } }
+/* Corrections : bouton « Opération » de l'en-tête bien vert, icônes 3D jamais géantes, lingots seulement sur le patrimoine */
+.selecteur-mois > .btn.principal { background: linear-gradient(180deg, #17c587 0%, #0c8f60 100%) !important; color: #fff !important; border-color: #e3b75b !important; box-shadow: 0 0 0 1px #e3b75b, 0 0 14px rgba(19, 185, 122, .45); }
+img.ic3d { max-width: 44px; max-height: 44px; }
+.tuile[class*="ton-"] .ic-tuile img.ic3d { max-width: 58px; max-height: 58px; }
+.charge .ic-ligne, .charge > span:has(> .ic3d) { width: 40px; height: 40px; flex: none; display: grid; place-items: center; }
+.tuile.vedette:not(:has(.vedette-illu)) { padding-left: 22px; }
+
+/* Écran de lancement (1,5 s) : le hall et le coffre, le logo, une barre vert et or */
+.ecran-lancement { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: #e9eef5;
+  background: linear-gradient(180deg, rgba(4, 10, 26, .35), rgba(4, 10, 26, .85)), url("images/fond-pc.webp") center / cover no-repeat; transition: opacity .7s ease, transform .7s ease; }
+@media (max-width: 760px) { .ecran-lancement { background: linear-gradient(180deg, rgba(4, 10, 26, .2), rgba(4, 10, 26, .85)), url("images/fond-tel.webp") center / cover no-repeat; } }
+.ecran-lancement.part { opacity: 0; transform: scale(1.05); pointer-events: none; }
+.lancement-logo { width: min(180px, 42vw); filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .6)); animation: logo-entree 1s cubic-bezier(.2, .8, .2, 1) both; }
+.lancement-nom { font-family: var(--titre); font-size: clamp(30px, 6vw, 46px); letter-spacing: .08em; background: var(--or-metal); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)); }
+.lancement-nom b { font-weight: 400; background: linear-gradient(180deg, #8ff7c8, #13b97a 60%, #0b7a55); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ecran-lancement p { margin: 0 0 18px; font-size: 16px; color: #d8e1ec; }
+.lancement-barre { width: 180px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .15); overflow: hidden; }
+.lancement-barre i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #13b97a, #e3b75b); box-shadow: 0 0 10px #13b97a; animation: charge 1.4s ease forwards; }
+@keyframes charge { to { width: 100%; } }
+
+/* Téléphone : barre d'onglets en bas, comme sur les maquettes */
+.barre-bas { display: none; }
+@media (max-width: 900px) {
+  .barre-bas { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 40; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(6, 18, 36, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 18px; box-shadow: 0 0 0 1px rgba(227, 183, 91, .5), 0 0 20px rgba(19, 185, 122, .2), 0 10px 26px rgba(0, 0, 0, .5); }
+  .barre-bas a, .barre-bas button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border: 0; background: none; color: #c3cddb; font: 600 11.5px var(--sans); text-decoration: none; cursor: pointer; border-radius: 12px; }
+  .barre-bas .ic-menu { width: 28px; height: 28px; }
+  .barre-bas .plus-ic { width: 28px; height: 28px; display: grid; place-items: center; color: #e3b75b; }
+  .barre-bas .actif { color: #5ff0b4; background: rgba(19, 185, 122, .14); box-shadow: inset 0 0 0 1px rgba(227, 183, 91, .35); }
+  .page { padding-bottom: 96px; }
+}
+/* Téléphone : revenus, dépenses, épargne côte à côte en petites cartes, comme sur les maquettes */
+@media (max-width: 760px) {
+  .g-tuiles:not([style]) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; }
+  .g-tuiles:not([style]) > .vedette { grid-column: 1 / -1; }
+  .tuile[class*="ton-"] { flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; gap: 4px; }
+  .tuile[class*="ton-"] .ic-tuile { width: 40px; height: 40px; }
+  .tuile[class*="ton-"] .valeur { font-size: 15px; }
+  .tuile[class*="ton-"] .etiquette { font-size: 11.5px; }
+  .tuile[class*="ton-"] small.discret { font-size: 10.5px; }
+}
+/* Accès rapides (d'après la maquette) */
+.acces-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acces-grille > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; padding: 10px 8px; border-radius: 14px; cursor: pointer; text-decoration: none;
+  font: 700 13px var(--sans); color: #fff; text-align: center; border: 0;
+  background: linear-gradient(180deg, rgba(23, 197, 135, .32), rgba(12, 143, 96, .22)); box-shadow: inset 0 0 0 1px rgba(227, 183, 91, .55), 0 0 14px rgba(19, 185, 122, .18); transition: transform .15s, box-shadow .15s; }
+.acces-grille > *:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px #e3b75b, 0 0 20px rgba(19, 185, 122, .4); }
+.acces-grille img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .4)); }
+.grille + .grille { margin-top: 18px; }
+
+/* ===== Police « Bodoni Moda » (13/12) : titres de banque privée, métal vert et or ===== */
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-ext-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-ext-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+:root, :root[data-theme] {
+  --serif: "Bodoni Moda", "Didot", Georgia, serif;
+  --titre: "Bodoni Moda", "Didot", Georgia, serif;
+}
+.entete h1 { font-weight: 700; letter-spacing: .01em; font-size: 36px; }
+.carte-tete h2, .modale-tete h2, .panneau-notifs h3, .pr-atout h3, .paul-bulle b { font-weight: 600; letter-spacing: .01em; }
+.marque-nom, .lancement-nom, .pr-titre, .pr-mini, .pr-section-titre { font-weight: 700; }
+.tuile.vedette .valeur { font-weight: 700; letter-spacing: 0; font-variant-numeric: lining-nums; }
+.tuile.vedette .etiquette { font-weight: 600; }
+/* les boutons et onglets restent en police nette, plus lisible en petit */
+.btn-or, .onglets button, .entete .btn, .logo-banque { font-family: var(--sans); font-weight: 700; }
+@media (max-width: 700px) { .entete h1 { font-size: 28px; } }
