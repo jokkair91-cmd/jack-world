@@ -273,3 +273,6 @@ h1 { color: var(--jaune); }
 .btn.orange { background: var(--jaune); color: #141414; box-shadow: 0 3px 0 #141414; }
 .marche { font: 400 .82rem/1.3 "Saira Stencil One", sans-serif !important; letter-spacing: .04em; background: var(--jaune) !important; color: #141414 !important; }
 .metier b[style] { font-family: "Saira Stencil One", "Nunito", sans-serif; font-weight: 400; letter-spacing: .02em; }
+
+/* Nouveau logo (13/12) */
+.logo .avatar-jack.mini { background: url("images/logo/embleme.webp") center / contain no-repeat; box-shadow: none; border-radius: 0; width: 48px; height: 48px; }

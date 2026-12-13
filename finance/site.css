@@ -221,3 +221,6 @@ img { height: auto; }
 .ecran .pastille { z-index: 2; }
 .ecran .paul { z-index: 3; }
 .ecran .pastille { top: -22px; right: -18px; }
+
+.hero .logo-complet { width: min(420px, 100%); margin: 0 0 26px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.55)); }
+.logo img { width: 50px; height: 50px; }

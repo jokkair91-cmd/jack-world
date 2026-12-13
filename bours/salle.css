@@ -213,3 +213,6 @@ footer p { margin: 4px 0; }
   .cotation-tete .px { font-size: 22px; }
   .cotation-tete .var { font-size: 14px; }
 }
+
+.hero .logo-titre { width: min(440px, 100%); margin: 0 0 22px; }
+@media (max-width: 640px) { .hero .logo-titre { width: 300px; } }

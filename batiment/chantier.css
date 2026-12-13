@@ -208,3 +208,5 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
 @media (max-width: 680px) { .panneau dl { padding-right: 18px; grid-template-columns: 1fr; gap: 0; } .panneau dt { margin-top: 6px; } .panneau .david { width: 104px; right: -14px; bottom: -34px; } }
 .bouton { white-space: nowrap; }
 @media (max-width: 420px) { .entete .bouton.petit { padding: 0 14px; font-size: 14px; } .marque span { font-size: 18px; } }
+
+.hero .logo-complet { width: min(420px, 100%); margin: 0 0 22px; filter: drop-shadow(0 12px 20px rgba(0,0,0,.5)); }
