@@ -1008,3 +1008,21 @@ h1, h2, h3, .logo, .tile .titre, .btn, .etape b, .pastille { font-family: "Titan
 .onglet.actif, .puce.actif { background: #a6e85c; color: #1a2a08; border-color: #a6e85c; box-shadow: 0 4px 0 #5e9a2a; }
 .retour::before { background-color: #ff4d3d; }
 .bulle, .titre-jack .bulle { border-color: #a6e85c66 !important; }
+
+/* Plus clair et plus net (13/12) : la jungle se voit mieux, cartes en verre, vert citron bien placé */
+body::after {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 214, 90, .3) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 30%, rgba(255, 214, 90, .25) 0 2px, transparent 3px),
+    linear-gradient(180deg, rgba(10, 40, 34, .5), rgba(10, 40, 34, .64)) !important;
+  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+}
+.tile, .card { background: linear-gradient(180deg, rgba(28, 78, 66, .84), rgba(18, 56, 48, .84)); border-color: rgba(255, 255, 255, .12); }
+.topbar { background: linear-gradient(180deg, rgba(20, 72, 60, .95), rgba(15, 56, 47, .95)); border-bottom-color: rgba(166, 232, 92, .55); }
+/* Dans un cours : titres sobres (plus de planche de bois étirée), trait vert citron */
+#app[data-vue="grammaire"] h2.section, #app[data-vue="test"] h2.section, #app[data-vue="parcours"] h2.section {
+  border-image: none !important; border: 0 !important; border-left: 4px solid #a6e85c !important; border-radius: 0;
+  background: none !important; padding: 2px 0 2px 14px !important; color: #fff !important; text-shadow: none !important;
+}
+.topbar .pastille:not(.ok) { background: #a6e85c; color: #1a2a08; border-color: #a6e85c; }
+.muted { color: #c3d8cc; }
