@@ -194,9 +194,9 @@ h1 em,h2 em{color:#4f8ff7}
 /* Thème « Plumes d'ara » (13/12) : Titan One, rouge ara et turquoise lagon */
 @font-face{font-family:"Titan One";src:url("app/fonts/titan-one-latin-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Titan One";src:url("app/fonts/titan-one-latin-ext-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
-:root{--jaune:#2ed3c6;--rouge:#ff4d3d;--rouge-fonce:#b8281d}
+:root{--jaune:#a6e85c;--rouge:#ff4d3d;--rouge-fonce:#b8281d}
 h1,h2,h3,.logo,.salut,.tableau thead th,.btn{font-family:"Titan One","Nunito",sans-serif;font-weight:400}
 h1,h2{color:#fff}
-h1 em,h2 em{color:#2ed3c6}
-.logo{color:#ff4d3d} .logo b{color:#2ed3c6}
+h1 em,h2 em{color:#a6e85c}
+.logo{color:#ff4d3d} .logo b{color:#a6e85c}
 .btn:not(.ghost),.cta{color:#fff}

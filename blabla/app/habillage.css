@@ -997,14 +997,14 @@ h1, h2:not(.section) { color: #4f8ff7; }
    ========================================================= */
 @font-face { font-family: "Titan One"; src: url("fonts/titan-one-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Titan One"; src: url("fonts/titan-one-latin-ext-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
-:root:not([data-habillage="off"]) { --jaune: #2ed3c6; --jaune-fonce: #14897f; --brand: #ff4d3d; --brand-dark: #b8281d; --fuchsia: #ff4d3d; }
+:root:not([data-habillage="off"]) { --jaune: #a6e85c; --jaune-fonce: #5e9a2a; --brand: #ff4d3d; --brand-dark: #b8281d; --fuchsia: #ff4d3d; }
 h1, h2, h3, .logo, .tile .titre, .btn, .etape b, .pastille { font-family: "Titan One", "Nunito", sans-serif; font-weight: 400; letter-spacing: .005em; }
 #app h1:not(.x), h1, h2:not(.section) { color: #fff; }
 #app h1 span, #app h1 em, .accueil-jungle h1 span { color: #ff4d3d; }
 .logo { color: #ff4d3d; }
-.logo b { color: #2ed3c6; }
+.logo b { color: #a6e85c; }
 .btn:not(.vert):not(.rouge):not(.secondaire) { background: #ff4d3d; color: #fff; box-shadow: 0 4px 0 #b8281d; }
 .btn:not(.vert):not(.rouge):not(.secondaire):hover { background: #ff6a5c; }
-.onglet.actif, .puce.actif { background: #2ed3c6; color: #062a27; border-color: #2ed3c6; box-shadow: 0 4px 0 #14897f; }
+.onglet.actif, .puce.actif { background: #a6e85c; color: #1a2a08; border-color: #a6e85c; box-shadow: 0 4px 0 #5e9a2a; }
 .retour::before { background-color: #ff4d3d; }
-.bulle, .titre-jack .bulle { border-color: #2ed3c666 !important; }
+.bulle, .titre-jack .bulle { border-color: #a6e85c66 !important; }

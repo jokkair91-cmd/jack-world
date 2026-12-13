@@ -137,3 +137,11 @@ h1, h2, .vitrine h1, .vitrine h2 { font-weight: 700; }
 .btn.principal { background: #3ddc84; color: #04140b; box-shadow: 0 6px 18px rgba(61,220,132,.25); }
 .btn.principal:hover { background: #5ae79a; }
 :root[data-theme="light"] .btn.principal { background: #15803d; color: #fff; }
+
+/* Le portefeuille en vert quand on gagne, en rouge quand on perd, et où on en est (13/12) */
+.gros-chiffre.hausse, #sb-total.hausse, .resume b.hausse { color: var(--vert); }
+.gros-chiffre.baisse, #sb-total.baisse, .resume b.baisse { color: var(--rouge); }
+.statut-ligne { margin: 2px 0 6px; }
+.tag-statut { display: inline-block; font: 700 .72rem/1 var(--titre); letter-spacing: .06em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: #ffffff12; color: var(--doux); border: 1px solid #ffffff1f; vertical-align: middle; }
+.tag-statut.hausse { color: var(--vert); background: var(--vert-fond); border-color: color-mix(in srgb, var(--vert) 35%, transparent); }
+.tag-statut.baisse { color: var(--rouge); background: var(--rouge-fond); border-color: color-mix(in srgb, var(--rouge) 35%, transparent); }

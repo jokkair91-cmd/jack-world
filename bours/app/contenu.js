@@ -563,7 +563,7 @@ window.JB_NIVEAUX = [
     texte: [
       "L'effet de levier permet de prendre une position plus grosse que son argent. Avec un levier de 5, 1 000 € « pèsent » comme 5 000 €. Si l'actif monte de 10 %, vous gagnez 500 € au lieu de 100 €. Mais s'il baisse de 10 %, vous perdez 500 €, soit la moitié de votre mise. Un levier multiplie les gains ET les pertes.",
       "Les CFD et les turbos sont des produits à levier qui suivent le prix d'un actif sans le posséder. Une option donne le droit (pas l'obligation) d'acheter ou de vendre à un prix fixé, avant une date. Ce sont des outils de professionnels, complexes, avec des frais et des dates limites.",
-      "Les autorités européennes obligent les courtiers à afficher le pourcentage de clients particuliers qui perdent de l'argent sur les CFD : il est souvent supérieur à 70 %. Le levier est aussi limité pour les particuliers. Dans Jack Bours, il n'y a volontairement pas de levier : apprenez d'abord sans."
+      "Les autorités européennes obligent les courtiers à afficher le pourcentage de clients particuliers qui perdent de l'argent sur les CFD : il est souvent supérieur à 70 %. Le levier est aussi limité pour les particuliers. Dans le simulateur de Jack Bours, tu peux essayer un levier x2, x5 ou x10 avec de l'argent fictif : regarde à quelle vitesse une position peut être liquidée avant de jamais l'essayer en vrai."
     ],
     retenir: ["Le levier multiplie les gains et les pertes.", "CFD, turbos, options : produits complexes, pour initiés.", "La majorité des particuliers perdent de l'argent avec les CFD."],
     cartes: [

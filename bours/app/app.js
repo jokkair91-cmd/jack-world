@@ -14,6 +14,7 @@
   function nouveauSimulateur(code) {
     const m = M.creer(code);
     const s = { m, cash: CAPITAL, positions: {}, ordres: [], histo: [], debut: m.jour, valeurs: [{ jour: m.jour, total: CAPITAL, indice: m.indice[m.indice.length - 1].c }], dividendes: 0, frais: 0, nextId: 1, selection: "ARA", vue: { n: 60, mm20: false, mm50: false, volume: true, marche: "tout" }, krach: null };
+    s.ancre = { jour: m.jour, date: isoJour(jourOuvreReel(new Date())) };
     if (code) s.defi = { code: m.code, fin: m.jour + DUREE_DEFI };
     return s;
   }
@@ -21,6 +22,7 @@
   P.reglages = Object.assign(nouvelleProgression().reglages, P.reglages || {});
   let S = lire(CLE_S);
   if (!S || !S.m || !S.m.indice) S = nouveauSimulateur();
+  if (!S.ancre) S.ancre = { jour: S.m.jour, date: isoJour(jourOuvreReel(new Date())) }; // anciennes sauvegardes : on se cale sur aujourd'hui
   if (S.defi) S = nouveauSimulateur(); // sécurité : le simulateur normal n'est jamais un défi
   const sauverP = () => ecrire(CLE_P, P), sauverS = () => ecrire(S.defi ? CLE_D : CLE_S, S);
   if (M.completer(S.m)) sauverS(); // ancienne sauvegarde : on ajoute le groupe Jack World
@@ -35,9 +37,29 @@
   const signe = x => x > 0.0001 ? "hausse" : x < -0.0001 ? "baisse" : "";
   const r2 = x => Math.round(x * 100) / 100;
   function melanger(t) { t = t.slice(); for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; }
-  const datesCache = [];
+  /* Vraies dates : le jour où le simulateur démarre correspond à la date réelle de ce jour-là ;
+     chaque « jour suivant » passe au jour de bourse suivant du vrai calendrier (Euronext Paris :
+     fermé le week-end, le 1er janvier, le Vendredi saint, le lundi de Pâques, le 1er mai, les 25 et 26 décembre). */
+  function paques(an) { const a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mois = Math.floor((h + l - 7 * m + 114) / 31), jour = ((h + l - 7 * m + 114) % 31) + 1; return new Date(an, mois - 1, jour); }
+  var feriesCache;
+  function ferie(d) {
+    const an = d.getFullYear(); if (!feriesCache) feriesCache = {};
+    if (!feriesCache[an]) { const p = paques(an), vs = new Date(p), lp = new Date(p); vs.setDate(p.getDate() - 2); lp.setDate(p.getDate() + 1); feriesCache[an] = new Set(["0-1", "4-1", "11-25", "11-26", `${vs.getMonth()}-${vs.getDate()}`, `${lp.getMonth()}-${lp.getDate()}`]); }
+    return feriesCache[an].has(`${d.getMonth()}-${d.getDate()}`);
+  }
+  function ouvre(d) { return d.getDay() !== 0 && d.getDay() !== 6 && !ferie(d); }
+  function jourOuvreReel(d) { d = new Date(d.getFullYear(), d.getMonth(), d.getDate()); while (!ouvre(d)) d.setDate(d.getDate() - 1); return d; }
+  function isoJour(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+  var datesCache = [], ancreCache = "";
   function dateJour(j, longue) {
-    if (!datesCache[j]) datesCache[j] = M.date(j);
+    const ancre = S && S.ancre ? S.ancre : { jour: 0, date: isoJour(jourOuvreReel(new Date())) }, cle = ancre.jour + "|" + ancre.date;
+    if (cle !== ancreCache) { datesCache = []; ancreCache = cle; }
+    if (!datesCache[j]) {
+      const [a, mo, jo] = ancre.date.split("-").map(Number), d = new Date(a, mo - 1, jo);
+      let n = j - ancre.jour; const pas = n >= 0 ? 1 : -1;
+      while (n !== 0) { d.setDate(d.getDate() + pas); if (ouvre(d)) n -= pas; }
+      datesCache[j] = d;
+    }
     const d = datesCache[j];
     return longue ? d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
   }
@@ -53,9 +75,9 @@
   const sansEmoji = t => String(t).replace(/^\s*(?:\p{Extended_Pictographic}\uFE0F?\u200D?)+\s*/u, "");
   function iconeActif(a) { return a.img ? `images/jack/${a.img}.png` : `images/societes/${a.sym}.webp`; }
   function jack(html, classe, pose) {
-    // Jack le caméléon : une pose selon la situation (vert si ça va bien, gêné si c'est raté)
+    // Léon le caméléon : une pose selon la situation (vert si ça va bien, gêné si c'est raté)
     pose = pose || (classe === "ok" ? "hausse" : classe === "ko" ? "oups" : "");
-    return `<div class="jack ${classe || ""}"><img src="images/jack/jack${pose ? "-" + pose : ""}.webp" alt="" class="jack-avatar"><div class="jack-bulle"><b>Jack</b><div>${html}</div></div></div>`; }
+    return `<div class="jack ${classe || ""}"><img src="images/jack/jack${pose ? "-" + pose : ""}.webp" alt="" class="jack-avatar"><div class="jack-bulle"><b>Léon</b><div>${html}</div></div></div>`; }
 
   /* ---------- voix ---------- */
   let voixFr = null;
@@ -143,7 +165,7 @@
     const v = h[0] || "accueil";
     majNav(v);
     { const ind = S.m.indice, a = ind[ind.length - 1].c, b = (ind[ind.length - 2] || ind[ind.length - 1]).c;
-      document.body.dataset.marche = a >= b ? "hausse" : "baisse"; } // Jack vert ou rouge selon le marché
+      document.body.dataset.marche = a >= b ? "hausse" : "baisse"; } // Léon vert ou rouge selon le marché
     const vue = $("#vue");
     vue.className = "vue vue-" + v;
     ({ accueil: vueAccueil, apprendre: vueApprendre, lecon: () => vueLecon(h[1], h[2]), quiz: () => vueQuiz("lecon", h[1], h[2]), test: () => vueQuiz("test", h[1]), cartes: vueCartes, glossaire: vueGlossaire, simulateur: vueSimulateur, jackworld: vueJackWorld, reglages: vueReglages }[v] || vueAccueil)(vue);
@@ -151,7 +173,14 @@
   }
 
   /* ================= ACCUEIL ================= */
-  function totalPortefeuille() { return S.cash + Object.entries(S.positions).reduce((s, [sym, p]) => s + p.qte * M.prix(S.m, sym), 0); }
+  function totalPortefeuille() { return S.cash + Object.entries(S.positions).reduce((s, [sym, p]) => s + p.qte * M.prix(S.m, sym) - (p.dette || 0), 0); }
+  /* Où on en est : de « ruiné » à « millionnaire ». */
+  function statut(total) {
+    const r = total / CAPITAL;
+    return total < 100 ? ["Ruiné", "baisse"] : r < 0.25 ? ["Presque ruiné", "baisse"] : r < 0.999 ? ["En perte", "baisse"] : r <= 1.001 ? ["À l'équilibre", ""] :
+      r < 2 ? ["En gain", "hausse"] : r < 10 ? ["Riche", "hausse"] : total < 1e6 ? ["Très riche", "hausse"] : ["Millionnaire", "hausse"];
+  }
+  const LEVIERS = [1, 2, 5, 10];
   function perfIndice() { const v0 = S.valeurs[0].indice, now = S.m.indice[S.m.indice.length - 1].c; return (now / v0 - 1) * 100; }
 
   function vueAccueil(vue) {
@@ -177,7 +206,8 @@
         </section>
         <section class="carte">
           <h2>📈 Mon portefeuille fictif</h2>
-          <div class="gros-chiffre">${eur(total)}</div>
+          <div class="gros-chiffre ${signe(total - CAPITAL)}">${eur(total)}</div>
+          <div class="statut-ligne"><span class="tag-statut ${statut(total)[1]}">${statut(total)[0]}</span></div>
           <div class="ligne-perf"><span class="${signe(perf)}">${pct(perf)}</span> pour moi · <span class="${signe(pi)}">${pct(pi)}</span> pour l'indice JUNGLE 10</div>
           <p class="doux">Départ : ${eur(CAPITAL, 0)} fictifs · ${Object.keys(S.positions).length} ligne(s) · ${dateJour(S.m.jour, true)}</p>
           <a class="btn principal large" href="#/simulateur">Ouvrir le simulateur</a>
@@ -241,7 +271,7 @@
       <nav class="fil"><a href="${n.bonus ? "#/jackworld" : "#/apprendre"}">${n.bonus ? "Espace Jack World" : "Apprendre"}</a> › ${esc(n.nom)} › ${esc(l.titre)}</nav>
       <article class="lecon carte">
         <h1><span class="em">${iconeLecon(l, "ic-lecon grand")}</span> ${esc(l.titre)}</h1>
-        <div class="actions-voix"><button class="btn" id="ecouter">🔊 Jack m'explique</button><button class="btn discret" id="stop">⏹ Stop</button></div>
+        <div class="actions-voix"><button class="btn" id="ecouter">🔊 Léon m'explique</button><button class="btn discret" id="stop">⏹ Stop</button></div>
         ${l.texte.map(p => `<p>${esc(p)}</p>`).join("")}
         ${illustration(l)}
         <div class="retenir"><h3>📌 À retenir</h3><ul>${l.retenir.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
@@ -379,11 +409,13 @@
   function arreterAuto() { if (auto) { clearInterval(auto); auto = null; } }
   const frais = montant => Math.max(FRAIS_MIN, montant * FRAIS_TAUX);
 
-  function acheter(sym, qte, px, type) {
-    const montant = qte * px, f = frais(montant);
-    if (montant + f > S.cash + 1e-9) return false;
-    S.cash -= montant + f; S.frais += f;
+  function acheter(sym, qte, px, type, levier) {
+    levier = levier > 1 ? levier : 1;
+    const montant = qte * px, f = frais(montant), apport = montant / levier, emprunt = montant - apport;
+    if (apport + f > S.cash + 1e-9) return false;
+    S.cash -= apport + f; S.frais += f;
     const p = S.positions[sym] || { qte: 0, pru: 0 };
+    if (emprunt > 0) p.dette = r2((p.dette || 0) + emprunt);
     p.pru = (p.pru * p.qte + montant + f) / (p.qte + qte); p.qte += qte; S.positions[sym] = p;
     S.histo.unshift({ jour: S.m.jour, sym, op: "achat", type, qte, prix: px, frais: f });
     reussirMission("premier-achat");
@@ -397,14 +429,28 @@
   function vendre(sym, qte, px, type) {
     const p = S.positions[sym]; qte = Math.min(qte, p ? p.qte : 0);
     if (!qte) return false;
-    const montant = qte * px, f = frais(montant), res = montant - f - p.pru * qte;
-    S.cash += montant - f; S.frais += f; p.qte -= qte;
+    const montant = qte * px, f = frais(montant), res = montant - f - p.pru * qte, rembourse = p.dette ? p.dette * qte / p.qte : 0;
+    S.cash += montant - f - rembourse; S.frais += f; p.qte -= qte; if (p.dette) p.dette = r2(p.dette - rembourse);
     if (p.qte <= 0) { delete S.positions[sym]; S.ordres = S.ordres.filter(o => !(o.sym === sym && o.sens === "vente")); }
     S.histo.unshift({ jour: S.m.jour, sym, op: "vente", type, qte, prix: px, frais: f, res });
     reussirMission("premiere-vente");
     if (res > 0) reussirMission("plus-value");
     if (type === "limite") reussirMission("ordre-limite");
     return true;
+  }
+  /* Effet de levier : si la valeur d'une position ne couvre plus l'argent emprunté (+ 5 % de marge),
+     la banque la vend d'office et récupère son argent. Ce qui reste (souvent presque rien) revient en espèces. */
+  function liquider() {
+    Object.entries(S.positions).forEach(([sym, p]) => {
+      if (!p.dette) return;
+      const px = M.prix(S.m, sym), valeur = p.qte * px;
+      if (valeur - p.dette > valeur * 0.05) return;
+      const f = frais(valeur), reste = Math.max(0, valeur - p.dette - f);
+      S.cash += reste; S.frais += Math.min(f, Math.max(0, valeur - p.dette));
+      S.histo.unshift({ jour: S.m.jour, sym, op: "liquidation", type: "levier", qte: p.qte, prix: px, frais: f, res: reste - (p.qte * p.pru - p.dette) });
+      delete S.positions[sym]; S.ordres = S.ordres.filter(o => !(o.sym === sym && o.sens === "vente"));
+      toast(`Position ${esc(M.info(sym).nom)} liquidée : le levier a mangé ta mise. Il te reste ${eur(reste)} sur cette ligne.`, "rouge");
+    });
   }
   function executerOrdres() {
     const garder = [];
@@ -428,6 +474,7 @@
     for (let k = 0; k < nbJours; k++) {
       if (S.defi && S.m.jour >= S.defi.fin) break;
       const evts = M.avancer(S.m, krach && k === 0);
+      liquider();
       evts.forEach(e => {
         if (e.type === "dividende" && S.positions[e.sym]) {
           const montant = r2(S.positions[e.sym].qte * e.montant);
@@ -591,8 +638,11 @@
     if (!$("#liste")) return;
     const total = totalPortefeuille(), perf = (total / CAPITAL - 1) * 100;
     $("#sb-date").textContent = dateJour(S.m.jour, true);
-    $("#sb-total").textContent = eur(total);
-    $("#sb-perf").innerHTML = `<span class="${signe(perf)}">${pct(perf)}</span>`;
+    const st = statut(total);
+    $("#sb-total").textContent = eur(total); $("#sb-total").className = signe(total - CAPITAL);
+    $("#sb-perf").title = st[0];
+    $("#sb-perf").innerHTML = `<span class="${signe(perf)}">${pct(perf)}</span> <span class="tag-statut ${st[1]}">${st[0]}</span>`;
+    if (total < 100 && !Object.keys(S.positions).length && !S.defi && !S.ruineVu) { S.ruineVu = true; toast(`Tu es ruiné : il ne te reste que ${eur(total)}. Tu peux recommencer avec ${eur(CAPITAL, 0)} en bas de la page.`, "rouge"); }
     if (S.m.choc) $("#sb-date").innerHTML += ` <span class="tag rouge">💥 Krach en cours</span>`;
     majDefi();
     if (S.defi && S.m.jour >= S.defi.fin) ["#b1", "#b5", "#bauto"].forEach(s => { if ($(s)) $(s).disabled = true; });
@@ -663,6 +713,8 @@
       <div class="onglets-sens"><button data-s="achat" class="${sens === "achat" ? "on achat" : ""}">Acheter</button><button data-s="vente" class="${sens === "vente" ? "on vente" : ""}" ${S.positions[sym] ? "" : `disabled title="Vous n’avez pas cette action"`}>Vendre</button></div>
       <label class="champ">Type d'ordre
         <select id="t-type"><option value="marche">Au marché (tout de suite)</option><option value="limite">À cours limité</option>${sens === "vente" ? `<option value="stop">Stop-loss</option>` : ""}</select></label>
+      <label class="champ" id="t-levier-l" ${sens === "achat" && sym !== "JEUR" && sym !== "JUSD" ? "" : "hidden"}>Effet de levier
+        <select id="t-levier">${LEVIERS.map(l => `<option value="${l}">${l === 1 ? "Sans levier (x1)" : "x" + l + (l >= 5 ? " (très risqué)" : "")}</option>`).join("")}</select></label>
       <label class="champ" id="t-prix-l" hidden><span id="t-prix-txt">Prix limite</span><input type="number" id="t-prix" step="0.01" min="0.01" inputmode="decimal"></label>
       <label class="champ">Quantité<span class="qte-ligne"><input type="number" id="t-qte" min="1" step="1" value="${sens === "vente" ? S.positions[sym].qte : 10}" inputmode="numeric"><button class="btn discret" id="t-max" type="button">Max</button></span></label>
       <div class="estim" id="t-estim"></div>
@@ -674,11 +726,11 @@
         <div id="k-res" class="doux"></div></details>
       <div class="cash">Espèces disponibles : <b id="t-cash"></b></div>`;
     $$(".onglets-sens button").forEach(b => b.onclick = () => { if (b.disabled) return; sens = b.dataset.s; construireTicket(); majTicket(); });
-    $("#t-type").onchange = majTicket; $("#t-qte").oninput = majTicket; $("#t-prix").oninput = majTicket;
+    $("#t-type").onchange = majTicket; $("#t-qte").oninput = majTicket; $("#t-prix").oninput = majTicket; $("#t-levier").onchange = majTicket;
     $("#t-max").onclick = () => {
       const px = prixTicket();
       if (sens === "vente") $("#t-qte").value = S.positions[sym].qte;
-      else { let q = Math.floor(S.cash / (px * (1 + FRAIS_TAUX))); while (q > 0 && q * px + frais(q * px) > S.cash) q--; $("#t-qte").value = Math.max(0, q); }
+      else { const L = levierTicket(); let q = Math.floor(S.cash / (px * (1 / L + FRAIS_TAUX))); while (q > 0 && q * px / L + frais(q * px) > S.cash) q--; $("#t-qte").value = Math.max(0, q); }
       majTicket();
     };
     const calc = () => {
@@ -697,16 +749,18 @@
     if (type === "marche") return r2(px * (sens === "achat" ? 1 + SPREAD : 1 - SPREAD));
     return +$("#t-prix").value || px;
   }
+  function levierTicket() { const e = $("#t-levier"), l = $("#t-levier-l"); return e && l && !l.hidden && $("#t-type") && $("#t-type").value === "marche" ? +e.value || 1 : 1; }
   function majTicket() {
     if (!$("#t-type") || M.estIndice(S.selection)) return;
     const type = $("#t-type").value, sym = S.selection, cours = M.prix(S.m, sym);
     const pl = $("#t-prix-l"); pl.hidden = type === "marche";
+    const ll = $("#t-levier-l"); if (ll) { const ok = sens === "achat" && type === "marche" && sym !== "JEUR" && sym !== "JUSD"; ll.hidden = !ok; if (!ok) $("#t-levier").value = "1"; }
     $("#t-prix-txt").textContent = type === "stop" ? "Seuil de déclenchement (€)" : sens === "achat" ? "Prix maximum (€)" : "Prix minimum (€)";
     if (type !== "marche" && !$("#t-prix").value) $("#t-prix").value = (type === "stop" ? cours * 0.93 : sens === "achat" ? cours * 0.97 : cours * 1.05).toFixed(2);
     const qte = Math.max(0, Math.floor(+$("#t-qte").value || 0)), px = prixTicket(), montant = qte * px, f = qte ? frais(montant) : 0;
-    $("#t-estim").innerHTML = `<div><span>Cours actuel</span><b>${eur(cours)}</b></div><div><span>${type === "marche" ? "Prix estimé" : "Prix visé"}</span><b>${eur(px)}</b></div><div><span>Montant</span><b>${eur(montant)}</b></div><div><span>Frais</span><b>${eur(f)}</b></div><div class="total"><span>${sens === "achat" ? "Total à payer" : "Vous recevrez"}</span><b>${eur(sens === "achat" ? montant + f : montant - f)}</b></div>`;
+    $("#t-estim").innerHTML = `<div><span>Cours actuel</span><b>${eur(cours)}</b></div><div><span>${type === "marche" ? "Prix estimé" : "Prix visé"}</span><b>${eur(px)}</b></div><div><span>Montant</span><b>${eur(montant)}</b></div><div><span>Frais</span><b>${eur(f)}</b></div>${sens === "achat" && levierTicket() > 1 ? `<div><span>Emprunté (x${levierTicket()})</span><b>${eur(montant - montant / levierTicket())}</b></div>` : ""}<div class="total"><span>${sens === "achat" ? "Total à payer" : "Vous recevrez"}</span><b>${eur(sens === "achat" ? montant / levierTicket() + f : montant - f - (S.positions[sym] && S.positions[sym].dette ? S.positions[sym].dette * Math.min(qte, S.positions[sym].qte) / S.positions[sym].qte : 0))}</b></div>`;
     $("#t-aide").textContent = {
-      marche: "Exécuté tout de suite au cours actuel, avec un petit écart de prix (0,05 %).",
+      marche: levierTicket() > 1 ? `Levier x${levierTicket()} : tu ne paies que ${nb(100 / levierTicket(), 0)} % du montant, le reste est emprunté. Gains et pertes sont multipliés par ${levierTicket()}. Si le prix baisse d'environ ${nb(95 / levierTicket(), 0)} %, la position est liquidée et ta mise est perdue.` : "Exécuté tout de suite au cours actuel, avec un petit écart de prix (0,05 %).",
       limite: sens === "achat" ? "L'ordre attend que le prix descende jusqu'à votre prix maximum. Il peut ne jamais être exécuté." : "L'ordre attend que le prix monte jusqu'à votre prix minimum : c'est une prise de profit.",
       stop: "Si le prix touche le seuil, vos actions sont vendues pour limiter la perte. En cas de gap, la vente se fait plus bas."
     }[type];
@@ -719,9 +773,10 @@
     if (sens === "vente" && (!pos || qte > pos.qte)) { toast(`Tu n'as que ${pos ? pos.qte : 0} action(s) ${esc(nom)}.`); return; }
     if (type === "marche") {
       const px = prixTicket();
-      const ok = sens === "achat" ? acheter(sym, qte, px, "marche") : vendre(sym, qte, px, "marche");
+      const L = sens === "achat" ? levierTicket() : 1;
+      const ok = sens === "achat" ? acheter(sym, qte, px, "marche", L) : vendre(sym, qte, px, "marche");
       if (!ok) { toast("Pas assez d'espèces pour cet achat (frais compris). Essaie le bouton Max."); return; }
-      toast(`${sens === "achat" ? "Achat" : "Vente"} de ${qte} ${esc(nom)} à ${eur(px)}`, "vert");
+      toast(`${sens === "achat" ? "Achat" : "Vente"} de ${qte} ${esc(nom)} à ${eur(px)}${L > 1 ? ` avec un levier x${L}` : ""}`, "vert");
     } else {
       const lim = r2(+$("#t-prix").value);
       if (!(lim > 0)) { toast("Indique un prix."); return; }
@@ -758,12 +813,12 @@
     const total = totalPortefeuille(), investi = total - S.cash, perf = (total / CAPITAL - 1) * 100, pi = perfIndice();
     const pos = Object.entries(S.positions);
     $("#port").innerHTML = `<div class="resume">
-        <div><small>Valeur totale</small><b>${eur(total)}</b></div><div><small>Espèces</small><b>${eur(S.cash)}</b></div>
+        <div><small>Valeur totale</small><b class="${signe(total - CAPITAL)}">${eur(total)}</b></div><div><small>Espèces</small><b>${eur(S.cash)}</b></div>
         <div><small>Investi</small><b>${eur(investi)}</b></div><div><small>Performance</small><b class="${signe(perf)}">${pct(perf)}</b></div>
         <div><small>Indice depuis le départ</small><b class="${signe(pi)}">${pct(pi)}</b></div><div><small>Dividendes · frais</small><b>${eur(S.dividendes)} · ${eur(S.frais)}</b></div></div>
       ${pos.length ? `<div class="table-defil"><table><thead><tr><th>Actif</th><th>Qté</th><th>PRU</th><th>Cours</th><th>Valeur</th><th>+/− latent</th><th>Poids</th></tr></thead><tbody>
-        ${pos.map(([sym, p]) => { const c = M.prix(S.m, sym), val = p.qte * c, lat = val - p.qte * p.pru, latp = (c / p.pru - 1) * 100;
-          return `<tr data-sym="${sym}" class="clic"><td><b>${sym}</b> <small class="doux">${esc(M.info(sym).nom)}</small></td><td>${p.qte}</td><td>${nb(p.pru)}</td><td>${nb(c)}</td><td>${eur(val)}</td><td class="${signe(lat)}">${eur(lat)}<br><small>${pct(latp)}</small></td><td>${nb(val / total * 100, 0)} %</td></tr>`; }).join("")}
+        ${pos.map(([sym, p]) => { const c = M.prix(S.m, sym), val = p.qte * c - (p.dette || 0), lat = p.qte * c - p.qte * p.pru, latp = p.dette ? lat / (p.qte * p.pru - p.dette) * 100 : (c / p.pru - 1) * 100;
+          return `<tr data-sym="${sym}" class="clic"><td><b>${sym}</b> <small class="doux">${esc(M.info(sym).nom)}</small></td><td>${p.qte}</td><td>${nb(p.pru)}</td><td>${nb(c)}</td><td>${eur(val)}${p.dette ? `<br><small class="doux">levier · ${eur(p.dette, 0)} emprunté</small>` : ""}</td><td class="${signe(lat)}">${eur(lat)}<br><small>${pct(latp)}</small></td><td>${nb(val / total * 100, 0)} %</td></tr>`; }).join("")}
       </tbody></table></div>` : `<p class="doux">Aucune action pour l'instant. Choisis une entreprise dans la liste et achète !</p>`}`;
   }
   function majOrdres() {
@@ -778,7 +833,7 @@
   function majHisto() {
     const h = S.histo.slice(0, 40);
     $("#histo").innerHTML = h.length ? `<div class="table-defil"><table><thead><tr><th>Date</th><th>Opération</th><th>Actif</th><th>Qté</th><th>Prix</th><th>Frais</th><th>Résultat</th></tr></thead><tbody>
-      ${h.map(x => `<tr><td>${dateJour(x.jour)}</td><td>${x.op === "achat" ? "🟢 Achat" : x.op === "vente" ? "🔴 Vente" : "💶 Dividende"}${x.type && x.type !== "marche" ? ` <small class="doux">(${x.type === "stop" ? "stop-loss" : "limité"})</small>` : ""}</td><td>${x.sym}</td><td>${x.qte}</td><td>${nb(x.prix)}</td><td>${x.frais ? nb(x.frais) : "–"}</td><td class="${x.res != null ? signe(x.res) : ""}">${x.res != null ? eur(x.res) : "–"}</td></tr>`).join("")}
+      ${h.map(x => `<tr><td>${dateJour(x.jour)}</td><td>${x.op === "achat" ? "🟢 Achat" : x.op === "vente" ? "🔴 Vente" : x.op === "liquidation" ? "Liquidation (levier)" : "💶 Dividende"}${x.type && x.type !== "marche" && x.type !== "levier" ? ` <small class="doux">(${x.type === "stop" ? "stop-loss" : "limité"})</small>` : ""}</td><td>${x.sym}</td><td>${x.qte}</td><td>${nb(x.prix)}</td><td>${x.frais ? nb(x.frais) : "–"}</td><td class="${x.res != null ? signe(x.res) : ""}">${x.res != null ? eur(x.res) : "–"}</td></tr>`).join("")}
       </tbody></table></div>` : `<p class="doux">Aucune opération pour l'instant.</p>`;
   }
   function majCourbe() {
@@ -866,9 +921,9 @@
   function vueReglages(vue) {
     vue.innerHTML = `<h1>⚙️ Réglages</h1>
       <section class="carte reglages">
-        <label class="champ">Mon prénom<input id="r-prenom" value="${esc(P.prenom)}" placeholder="Pour que Jack te salue" autocomplete="given-name"></label>
+        <label class="champ">Mon prénom<input id="r-prenom" value="${esc(P.prenom)}" placeholder="Pour que Léon te salue" autocomplete="given-name"></label>
         <label class="champ">Thème<select id="r-theme"><option value="sombre">Sombre</option><option value="clair">Clair</option><option value="auto">Comme l'ordinateur</option></select></label>
-        <label class="coche grande"><input type="checkbox" id="r-voix"> Jack lit les explications à voix haute après une erreur</label>
+        <label class="coche grande"><input type="checkbox" id="r-voix"> Léon lit les explications à voix haute après une erreur</label>
         <button class="btn" id="r-test">🔊 Tester la voix</button>
         <label class="coche grande"><input type="checkbox" id="r-libre"> Mode libre : tous les niveaux ouverts sans test</label>
       </section>
@@ -888,7 +943,7 @@
     $("#r-theme").onchange = e => { P.reglages.theme = e.target.value; sauverP(); appliquerTheme(); };
     $("#r-voix").onchange = e => { P.reglages.voix = e.target.checked; sauverP(); };
     $("#r-libre").onchange = e => { P.reglages.libre = e.target.checked; sauverP(); };
-    $("#r-test").onclick = () => parler("Salut " + (P.prenom || "") + " ! Moi c'est Jack. On apprend la Bourse ensemble, sans risquer un centime.", true);
+    $("#r-test").onclick = () => parler("Salut " + (P.prenom || "") + " ! Moi c'est Léon. On apprend la Bourse ensemble, sans risquer un centime.", true);
     $("#r-export").onclick = () => {
       const blob = new Blob([JSON.stringify({ app: "jackbours", version: 1, progression: P, simulateur: S })], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "jackbours-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
