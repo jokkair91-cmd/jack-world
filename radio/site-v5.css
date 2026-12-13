@@ -164,3 +164,6 @@ html.site-radio header nav a:hover{color:#fff!important}
 .groupe h3{color:#fff}
 .faq summary::after{color:#fff}
 .btn.ghost:hover{border-color:#fff}
+
+/* Logo (13/12) : JACK rose, RADIO violet profond */
+.logo i,.logo-pied i{color:#8b5cf6;-webkit-text-fill-color:#8b5cf6;text-shadow:0 0 8px #8b5cf699}

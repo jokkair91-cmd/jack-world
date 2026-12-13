@@ -969,3 +969,8 @@ h1, h2, h3 { color: #fff; }
 h1 em, .accueil-jungle h1 b, .accueil-jungle h1 span { color: #5ac8fa; }
 .bulle, .titre-jack .bulle { background: #f1f7f3 !important; color: #10261d !important; border-color: #3ddc8466 !important; }
 .onglet.actif, .puce.actif { background: #3ddc84; color: #062414; border-color: #3ddc84; box-shadow: 0 4px 0 #1b8a4a; }
+
+/* Logo et prénom (13/12) : Jack en vert, Blabla en bleu roi */
+.logo { color: #3ddc84; }
+.logo b { color: #3b82f6; }
+.accueil-jungle h1 span { color: #3ddc84; }

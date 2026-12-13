@@ -175,3 +175,7 @@ h2 em{color:#fff}
 .passage{background:#ffffff0a;border-color:#ffffff22}
 .fin{background:linear-gradient(120deg,#163e33,#12352e);border-color:#ffffff22}
 .btn.ghost:hover{border-color:#fff}
+
+/* Logo et titre (13/12) : Jack en vert, Blabla en bleu roi */
+.logo{color:#3ddc84} .logo b{color:#3b82f6}
+h1 em{color:#3b82f6}

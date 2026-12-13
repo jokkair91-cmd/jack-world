@@ -183,3 +183,7 @@ html.site-radio header nav a:hover{color:#fff!important}
 .site-radio .wheel-hint:before,.site-radio .wheel-hint:after{background:#ffffff30}
 .site-radio .station-actions .favorite-radio:hover{border-color:#fff;color:#fff}
 .site-radio .sound-toggle.playing{color:#fff;border-color:#ffffff40}
+
+/* Logo (13/12) : JACK rose, RADIO violet profond, partout */
+.site-radio .brand,.site-radio footer .brand{color:var(--citron)!important;-webkit-text-fill-color:var(--citron)}
+.site-radio .brand span,.site-radio footer .brand span,.site-radio .welcome-logo span{color:#8b5cf6!important;-webkit-text-fill-color:#8b5cf6;text-shadow:0 0 8px #8b5cf699,0 0 22px #8b5cf655}
