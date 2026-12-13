@@ -42,6 +42,7 @@
     return longue ? d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
   }
   function toast(html, type) {
+    html = String(html).replace(/^\s*(?:\p{Extended_Pictographic}\uFE0F?\u200D?)+\s*/u, ""); // pas d'émoji en tête des notifications
     const t = document.createElement("div"); t.className = "toast " + (type || ""); t.innerHTML = html;
     $("#toasts").appendChild(t); setTimeout(() => t.classList.add("part"), 3800); setTimeout(() => t.remove(), 4300);
   }
@@ -49,6 +50,7 @@
   // Icônes illustrées des leçons (ajoutées lot par lot) ; sinon l'emoji d'origine
   const ICONES_LECONS = new Set(["bourse","action","acheter","indices","risque","bougies","tendances","supports","volume","moyennes","ordres","stoploss","taille","diversif","ratio","resultats","per","dividende","etf","composes","biais","krachs","obligations","fiscalite","methode","jw-groupe","jw-croissance","jw-ensemble","crypto","crypto-securite","enveloppes","levier","decouvert","devises","matieres","immobilier","macro","vie-action","bitcoin","ethereum","familles-crypto","wallets","acheter-crypto","defi","nft","cycles-crypto","fisc-crypto","arnaques-crypto","indices-monde","carnet","indicateurs","styles","fonds","bilan","calendrier","secteurs","courtier","risque-avance"]);
   const iconeLecon = (l, cls = "ic-lecon") => ICONES_LECONS.has(l.id) ? `<img class="${cls}" src="images/lecons/${l.id}.webp" alt="">` : l.emoji;
+  const sansEmoji = t => String(t).replace(/^\s*(?:\p{Extended_Pictographic}\uFE0F?\u200D?)+\s*/u, "");
   function iconeActif(a) { return a.img ? `images/jack/${a.img}.png` : `images/societes/${a.sym}.webp`; }
   function jack(html, classe, pose) {
     // Jack le caméléon : une pose selon la situation (vert si ça va bien, gêné si c'est raté)
@@ -159,7 +161,7 @@
     const nbM = Object.keys(P.missions).length;
     vue.innerHTML = `
       <section class="bienvenue">
-        ${jack(`${P.prenom ? "Salut " + esc(P.prenom) + " !" : "Salut !"} ${suite ? "On continue ?" : "Tu as tout terminé, bravo !"}<br><span class="doux">💡 ${esc(astuce)}</span>`, "", document.body.dataset.marche)}
+        ${jack(`${P.prenom ? "Salut " + esc(P.prenom) + " !" : "Salut !"} ${suite ? "On continue ?" : "Tu as tout terminé, bravo !"}<br><span class="doux"><b>Astuce :</b> ${esc(astuce)}</span>`, "", document.body.dataset.marche)}
       </section>
       <div class="grille-accueil">
         <section class="carte">
@@ -169,7 +171,7 @@
               <span class="em"><img class="badge-niv ${niveauDebloque(i) ? "" : "ferme"}" src="images/niveaux/${n.id}.webp" alt=""></span>
               <span class="nom">${esc(n.nom)}<small>${esc(n.sousTitre)}</small></span>
               <span class="barre"><span style="width:${avancementNiveau(n)}%"></span></span>
-              <span class="val">${(P.tests[n.id] || 0) >= REUSSITE ? "✅" : avancementNiveau(n) + " %"}</span>
+              <span class="val">${(P.tests[n.id] || 0) >= REUSSITE ? `<i class="coche-mini" aria-label="validé"></i>` : avancementNiveau(n) + " %"}</span>
             </a>`).join("")}</div>
           ${suite ? `<a class="btn principal large" href="${suite.test ? "#/test/" + suite.n.id : "#/lecon/" + suite.n.id + "/" + suite.l.id}">▶ ${suite.test ? "Passer le test du niveau " + esc(suite.n.nom) : "Continuer : " + esc(suite.l.titre)}</a>` : ""}
         </section>
@@ -189,7 +191,7 @@
       </div>
       <a class="carte jw-banniere" href="#/jackworld">
         <img src="images/jack/jw.png" alt="">
-        <div><b>🌍 Espace Jack World</b><small>NEW DUC, JACK22 Studio, J-DJ, Jack Radio, Jack Blabla, Jack Fusion, Jack Finance et Jack Bours en Bourse… pour de faux. Un cours, puis la pratique.</small></div>
+        <div><b>Espace Jack World</b><small>NEW DUC, JACK22 Studio, J-DJ, Jack Radio, Jack Blabla, Jack Fusion, Jack Finance et Jack Bours en Bourse… pour de faux. Un cours, puis la pratique.</small></div>
         <span class="a-prix">${nb(S.m.indiceJack[S.m.indiceJack.length - 1].c)} pts<small class="${signe(M.variation(S.m, "IJW"))}">${pct(M.variation(S.m, "IJW"))}</small></span>
       </a>
       <section class="carte">
@@ -212,7 +214,7 @@
             const s = P.quiz[l.id];
             return `<a class="lecon-tuile ${ok ? "" : "inactif"}" ${ok ? `href="#/lecon/${n.id}/${l.id}"` : ""}>
               <span class="em">${iconeLecon(l)}</span><b>${esc(l.titre)}</b>
-              <small>${s != null ? (s >= REUSSITE ? "✅ " : "🔁 ") + "Quiz : " + s + " %" : P.lues[l.id] ? "Lue · quiz à faire" : "Nouvelle"}</small></a>`;
+              <small>${s != null ? (s >= REUSSITE ? `<i class="coche-mini"></i> ` : "À refaire · ") + "Quiz : " + s + " %" : P.lues[l.id] ? "Lue · quiz à faire" : "Nouvelle"}</small></a>`;
           }).join("")}</div></section>`;
       }).join("")}`;
   }
@@ -245,7 +247,7 @@
         <div class="retenir"><h3>📌 À retenir</h3><ul>${l.retenir.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
         <h3>🃏 Cartes mémoire <small class="doux">(clique pour retourner)</small></h3>
         <div class="flips">${l.cartes.map(c => `<button class="flip"><span class="recto">${esc(c.r)}</span><span class="verso">${esc(c.v)}</span></button>`).join("")}</div>
-        ${mission ? `<a class="mission-lien" href="#/simulateur"><img class="med-mission petit" src="images/missions/${mission.id}.webp" alt=""> <b>À essayer dans le simulateur :</b> ${esc(mission.texte)} ${P.missions[mission.id] ? "✅" : "→"}</a>` : ""}
+        ${mission ? `<a class="mission-lien" href="#/simulateur"><img class="med-mission petit" src="images/missions/${mission.id}.webp" alt=""> <b>À essayer dans le simulateur :</b> ${esc(mission.texte)} ${P.missions[mission.id] ? `<i class="coche-mini"></i>` : "→"}</a>` : ""}
         <div class="bas-lecon">
           <a class="btn principal large" href="#/quiz/${n.id}/${l.id}">✏️ Faire le quiz (${l.quiz.length} questions)${P.quiz[l.id] != null ? " · meilleur : " + P.quiz[l.id] + " %" : ""}</a>
           <div class="prec-suiv">${prec ? `<a class="btn discret" href="#/lecon/${n.id}/${prec.id}">← ${esc(prec.titre)}</a>` : "<span></span>"}${suiv ? `<a class="btn discret" href="#/lecon/${n.id}/${suiv.id}">${esc(suiv.titre)} →</a>` : `<a class="btn discret" href="#/test/${n.id}">🎓 Test du niveau →</a>`}</div>
@@ -288,7 +290,7 @@
       const q = questions[i], ok = k === q.b;
       if (ok) bons++;
       $$(".choix-btn").forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === q.b) b.classList.add("bon"); else if (kk === k) b.classList.add("faux"); });
-      $("#explication").innerHTML = jack(`${ok ? "✅ Bonne réponse !" : "❌ Pas tout à fait. La bonne réponse : <b>" + esc(q.c[q.b]) + "</b>."}<br>${esc(q.p)}`, ok ? "ok" : "ko") +
+      $("#explication").innerHTML = jack(`${ok ? "Bonne réponse !" : "Pas tout à fait. La bonne réponse : <b>" + esc(q.c[q.b]) + "</b>."}<br>${esc(q.p)}`, ok ? "ok" : "ko") +
         `<button class="btn principal large" id="suivant">${i + 1 < questions.length ? "Question suivante →" : "Voir mon score"}</button>`;
       if (!ok) parler("La bonne réponse : " + q.c[q.b] + ". " + q.p);
       $("#suivant").onclick = () => { taire(); i++; i < questions.length ? afficher() : fin(); };
@@ -306,7 +308,7 @@
         const l = n.lecons.find(x => x.id === lid), idx = n.lecons.indexOf(l), suiv = n.lecons[idx + 1];
         suite = reussi ? (suiv ? `<a class="btn principal large" href="#/lecon/${n.id}/${suiv.id}">Leçon suivante : ${esc(suiv.titre)} →</a>` : `<a class="btn principal large" href="#/test/${n.id}">🎓 Passer le test du niveau</a>`) : `<a class="btn principal large" href="${retour}">Relire la leçon</a>`;
       } else {
-        suite = reussi ? (NS ? `<a class="btn principal large" href="#/apprendre">Découvrir le niveau ${esc(NS.nom)} ${NS.emoji}</a>` : n.bonus ? `<a class="btn principal large" href="#/jackworld">Retour à l'espace Jack World</a>` : `<a class="btn principal large" href="#/simulateur">Tout est validé ! Direction le simulateur</a>`) : `<a class="btn principal large" href="${n.bonus ? "#/jackworld" : "#/apprendre"}">Revoir les leçons</a>`;
+        suite = reussi ? (NS ? `<a class="btn principal large" href="#/apprendre">Découvrir le niveau ${esc(NS.nom)}</a>` : n.bonus ? `<a class="btn principal large" href="#/jackworld">Retour à l'espace Jack World</a>` : `<a class="btn principal large" href="#/simulateur">Tout est validé ! Direction le simulateur</a>`) : `<a class="btn principal large" href="${n.bonus ? "#/jackworld" : "#/apprendre"}">Revoir les leçons</a>`;
       }
       const msg = reussi ? (debloque ? `🎉 Niveau ${esc(NS.nom)} débloqué !` : "Bravo, c'est validé !") : `Il faut ${REUSSITE} % pour valider. Relis la leçon et réessaie, tu vas y arriver.`;
       vue.innerHTML = `<section class="quiz carte fin-quiz">
@@ -335,7 +337,7 @@
       if (i >= file.length) { vue.innerHTML = `<h1>🃏 Réviser</h1>${jack(`Séance terminée : ${sues} / ${file.length} sues du premier coup. À demain !`, "ok", "trophee")}${boites(actives)}<a class="btn principal" href="#/accueil">Retour à l'accueil</a>`; return; }
       const c = file[i];
       vue.innerHTML = `<h1>🃏 Réviser <span class="doux">${i + 1} / ${file.length}</span></h1>
-        <div class="grande-carte" id="gc"><div class="gc-niveau">${c.niveau.emoji} ${esc(c.lecon.titre)}</div><div class="gc-recto">${esc(c.r)}</div><div class="gc-verso" hidden>${esc(c.v)}</div></div>
+        <div class="grande-carte" id="gc"><div class="gc-niveau"><img class="mini-niv" src="images/niveaux/${c.niveau.id}.webp" alt=""> ${esc(c.lecon.titre)}</div><div class="gc-recto">${esc(c.r)}</div><div class="gc-verso" hidden>${esc(c.v)}</div></div>
         <div class="boutons-carte" id="bc"><button class="btn principal large" id="retourner">Retourner la carte</button></div>
         <p class="doux petit centre">Les cartes sues reviennent de plus en plus tard (1, 3, 7, 15, 30 jours). Les autres reviennent vite.</p>`;
       $("#retourner").onclick = () => {
@@ -367,7 +369,7 @@
     const remplir = q => {
       const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
       const f = tout.filter(c => !q || norm(c.r + " " + c.v).includes(norm(q)));
-      $("#gl").innerHTML = f.length ? f.map(c => `<div class="terme"><b>${esc(c.r)}</b><p>${esc(c.v)}</p><a href="#/lecon/${c.niveau.id}/${c.lecon.id}" class="doux petit">${c.niveau.emoji} ${esc(c.lecon.titre)}</a></div>`).join("") : `<p class="doux">Aucun mot trouvé.</p>`;
+      $("#gl").innerHTML = f.length ? f.map(c => `<div class="terme"><b>${esc(c.r)}</b><p>${esc(c.v)}</p><a href="#/lecon/${c.niveau.id}/${c.lecon.id}" class="doux petit"><img class="mini-niv" src="images/niveaux/${c.niveau.id}.webp" alt=""> ${esc(c.lecon.titre)}</a></div>`).join("") : `<p class="doux">Aucun mot trouvé.</p>`;
     };
     remplir(""); $("#rech").oninput = e => remplir(e.target.value);
   }
@@ -434,12 +436,12 @@
           toast(`💶 Dividende reçu : ${eur(montant)} de ${esc(M.info(e.sym).nom)}`, "vert");
           reussirMission("toucher-dividende");
         }
-        if (e.type === "choc") { toast(esc(e.texte), "rouge"); if (Object.keys(S.positions).length) S.krach = { debut: S.m.jour }; }
+        if (e.type === "choc") { toast(esc(sansEmoji(e.texte)), "rouge"); if (Object.keys(S.positions).length) S.krach = { debut: S.m.jour }; }
         if (e.type === "finchoc" && S.krach) {
           if (totalPortefeuille() >= CAPITAL * 0.9) reussirMission("survivre-krach");
           S.krach = null;
         }
-        if (e.type === "news" && (S.positions[e.sym] || (e.groupe && Object.keys(S.positions).some(s => M.info(s).groupe === "jack")))) toast(esc(e.texte));
+        if (e.type === "news" && (S.positions[e.sym] || (e.groupe && Object.keys(S.positions).some(s => M.info(s).groupe === "jack")))) toast(esc(sansEmoji(e.texte)), /^🔴/.test(e.texte) ? "rouge" : /^🟢/.test(e.texte) ? "vert" : "");
       });
       executerOrdres();
       S.valeurs.push({ jour: S.m.jour, total: totalPortefeuille(), indice: S.m.indice[S.m.indice.length - 1].c });
@@ -666,7 +668,7 @@
       <div class="estim" id="t-estim"></div>
       <button class="btn large ${sens}" id="t-go">${sens === "achat" ? "Acheter" : "Vendre"}</button>
       <p class="aide" id="t-aide"></p>
-      <details class="calc"><summary>🧮 Combien en acheter ? (règle du 1 %)</summary>
+      <details class="calc"><summary>Combien en acheter ? (règle du 1 %)</summary>
         <label class="champ">Risque accepté (% du portefeuille)<input type="number" id="k-risque" value="1" min="0.1" max="10" step="0.1"></label>
         <label class="champ">Mon stop-loss serait à (€)<input type="number" id="k-stop" step="0.01" min="0.01"></label>
         <div id="k-res" class="doux"></div></details>
@@ -719,7 +721,7 @@
       const px = prixTicket();
       const ok = sens === "achat" ? acheter(sym, qte, px, "marche") : vendre(sym, qte, px, "marche");
       if (!ok) { toast("Pas assez d'espèces pour cet achat (frais compris). Essaie le bouton Max."); return; }
-      toast(`${sens === "achat" ? "✅ Achat" : "✅ Vente"} de ${qte} ${esc(nom)} à ${eur(px)}`, "vert");
+      toast(`${sens === "achat" ? "Achat" : "Vente"} de ${qte} ${esc(nom)} à ${eur(px)}`, "vert");
     } else {
       const lim = r2(+$("#t-prix").value);
       if (!(lim > 0)) { toast("Indique un prix."); return; }
@@ -771,7 +773,7 @@
   }
   function majNews() {
     const n = S.m.news.slice(-12).reverse();
-    $("#news").innerHTML = n.length ? `<ul class="news">${n.map(x => `<li class="${x.type}"><small class="doux">${dateJour(x.jour)}</small> ${esc(x.texte)}</li>`).join("")}</ul>` : `<p class="doux">Pas d'actualité.</p>`;
+    $("#news").innerHTML = n.length ? `<ul class="news">${n.map(x => `<li class="${x.type} ${/^🟢/.test(x.texte) ? "pos" : /^(🔴|💥)/.test(x.texte) ? "neg" : ""}"><small class="doux">${dateJour(x.jour)}</small> ${esc(sansEmoji(x.texte))}</li>`).join("")}</ul>` : `<p class="doux">Pas d'actualité.</p>`;
   }
   function majHisto() {
     const h = S.histo.slice(0, 40);
@@ -816,17 +818,17 @@
     vue.innerHTML = `
       <section class="carte jw-hero">
         <img src="images/jack/jw.png" alt="" class="jw-logo">
-        <div><h1>🌍 Espace Jack World</h1>
+        <div><h1>Espace Jack World</h1>
           <p>Le groupe <b>NEW DUC</b> et ses filiales ont leur propre Bourse… pour de faux. Apprends avec le cours, puis entraîne-toi à acheter et vendre leurs actions avec tes 10 000 € fictifs.</p>
-          <p class="doux petit">⚠️ Aucune de ces entreprises n'est vraiment cotée : les prix, les PER et les dividendes sont inventés pour s'entraîner.</p></div>
+          <p class="doux petit">Attention : aucune de ces entreprises n'est vraiment cotée : les prix, les PER et les dividendes sont inventés pour s'entraîner.</p></div>
         <div class="jw-temps"><div class="doux petit">${dateJour(S.m.jour, true)}</div><button class="btn" id="jw-1">▶ Jour suivant</button><a class="btn principal" href="#/simulateur" id="jw-sim">📈 Ouvrir le simulateur</a></div>
       </section>
 
       <section class="carte">
         <h2>📚 Le cours <span class="doux">${nj.lecons.filter(leconReussie).length} / ${nj.lecons.length} leçons</span></h2>
         <div class="lecons">${nj.lecons.map(l => { const s = P.quiz[l.id];
-          return `<a class="lecon-tuile" href="#/lecon/${nj.id}/${l.id}"><span class="em">${iconeLecon(l)}</span><b>${esc(l.titre)}</b><small>${s != null ? (s >= REUSSITE ? "✅ " : "🔁 ") + "Quiz : " + s + " %" : P.lues[l.id] ? "Lue · quiz à faire" : "Nouvelle"}</small></a>`; }).join("")}
-          <a class="lecon-tuile" href="#/test/${nj.id}"><span class="em">🎓</span><b>Test Jack World</b><small>${t != null ? (t >= REUSSITE ? "✅ " : "🔁 ") + Math.round(t / 10) + "/10" : "10 questions"}</small></a>
+          return `<a class="lecon-tuile" href="#/lecon/${nj.id}/${l.id}"><span class="em">${iconeLecon(l)}</span><b>${esc(l.titre)}</b><small>${s != null ? (s >= REUSSITE ? `<i class="coche-mini"></i> ` : "À refaire · ") + "Quiz : " + s + " %" : P.lues[l.id] ? "Lue · quiz à faire" : "Nouvelle"}</small></a>`; }).join("")}
+          <a class="lecon-tuile" href="#/test/${nj.id}"><span class="em"><img class="ic-lecon" src="images/niveaux/jw.webp" alt=""></span><b>Test Jack World</b><small>${t != null ? (t >= REUSSITE ? `<i class="coche-mini"></i> ` : "À refaire · ") + Math.round(t / 10) + "/10" : "10 questions"}</small></a>
         </div>
       </section>
 
@@ -900,7 +902,7 @@
           const d = JSON.parse(r.result);
           if (d.app !== "jackbours" || !d.progression || !d.simulateur || !d.simulateur.m) throw new Error();
           P = Object.assign(nouvelleProgression(), d.progression); S = d.simulateur; sauverP(); sauverS(); appliquerTheme();
-          toast("✅ Sauvegarde importée.", "vert"); route();
+          toast("Sauvegarde importée.", "vert"); route();
         } catch (err) { toast("Ce fichier n'est pas une sauvegarde Jack Bours."); }
       };
       r.readAsText(f);
