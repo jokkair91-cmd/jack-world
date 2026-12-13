@@ -183,3 +183,10 @@ h1 em{color:#3b82f6}
 /* Titres (13/12) : texte en bleu, mots mis en avant en vert */
 h1,h2{color:#4f8ff7}
 h1 em,h2 em{color:#3ddc84}
+
+/* Inversion vert / bleu (13/12) */
+:root{--rouge:#3b82f6;--rouge-fonce:#1d4fb8}
+.logo{color:#4f8ff7} .logo b{color:#3ddc84}
+h1,h2{color:#3ddc84}
+h1 em,h2 em{color:#4f8ff7}
+.btn:not(.ghost),.cta{color:#fff}
