@@ -2,7 +2,7 @@
 <html class="site-batiment" lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=0.8"><script>/*jack-mobile*/(function(){var BIG=0,m=document.querySelector('meta[name=viewport]');if(!m)return;var z=0.8,c=m.content.indexOf('viewport-fit')>-1?',viewport-fit=cover':'';function land(){return window.matchMedia?matchMedia('(orientation: landscape)').matches:innerWidth>innerHeight}function f(){var a=screen.width,b=screen.height,p=Math.min(a,b),g=Math.max(a,b);if(p>=700)return;var L=land(),o=L?g:p,w=Math.round(o/z);if(BIG&&L)w=Math.max(w,1180);m.setAttribute('content','width='+w+',initial-scale='+(o/w).toFixed(3)+c);if(BIG)tip(!L)}function tip(show){var d=document.getElementById('jack-tourne');if(!show){if(d)d.remove();return}if(d||sessionStorage.getItem('jackTourneVu'))return;var go=function(){if(document.getElementById('jack-tourne')||!document.body)return;d=document.createElement('div');d.id='jack-tourne';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,9,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';d.innerHTML='<div style="font-size:64px;line-height:1">&#128241;&#8635;</div><div>Tourne ton t\u00e9l\u00e9phone<br>en mode horizontal</div><div style="font-weight:400;font-size:14px;opacity:.75">Cette appli a besoin de place : en horizontal, tu vois tout l\u2019\u00e9cran.</div><button style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid #555;background:#1b1b22;color:#fff;font-size:15px">Continuer quand m\u00eame</button>';d.querySelector('button').onclick=function(){sessionStorage.setItem('jackTourneVu','1');d.remove()};document.body.appendChild(d)};document.body?go():document.addEventListener('DOMContentLoaded',go)}f();addEventListener('orientationchange',function(){setTimeout(f,250)});if(window.matchMedia)matchMedia('(orientation: landscape)').addEventListener('change',function(){setTimeout(f,250)})})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#16181b">
 <meta name="description" content="Jack Bâtiment : la formation aux métiers du chantier avec David, le castor bâtisseur. Manœuvre, chef d'équipe, chef de chantier, conducteur de travaux, AutoCAD et boîte à outils. Gratuit, sans compte.">
 <title>Jack Bâtiment — Grimpe l'échelle du chantier</title>
@@ -18,7 +18,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header>
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Jack Bâtiment, accueil"><img src="app/images/castor.svg" alt="" width="40" height="40"><span>Jack <b>Bâtiment</b></span></a>
+    <a class="logo" href="index.html" aria-label="Jack Bâtiment, accueil"><img src="app/images/v5/david-logo.webp" alt="" width="40" height="40"><span>Jack <b>Bâtiment</b></span></a>
     <nav aria-label="Navigation principale"><a href="#parcours">Les parcours</a><a href="#outils">AutoCAD, devis, outils</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions</a></nav>
     <a class="cta" href="app/index.html" target="_blank" rel="noopener">Ouvrir l'appli <span aria-hidden="true">↗</span></a>
   </div>
@@ -30,14 +30,14 @@
       <div>
         <p class="eyebrow">JACK BÂTIMENT · FORMATION AUX MÉTIERS DU CHANTIER</p>
         <h1 id="titre">Grimpe l'échelle<br><em>du chantier.</em></h1>
-        <div class="bulle">Salut, moi c'est David, le castor bâtisseur 🦫</div>
+        <div class="bulle">Salut, moi c'est David, le castor bâtisseur</div>
         <p class="lead">De manœuvre à conducteur de travaux, une marche après l'autre : des cours clairs, des conseils de terrain, des quiz, un examen final et ton attestation. Avec AutoCAD, un atelier prix et devis, et une boîte à outils de chantier en plus.</p>
         <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Bâtiment <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#parcours">Voir les parcours <span aria-hidden="true">↓</span></a></div>
         <p class="petit">Gratuit, dans ton navigateur, sans compte.</p>
       </div>
       <div class="ecran">
         <img src="apercu-accueil.jpg" alt="L'accueil de Jack Bâtiment : David le castor casqué et les quatre parcours, de manœuvre à conducteur de travaux" width="800" height="506">
-        <img class="sylla" src="castor-512.png" alt="" width="96" height="96" loading="lazy">
+        <img class="sylla" src="app/images/v5/david-hero.webp" alt="" width="287" height="408" loading="lazy">
       </div>
     </div>
   </section>
@@ -48,10 +48,10 @@
     <div class="wrap">
       <div class="head"><p class="eyebrow">LES PARCOURS MÉTIERS</p><h2 id="t-parcours">Quatre marches,<br><em>un seul chantier.</em></h2><p>Tu peux commencer où tu veux. Chaque parcours a 6 modules, puis un examen final de 15 questions : avec 75 %, tu obtiens ton attestation à imprimer, avec ton nom.</p></div>
       <ol class="echelle">
-        <li><span class="em" aria-hidden="true">🧱</span><small>MARCHE 1</small><h3>Manœuvre</h3><p>Le point de départ : sécurité, outils, matériaux, gestes de base.</p></li>
-        <li><span class="em" aria-hidden="true">👷</span><small>MARCHE 2</small><h3>Chef d'équipe</h3><p>Mener 2 à 6 compagnons, lire un plan, implanter, tenir la qualité.</p></li>
-        <li><span class="em" aria-hidden="true">🦺</span><small>MARCHE 3</small><h3>Chef de chantier</h3><p>Organiser tout le chantier : équipes, planning, sécurité, réseaux, sous-traitants.</p></li>
-        <li><span class="em" aria-hidden="true">🏢</span><small>MARCHE 4</small><h3>Conducteur de travaux</h3><p>Piloter un ou plusieurs chantiers : marché, budget, planning, client, réception.</p></li>
+        <li><span class="poses"><img class="blason" src="app/images/v5/blason-manoeuvre.webp" alt="" width="164" height="181" loading="lazy"><img class="david" src="app/images/v5/david-manoeuvre.webp" alt="" loading="lazy"></span><small>MARCHE 1</small><h3>Manœuvre</h3><p>Le point de départ : sécurité, outils, matériaux, gestes de base.</p></li>
+        <li><span class="poses"><img class="blason" src="app/images/v5/blason-chef-equipe.webp" alt="" width="164" height="181" loading="lazy"><img class="david" src="app/images/v5/david-chef-equipe.webp" alt="" loading="lazy"></span><small>MARCHE 2</small><h3>Chef d'équipe</h3><p>Mener 2 à 6 compagnons, lire un plan, implanter, tenir la qualité.</p></li>
+        <li><span class="poses"><img class="blason" src="app/images/v5/blason-chef-chantier.webp" alt="" width="164" height="181" loading="lazy"><img class="david" src="app/images/v5/david-chef-chantier.webp" alt="" loading="lazy"></span><small>MARCHE 3</small><h3>Chef de chantier</h3><p>Organiser tout le chantier : équipes, planning, sécurité, réseaux, sous-traitants.</p></li>
+        <li><span class="poses"><img class="blason" src="app/images/v5/blason-conducteur.webp" alt="" width="164" height="181" loading="lazy"><img class="david" src="app/images/v5/david-conducteur.webp" alt="" loading="lazy"></span><small>MARCHE 4</small><h3>Conducteur de travaux</h3><p>Piloter un ou plusieurs chantiers : marché, budget, planning, client, réception.</p></li>
       </ol>
       <p class="note">Chaque module : un cours, « À retenir », « Sur le terrain », et un quiz de 5 questions. Après chaque erreur, David t'explique pourquoi, et peut te le lire à voix haute.</p>
     </div>
@@ -61,10 +61,10 @@
     <div class="wrap">
       <div class="head"><p class="eyebrow">ET AUSSI</p><h2 id="t-outils">AutoCAD, devis<br><em>et outils de chantier.</em></h2></div>
       <div class="fonctions">
-        <article class="fonction"><span class="ic" aria-hidden="true">📐</span><h3>AutoCAD</h3><p>7 cours, des interfaces aux métrés, et un simulateur de ligne de commande avec 6 missions.</p><ul><li>Table des commandes en français et en anglais</li><li>Entraînement aux raccourcis</li><li>LIGNE, CERCLE, RECTANG, coordonnées…</li></ul></article>
-        <article class="fonction"><span class="ic" aria-hidden="true">🧮</span><h3>Boîte à outils</h3><p>Les calculs de tous les jours sur un chantier.</p><ul><li>Béton et dosage, surfaces, carrelage, peinture</li><li>Pente, escalier (Blondel), équerrage 3-4-5</li><li>Durée d'une tâche</li></ul></article>
-        <article class="fonction"><span class="ic" aria-hidden="true">💶</span><h3>Prix et devis</h3><p>Un cours « Apprendre à faire un devis » en 6 modules, avec examen et attestation.</p><ul><li>Environ 40 prix indicatifs d'ouvrages, avec ta colonne « Mon prix »</li><li>Devis estimatif : quantités, aléas, TVA 20 / 10 / 5,5 %, impression</li><li>Prix de vente à partir du déboursé sec</li></ul></article>
-        <article class="fonction"><span class="ic" aria-hidden="true">📋</span><h3>Check-lists et glossaire</h3><p>À imprimer et à emporter sur le chantier.</p><ul><li>Journal de chantier, réunion, accueil</li><li>Quart d'heure sécurité, contrôle avant coulage, réception</li><li>Le vocabulaire du BTP, avec une recherche</li></ul></article>
+        <article class="fonction"><img class="ic" src="app/images/v5/ico-autocad.webp" alt="" width="96" height="96" loading="lazy"><h3>AutoCAD</h3><p>7 cours, des interfaces aux métrés, et un simulateur de ligne de commande avec 6 missions.</p><ul><li>Table des commandes en français et en anglais</li><li>Entraînement aux raccourcis</li><li>LIGNE, CERCLE, RECTANG, coordonnées…</li></ul></article>
+        <article class="fonction"><img class="ic" src="app/images/v5/ico-outils.webp" alt="" width="96" height="96" loading="lazy"><h3>Boîte à outils</h3><p>Les calculs de tous les jours sur un chantier.</p><ul><li>Béton et dosage, surfaces, carrelage, peinture</li><li>Pente, escalier (Blondel), équerrage 3-4-5</li><li>Durée d'une tâche</li></ul></article>
+        <article class="fonction"><img class="ic" src="app/images/v5/ico-devis.webp" alt="" width="96" height="96" loading="lazy"><h3>Prix et devis</h3><p>Un cours « Apprendre à faire un devis » en 6 modules, avec examen et attestation.</p><ul><li>Environ 40 prix indicatifs d'ouvrages, avec ta colonne « Mon prix »</li><li>Devis estimatif : quantités, aléas, TVA 20 / 10 / 5,5 %, impression</li><li>Prix de vente à partir du déboursé sec</li></ul></article>
+        <article class="fonction"><img class="ic" src="app/images/v5/ico-glossaire.webp" alt="" width="96" height="96" loading="lazy"><h3>Check-lists et glossaire</h3><p>À imprimer et à emporter sur le chantier.</p><ul><li>Journal de chantier, réunion, accueil</li><li>Quart d'heure sécurité, contrôle avant coulage, réception</li><li>Le vocabulaire du BTP, avec une recherche</li></ul></article>
       </div>
     </div>
   </section>
@@ -73,10 +73,10 @@
     <div class="wrap">
       <div class="head"><p class="eyebrow">COMMENT ÇA MARCHE</p><h2 id="t-comment">Apprends, vérifie,<br><em>décroche ton attestation.</em></h2></div>
       <ol class="echelle">
-        <li><span class="em" aria-hidden="true">📖</span><h3>Lis le cours</h3><p>Une leçon courte, avec des conseils de terrain. David peut la lire pour toi.</p></li>
-        <li><span class="em" aria-hidden="true">✏️</span><h3>Fais le quiz</h3><p>5 questions par module, et une explication après chaque erreur.</p></li>
-        <li><span class="em" aria-hidden="true">🎓</span><h3>Passe l'examen</h3><p>15 questions tirées au hasard : 75 % pour valider le parcours.</p></li>
-        <li><span class="em" aria-hidden="true">🏅</span><h3>Imprime l'attestation</h3><p>Avec ton nom, signée par David le castor.</p></li>
+        <li><img class="em" src="app/images/v5/ico-retenir.webp" alt="" width="96" height="96" loading="lazy"><h3>Lis le cours</h3><p>Une leçon courte, avec des conseils de terrain. David peut la lire pour toi.</p></li>
+        <li><img class="em" src="app/images/v5/ico-quiz.webp" alt="" width="96" height="96" loading="lazy"><h3>Fais le quiz</h3><p>5 questions par module, et une explication après chaque erreur.</p></li>
+        <li><img class="em" src="app/images/v5/ico-examen.webp" alt="" width="96" height="96" loading="lazy"><h3>Passe l'examen</h3><p>15 questions tirées au hasard : 75 % pour valider le parcours.</p></li>
+        <li><img class="em" src="app/images/v5/ico-attestation.webp" alt="" width="96" height="96" loading="lazy"><h3>Imprime l'attestation</h3><p>Avec ton nom, signée par David le castor.</p></li>
       </ol>
       <p class="note">Jack Bâtiment t'aide à apprendre. Il ne remplace ni les formations obligatoires (CACES, AIPR, habilitation électrique, SST, amiante…), ni les consignes de ton entreprise. Vérifie toujours les textes à jour (Code du travail, INRS, OPPBTP). Les prix de la bibliothèque sont des ordres de grandeur, à remplacer par ceux de ton entreprise.</p>
     </div>
@@ -96,7 +96,7 @@
   <section class="section" aria-labelledby="t-fin">
     <div class="wrap">
       <div class="fin">
-        <img src="castor-512.png" alt="" width="512" height="512" loading="lazy">
+        <img src="app/images/v5/david-diplome.webp" alt="" width="281" height="365" loading="lazy">
         <div><h2 id="t-fin">Enfile ton casque, <em>on y va.</em></h2><p>Choisis ta marche et commence le premier module avec David.</p>
           <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">Ouvrir Jack Bâtiment <span aria-hidden="true">↗</span></a></div></div>
       </div>
