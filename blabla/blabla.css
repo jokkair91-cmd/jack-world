@@ -135,3 +135,25 @@ h1{color:var(--jaune)}
 :root{--jaune:#5ac8fa;--rouge:#2ecc71;--rouge-fonce:#1b8a4a;--fuchsia:#2ecc71}
 .logo{color:#5ac8fa} .logo b{color:#3ddc84}
 .btn:not(.ghost),.cta{color:#062414}
+
+/* Images de Jack à la place des emojis (13/12) */
+.logo .avatar{background:none;object-fit:cover;box-shadow:0 0 0 2px var(--jaune)}
+.langues-grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+.langue{padding:0;overflow:hidden;text-align:left;align-items:stretch;gap:0}
+.langue .decor{position:relative;aspect-ratio:16/10}
+.langue .decor>img:first-child{width:100%;height:100%;object-fit:cover}
+.langue .decor::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--card2))}
+.langue .jack-pays{position:absolute;right:6px;bottom:-26px;width:46%;max-width:150px;z-index:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.langue .txt{padding:8px 22px 22px;position:relative}
+.langue h3{margin-bottom:8px}
+.rubrique .ic{width:72px;height:72px;border:0;background:none;border-radius:0;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.niveau{display:grid;grid-template-columns:96px 1fr;column-gap:16px;align-items:center}
+.niveau .em{grid-row:span 3;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.niveau small{color:var(--jaune)}
+.passage{display:flex;align-items:center;gap:16px;background:rgba(90,200,250,.1);border-color:rgba(90,200,250,.35)}
+.passage img{flex:0 0 auto;width:72px;height:72px;object-fit:contain}
+.fin{background:linear-gradient(120deg,#0f3a4d,#12352e)}
+.jack-fin{width:150px;height:150px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.eyebrow{color:var(--jaune)}
+@media (max-width:1000px){.langues-grille{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.langues-grille{grid-template-columns:1fr}}
