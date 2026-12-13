@@ -1,5 +1,5 @@
 // Garde la page de Jack Radio en mémoire pour qu'elle s'ouvre vite. Les flux radio ne sont jamais mis en cache.
-const CACHE = 'jack-radio-v5-2026-12-13';
+const CACHE = 'jack-radio-v5-2026-12-13b';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(['studio.html', 'manifest.json', 'icon-192.png'])).catch(() => {}));
   self.skipWaiting();
