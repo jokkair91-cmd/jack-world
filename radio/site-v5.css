@@ -153,3 +153,14 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em}
 .logo b,.logo-pied b{color:var(--citron);-webkit-text-fill-color:var(--citron);text-shadow:0 0 6px #ff4fd899,0 0 18px #ff4fd855}
 .logo i,.logo-pied i{color:var(--lilas);text-shadow:0 0 8px #a66bff99}
 .btn,.cta{box-shadow:0 0 22px #ff4fd844}
+
+/* Couleurs à leur place (13/12) : rose = boutons et JACK du logo, violet = RADIO du logo, le reste neutre */
+html.site-radio{--retro-degrade:linear-gradient(#a29fb8,#a29fb8)}
+html.site-radio header nav a{color:#d6d4e4!important;text-shadow:none!important}
+html.site-radio header nav a:hover{color:#fff!important}
+.eyebrow{color:#a29fb8}
+.etapes b{background:transparent;color:#fff;border:1.5px solid #ffffff55}
+.dest span{color:#a29fb8}
+.groupe h3{color:#fff}
+.faq summary::after{color:#fff}
+.btn.ghost:hover{border-color:#fff}

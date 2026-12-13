@@ -169,3 +169,17 @@ html.site-radio body{background:#0a0a12}
 .site-radio .country-tabs button.active{box-shadow:0 0 18px #ff4fd866!important}
 .site-radio .club-motion{background:#1a0f24!important;color:var(--citron)!important;border:1px solid #ff4fd866!important;box-shadow:none!important}
 .site-radio .player-dock input{accent-color:var(--citron)}
+
+/* Couleurs à leur place (13/12) : rose = actions (boutons, onglet actif, lecture) et JACK du logo ;
+   violet = RADIO du logo ; tout le reste en blanc ou gris doux. */
+html.site-radio{--retro-degrade:linear-gradient(#a29fb8,#a29fb8)}
+html.site-radio header nav a,html.site-radio #navigation a{color:#d6d4e4!important;text-shadow:none!important}
+html.site-radio header nav a:hover{color:#fff!important}
+.site-radio :is(.eyebrow,.station-count){color:#a29fb8!important}
+.site-radio .stage h1 em{color:#fff}
+.site-radio .selected-station p{color:#a29fb8!important}
+.site-radio .club-motion{color:#d6d4e4!important;border-color:#ffffff26!important;background:#14141f!important}
+.site-radio #dockLogo{background:#ffffff10;color:#fff}
+.site-radio .wheel-hint:before,.site-radio .wheel-hint:after{background:#ffffff30}
+.site-radio .station-actions .favorite-radio:hover{border-color:#fff;color:#fff}
+.site-radio .sound-toggle.playing{color:#fff;border-color:#ffffff40}

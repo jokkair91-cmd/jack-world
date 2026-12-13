@@ -157,3 +157,21 @@ h1{color:var(--jaune)}
 .eyebrow{color:var(--jaune)}
 @media (max-width:1000px){.langues-grille{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.langues-grille{grid-template-columns:1fr}}
+
+/* Couleurs à leur place (13/12) : vert = boutons, bleu = BLABLA du logo et le titre d'accueil ; le reste neutre */
+html.site-blabla{--retro-degrade:linear-gradient(#9fbfb3,#9fbfb3)}
+html.site-blabla header nav a{color:#d3e4dc!important;text-shadow:none!important}
+html.site-blabla header nav a:hover{color:#fff!important}
+h1{color:#fff}
+h1 em{color:#5ac8fa}
+h2 em{color:#fff}
+.logo{color:#fff} .logo b{color:#5ac8fa}
+.eyebrow,.niveau small{color:#9fbfb3}
+.salut{color:#fff;background:#ffffff12;border-color:#ffffff26}
+.bulle{background:#ffffff12;border-color:#ffffff26}
+.tableau thead th{color:#fff}
+.faq summary::after{color:#fff}
+.logo .avatar{box-shadow:0 0 0 2px #ffffff40}
+.passage{background:#ffffff0a;border-color:#ffffff22}
+.fin{background:linear-gradient(120deg,#163e33,#12352e);border-color:#ffffff22}
+.btn.ghost:hover{border-color:#fff}
