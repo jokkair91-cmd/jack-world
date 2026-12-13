@@ -109,3 +109,31 @@ h1 { font-weight: 800; letter-spacing: -.01em; } h2 { font-weight: 750; letter-s
 .news li { position: relative; padding-left: 14px; }
 .news li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--doux); }
 .news li.pos::before { background: var(--vert); } .news li.neg::before, .news li.choc::before { background: var(--rouge); } .news li.dividende::before { background: var(--jaune); }
+
+/* =========================================================
+   Thème « Écran de cotation » (choisi le 13/12) : Chakra Petch, lettres d'écran de bourse,
+   vert hausse pour les actions, rouge baisse pour BOURS, titres en blanc.
+   ========================================================= */
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-latin-700-normal.woff2") format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-latin-ext-500-normal.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-latin-ext-600-normal.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-latin-ext-700-normal.woff2") format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+:root, body {
+  --titre: "Chakra Petch", "Plus Jakarta Sans", sans-serif;
+  --jaune: #3ddc84; --sur-jaune: #04140b; --jaune-fond: rgba(61,220,132,.12);
+  --vert: #3ddc84; --rouge: #ff5a5a;
+}
+:root[data-theme="light"], :root[data-theme="light"] body { --jaune: #15803d; --sur-jaune: #fff; --vert: #15803d; --rouge: #dc2626; }
+h1, h2, h3, .gros-chiffre, .marque, .nav a, .jack-bulle > b, .entete-prix, .a-prix, .jw-ent-prix,
+.vitrine h1, .vitrine h2, .vitrine h3, .v5-chiffres b, .v5-niveaux b, .v5-logos b, .vitrine .v-haut nav a {
+  font-family: var(--titre) !important; font-variation-settings: normal !important; letter-spacing: -.005em;
+}
+h1, h2, .vitrine h1, .vitrine h2 { font-weight: 700; }
+.marque { font-weight: 700; letter-spacing: .01em; }
+.marque b { color: #3ddc84; font-weight: 700; }
+.marque i { color: #ff5a5a; }
+.btn.principal { background: #3ddc84; color: #04140b; box-shadow: 0 6px 18px rgba(61,220,132,.25); }
+.btn.principal:hover { background: #5ae79a; }
+:root[data-theme="light"] .btn.principal { background: #15803d; color: #fff; }
