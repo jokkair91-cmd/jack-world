@@ -110,6 +110,23 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   .card p{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* Cartes en images (13/12) : le décor, le logo et la mascotte de chaque appli */
+.art-photo{background:linear-gradient(90deg,#07070aee 0%,#07070ab3 40%,#07070a33 75%,#07070a10),var(--fond) center/cover no-repeat,#101015}
+.art-photo .art-logo{position:relative;z-index:1;align-self:flex-start;max-height:96px;max-width:46%;width:auto;filter:drop-shadow(0 8px 16px #000a);transition:transform .3s}
+.art-photo .art-perso{position:absolute;right:14px;bottom:0;height:94%;width:auto;z-index:0;filter:drop-shadow(0 10px 20px #000c);transition:transform .35s}
+.card:hover .art-photo .art-perso{transform:translateY(-4px) scale(1.04)}
+.art-photo .art-titre{position:relative;z-index:1;align-self:flex-start;font-family:"Monoton","Bungee",system-ui,sans-serif;font-size:30px;letter-spacing:.04em;color:#fff;text-shadow:0 0 6px #ff4fd8,0 0 18px #ff4fd8aa,0 0 36px #8b5cf688}
+.art-radio .art-perso{height:78%;bottom:11%;right:24px;filter:drop-shadow(0 0 22px #ff4fd899)}
+.art-blabla .art-logo{max-height:70px;border-radius:50%}
+.art-blabla .bulle-jack{align-self:flex-start;position:relative;z-index:1;font-weight:800;font-size:14px;color:#fff;background:#ff4d3d;border-radius:14px 14px 14px 4px;padding:5px 12px}
+.art-finance .art-logo{max-height:84px}
+.art-bours .art-logo{max-height:104px}
+.art-batiment{border-bottom:0;box-shadow:inset 0 -10px 0 0 #ffc420}
+.art-batiment .art-logo{max-height:84px}
+#radio:hover{border-color:#ff4fd880}#blabla:hover{border-color:#a6e85c80}#finance:hover{border-color:#e3b75b80}#bours:hover{border-color:#3ddc8480}#batiment:hover{border-color:#ffcc0080}
+@media(max-width:760px){.art-photo .art-perso{height:80%}.art-photo .art-logo{max-height:70px}}
+@media(prefers-reduced-motion:reduce){.art-photo .art-perso{transition:none}}
 </style>
 <link rel="stylesheet" href="retro.css">
 <script data-jack-world-nav src="jack-world-nav.js" defer></script>
@@ -153,21 +170,21 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     </article>
 
     <article class="card" id="radio">
-      <div class="visual radio-art" aria-hidden="true"><span class="visual-label">JACK RADIO / LA FRÉQUENCE DU BLOC</span><div class="wave"><i style="--h:14px"></i><i style="--h:24px"></i><i style="--h:40px"></i><i style="--h:28px"></i><i style="--h:62px"></i><i style="--h:84px"></i><i style="--h:50px"></i><i style="--h:34px"></i><i style="--h:70px"></i><i style="--h:98px"></i><i style="--h:60px"></i><i style="--h:38px"></i><i style="--h:78px"></i><i style="--h:50px"></i><i style="--h:28px"></i><i style="--h:66px"></i><i style="--h:88px"></i><i style="--h:42px"></i><i style="--h:24px"></i><i style="--h:52px"></i><i style="--h:34px"></i><i style="--h:16px"></i></div><span class="visual-foot">RAP · R&amp;B · AFRO · DANCEHALL</span></div>
+      <div class="visual art-photo art-radio" aria-hidden="true" style="--fond:url('radio/scenes/accueil.webp')"><span class="visual-label">JACK RADIO / LA FRÉQUENCE DU BLOC</span><span class="art-titre">JACK RADIO</span><img class="art-perso" src="radio/scenes/logo-icone.webp" alt="" loading="lazy"><span class="visual-foot">46 RADIOS · 8 DESTINATIONS</span></div>
       <div class="card-body">
         <span class="tag">RADIO EN DIRECT</span>
         <h2>Jack Radio</h2>
-        <p>La fréquence du bloc : rap, R&amp;B, shatta, dancehall, afro et reggaeton en direct, du monde entier.</p>
+        <p>La fréquence du bloc : 46 radios rap, R&amp;B, shatta, dancehall, afro et reggaeton en direct, dans huit destinations du monde entier.</p>
         <div class="actions"><a class="btn" href="radio/studio.html">Écouter Jack Radio <span aria-hidden="true">→</span></a><a class="btn ghost" href="radio/index.html">Découvrir le site Jack Radio</a></div>
       </div>
     </article>
 
     <article class="card" id="blabla">
-      <div class="visual jungle-art" aria-hidden="true"><span class="visual-label">JACK BLABLA / LA JUNGLE DES LANGUES</span><span class="bulle-jack">Hello! ¡Hola! Hallo! Bonjour !</span><span class="visual-foot">ANGLAIS · ESPAGNOL · ALLEMAND · FRANÇAIS</span></div>
+      <div class="visual art-photo art-blabla" aria-hidden="true" style="--fond:url('blabla/app/images/v4/fond-jungle-pc.webp')"><span class="visual-label">JACK BLABLA / LE PASSEPORT DES LANGUES</span><img class="art-logo" src="blabla/app/images/v4/logo-jack.webp" alt=""><span class="bulle-jack">Hello! ¡Hola! Hallo! Bonjour !</span><img class="art-perso" src="blabla/app/images/v4/hero-jack.webp" alt="" loading="lazy"><span class="visual-foot">6 LANGUES · 6 NIVEAUX · 6 MOIS</span></div>
       <div class="card-body">
         <span class="tag">APPRENDRE LES LANGUES</span>
         <h2>Jack Blabla</h2>
-        <p>Anglais, espagnol, allemand, italien, portugais et français façon Bescherelle : du débutant au pro en 6 mois, avec une explication après chaque erreur.</p>
+        <p>Anglais, espagnol, allemand, italien, portugais et français façon Bescherelle, avec Jack le perroquet : du débutant au pro en 6 mois, avec une explication après chaque erreur.</p>
         <div class="actions"><a class="btn" href="blabla/app/index.html">Ouvrir Jack Blabla <span aria-hidden="true">→</span></a><a class="btn ghost" href="blabla/index.html">Découvrir le site Jack Blabla</a></div>
       </div>
     </article>
@@ -183,27 +200,27 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
     </article>
 
     <article class="card" id="finance">
-      <div class="visual finance-art" aria-hidden="true"><span class="visual-label">JACK FINANCE / TON ARGENT, ENFIN CLAIR</span><img class="jf" src="finance/favicon.svg" alt=""><div class="barres"><i style="height:40%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:65%"></i><i style="height:95%"></i></div><span class="visual-foot">COMPTES · BUDGET · ÉPARGNE</span></div>
+      <div class="visual art-photo art-finance" aria-hidden="true" style="--fond:url('finance/app/images/fond-pc.webp')"><span class="visual-label">JACK FINANCE / LA SALLE DES COFFRES</span><img class="art-logo" src="finance/app/images/logo-jf.webp" alt=""><img class="art-perso" src="finance/app/images/paul/accueil.webp" alt="" loading="lazy"><span class="visual-foot">COMPTES · BUDGET · ÉPARGNE</span></div>
       <div class="card-body">
         <span class="tag">FINANCES PERSONNELLES</span>
         <h2>Jack Finance</h2>
-        <p>Tes comptes, ton budget, tes objectifs d'épargne et tes charges fixes au même endroit. Tes chiffres restent dans ton navigateur.</p>
+        <p>Ta banque privée avec Paul le hibou : tes comptes, ton budget, tes objectifs d'épargne et tes charges fixes au même endroit. Tes chiffres restent dans ton navigateur.</p>
         <div class="actions"><a class="btn" href="finance/app/index.html">Ouvrir Jack Finance <span aria-hidden="true">→</span></a><a class="btn ghost" href="finance/index.html">Découvrir le site Jack Finance</a></div>
       </div>
     </article>
 
     <article class="card" id="bours">
-      <div class="visual bours-art" aria-hidden="true"><span class="visual-label">JACK BOURS / APPRENDRE LA BOURSE</span><div class="bougies"><i style="--h:22px;--y:30px"></i><i class="r" style="--h:18px;--y:24px"></i><i style="--h:34px;--y:6px"></i><i style="--h:26px;--y:-14px"></i><i class="r" style="--h:20px;--y:-8px"></i><i style="--h:38px;--y:-30px"></i><i style="--h:28px;--y:-48px"></i></div><span class="visual-foot">LEÇONS · QUIZ · SIMULATEUR</span></div>
+      <div class="visual art-photo art-bours" aria-hidden="true" style="--fond:url('bours/app/images/fond-pc.webp')"><span class="visual-label">JACK BOURS / LA SALLE DES MARCHÉS</span><img class="art-logo" src="bours/app/images/logo-titre.webp" alt=""><img class="art-perso" src="bours/app/images/jack/jack-hausse.webp" alt="" loading="lazy"><span class="visual-foot">58 LEÇONS · SIMULATEUR · 12 CRYPTOS</span></div>
       <div class="card-body">
         <span class="tag">APPRENDRE LA BOURSE</span>
         <h2>Jack Bours</h2>
-        <p>25 leçons en 5 niveaux, des quiz, des cartes mémoire et un simulateur avec 10 000 € fictifs. Pour apprendre, pas un conseil en investissement.</p>
+        <p>Apprends la Bourse et la crypto avec Léon le caméléon : 58 leçons en 8 niveaux, 16 missions et un simulateur avec 10 000 € fictifs. Pour apprendre, pas un conseil en investissement.</p>
         <div class="actions"><a class="btn" href="bours/app/index.html">Ouvrir Jack Bours <span aria-hidden="true">→</span></a><a class="btn ghost" href="bours/index.html">Découvrir le site Jack Bours</a></div>
       </div>
     </article>
 
     <article class="card" id="batiment">
-      <div class="visual batiment-art" aria-hidden="true"><span class="visual-label">JACK BÂTIMENT / L'ÉCHELLE DU CHANTIER</span><img class="castor" src="batiment/app/images/castor.svg" alt=""><span class="visual-foot">MANŒUVRE → CONDUCTEUR DE TRAVAUX</span></div>
+      <div class="visual art-photo art-batiment" aria-hidden="true" style="--fond:url('batiment/app/images/v5/scenes/facade.webp')"><span class="visual-label">JACK BÂTIMENT / LE CHANTIER</span><img class="art-logo" src="batiment/app/images/v5/david-logo.webp" alt=""><img class="art-perso" src="batiment/app/images/v5/david-hero.webp" alt="" loading="lazy"><span class="visual-foot">MANŒUVRE → CONDUCTEUR DE TRAVAUX</span></div>
       <div class="card-body">
         <span class="tag">MÉTIERS DU CHANTIER</span>
         <h2>Jack Bâtiment</h2>
