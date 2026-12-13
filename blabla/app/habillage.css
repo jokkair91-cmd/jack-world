@@ -922,3 +922,25 @@ h2.section {
 /* Texte gravé clair sur le bois : plus lisible que brun sur brun */
 h2.section { color: #fff4dc; text-shadow: 0 2px 0 rgba(70, 28, 0, .85), 0 0 6px rgba(70, 28, 0, .5); }
 h2.section small { color: #ffe2a8; }
+
+/* =========================================================
+   Thème « Fruit tropical » (choisi le 13/12) : titres en Bagel Fat One,
+   jaune mangue et fuchsia, sur la jungle de Jack.
+   ========================================================= */
+@font-face { font-family: "Bagel Fat One"; src: url("fonts/bagel-fat-one-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Bagel Fat One"; src: url("fonts/bagel-fat-one-latin-ext-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+:root:not([data-habillage="off"]) {
+  --jaune: #ffd23f;        /* jaune mangue */
+  --brand: #e83f8b;        /* fuchsia */
+  --brand-dark: #a81f5e;
+  --fuchsia: #e83f8b;
+}
+h1, h2, h3, .logo, .tile .titre, .btn, .etape b, .pastille {
+  font-family: "Bagel Fat One", "Lato", sans-serif; font-weight: 400; letter-spacing: .005em;
+}
+h1 { color: var(--jaune); }
+h2, h3 { color: #fff; }
+.logo { color: var(--jaune); }
+.logo b { color: var(--fuchsia); }
+.btn:not(.vert):not(.rouge):not(.secondaire) { background: var(--fuchsia); color: #fff; box-shadow: 0 4px 0 var(--brand-dark); }
+.retour::before { background-color: var(--fuchsia); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }

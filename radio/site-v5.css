@@ -135,3 +135,15 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   .fin .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px}
   .fin img{width:130px;height:130px}
 }
+
+/* Thème « Tube néon » : logo Monoton, jaune néon et violet, textes simples */
+@font-face{font-family:"Monoton";src:url("fonts/monoton-latin-400-normal.woff2") format("woff2");font-display:swap}
+:root,.site-radio{--citron:#ffe600;--citron-ink:#111;--lilas:#b26bff;--nacre:linear-gradient(#ffe600,#ffe600);--titre:"Manrope",system-ui,sans-serif;
+  --c1:#ffe600;--c2:#b26bff;--c3:#ffe600;--c4:#b26bff;--c5:#ffe600;--retro-degrade:linear-gradient(90deg,#ffe600,#b26bff)}
+body{background:#0a0a12}
+.logo,.logo-pied{font:400 20px/1 "Monoton",var(--titre);letter-spacing:.04em}
+.logo b,.logo-pied b{background:none;color:var(--citron);-webkit-text-fill-color:var(--citron);text-shadow:0 0 6px #ffe60099,0 0 18px #ffe60055}
+.logo i,.logo-pied i{font-weight:400;letter-spacing:.04em;color:var(--lilas);text-shadow:0 0 8px #b26bff99}
+.hero h1{background:none;color:#fff;-webkit-text-fill-color:#fff;font-weight:800;letter-spacing:-.02em}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+.btn,.cta{box-shadow:0 0 22px #ffe60044}

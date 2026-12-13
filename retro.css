@@ -15,15 +15,15 @@
 .site-nd{--retro-font:"Orbitron","Audiowide",sans-serif;--site-font:"Audiowide","Segoe UI",sans-serif;--c1:#ffd166;--c2:#ff9f1c;--c3:#ff4257;--c4:#ff6b9a;--c5:#c084fc} /* NEW DUC : néon rouge-or */
 .site-studio{--retro-font:"Silkscreen","Chakra Petch",monospace;--site-font:"Chakra Petch","Segoe UI",sans-serif;--c1:#ff4257;--c2:#ff6b9a;--c3:#d94bff;--c4:#8b7bff;--c5:#3dd6ff} /* JACK22 : console 80s, rouge → violet → cyan */
 .site-jdj{--retro-font:"Rubik Mono One","Russo One",sans-serif;--site-font:"Russo One","Segoe UI",sans-serif;--c1:#3dd6ff;--c2:#4d8dff;--c3:#a77bff;--c4:#ff8a1c;--c5:#ffc145}  /* J-DJ : platine A cyan → platine B orange */
-.site-radio{--retro-font:"Permanent Marker","Fugaz One",cursive;--site-font:"Fugaz One","Segoe UI",sans-serif;--c1:#b6ff3a;--c2:#ffe14d;--c3:#ff8a1c;--c4:#ff3d55;--c5:#ff4fd8} /* Jack Radio : vert fluo → rose */
-.site-blabla{--retro-font:"Luckiest Guy","Baloo 2",cursive;--site-font:"Baloo 2","Segoe UI",sans-serif;--c1:#ffc83d;--c2:#ff8a3d;--c3:#ef4b2f;--c4:#2fc4b2;--c5:#3cc47c} /* Jack Blabla : jaune, rouge ara, turquoise, vert jungle */
+.site-radio{--retro-font:"Manrope","Segoe UI",sans-serif;--site-font:"Manrope","Segoe UI",sans-serif;--c1:#ffe600;--c2:#ffe14d;--c3:#ff8a1c;--c4:#ff3d55;--c5:#ff4fd8} /* Jack Radio : vert fluo → rose */
+.site-blabla{--retro-font:"Bagel Fat One","Nunito",sans-serif;--site-font:"Nunito","Segoe UI",sans-serif;--c1:#ffd23f;--c2:#ff8a3d;--c3:#ef4b2f;--c4:#2fc4b2;--c5:#3cc47c} /* Jack Blabla : jaune, rouge ara, turquoise, vert jungle */
 .site-fusion{--retro-font:"Bebas Neue","Kanit",sans-serif;--site-font:"Kanit","Segoe UI",sans-serif;--c1:#ffc145;--c2:#ff7a1a;--c3:#ef4b3f;--c4:#2bc0d1;--c5:#8b7bff} /* Jack Fusion : orange du boîtier → bleu canard de l'objectif */
 .site-finance{--retro-font:"Cinzel","Cormorant Garamond",serif;--site-font:"Cormorant Garamond",Georgia,serif;--c1:#ecdcb6;--c2:#c9a96e;--c3:#3ccf8e;--c4:#4d8dff;--c5:#8b7bff} /* Jack Finance : or et crème → vert billet → bleu du monogramme JF */
 .site-bours{--retro-font:"Share Tech Mono","Nunito",monospace;--site-font:"Nunito","Segoe UI",sans-serif;--c1:#22c55e;--c2:#facc15;--c3:#ef4444;--c4:#60a5fa;--c5:#c084fc} /* Jack Bours : tableau de cotations, bougie verte → jaune → rouge → bleu */
-.site-batiment{--retro-font:"Black Ops One","Baloo 2",sans-serif;--site-font:"Baloo 2","Segoe UI",sans-serif;--c1:#ffc420;--c2:#ffd54a;--c3:#ff7a1a;--c4:#ff5d52;--c5:#4fb3ff} /* Jack Bâtiment : pochoir de chantier, jaune sécurité → orange balisage → bleu */
+.site-batiment{--retro-font:"Saira Stencil One","Nunito",sans-serif;--site-font:"Nunito","Segoe UI",sans-serif;--c1:#ffcc00;--c2:#ffd54a;--c3:#ff7a1a;--c4:#ff5d52;--c5:#4fb3ff} /* Jack Bâtiment : pochoir de chantier, jaune sécurité → orange balisage → bleu */
 .site-jeu{--retro-font:"Press Start 2P","Silkscreen",monospace;--site-font:"Chakra Petch","Segoe UI",sans-serif;--c1:#ff2a3d;--c2:#ff7a1a;--c3:#ffd23f;--c4:#3dd6ff;--c5:#a77bff} /* JACK JEU : arcade 8 bits, rouge néon → fragments jaune et cyan */
 .site-sport{--retro-font:"Teko","Bebas Neue",sans-serif;--site-font:"Segoe UI",system-ui,sans-serif;--c1:#7cff00;--c2:#2bff9e;--c3:#00c8ff;--c4:#4d8dff;--c5:#a77bff} /* JACK SPORT : maillot vert fluo → bleu électrique */
-:root{--retro-degrade:linear-gradient(90deg,var(--c1) 0%,var(--c2) 22%,var(--c3) 46%,var(--c4) 72%,var(--c5) 100%)}
+:root{--retro-degrade:linear-gradient(90deg,var(--c1),var(--c1))} /* une seule couleur : plus de texte multicolore */
 
 /* ---------- 1. Petits titres et étiquettes : police rétro du site (--retro-font) + dégradé multicolore ---------- */
 .eyebrow,
@@ -84,10 +84,6 @@
   text-shadow:0 0 14px color-mix(in srgb,currentColor 35%,transparent);
   transition:filter .2s,text-shadow .2s;
 }
-.site-jw header nav a:nth-child(5n+2),.site-nd #navigation a:nth-child(5n+2),.site-studio #navigation a:nth-child(5n+2),.site-jdj #navigation a:nth-child(5n+2),.site-blabla header nav a:nth-child(5n+2),.site-radio header nav a:nth-child(5n+2),.site-fusion header nav a:nth-child(5n+2),.site-finance header nav a:nth-child(5n+2),.site-batiment header nav a:nth-child(5n+2),.site-jeu header nav a:nth-child(5n+2){color:var(--c2)!important}
-.site-jw header nav a:nth-child(5n+3),.site-nd #navigation a:nth-child(5n+3),.site-studio #navigation a:nth-child(5n+3),.site-jdj #navigation a:nth-child(5n+3),.site-blabla header nav a:nth-child(5n+3),.site-radio header nav a:nth-child(5n+3),.site-fusion header nav a:nth-child(5n+3),.site-finance header nav a:nth-child(5n+3),.site-batiment header nav a:nth-child(5n+3),.site-jeu header nav a:nth-child(5n+3){color:var(--c3)!important}
-.site-jw header nav a:nth-child(5n+4),.site-nd #navigation a:nth-child(5n+4),.site-studio #navigation a:nth-child(5n+4),.site-jdj #navigation a:nth-child(5n+4),.site-blabla header nav a:nth-child(5n+4),.site-radio header nav a:nth-child(5n+4),.site-fusion header nav a:nth-child(5n+4),.site-finance header nav a:nth-child(5n+4),.site-batiment header nav a:nth-child(5n+4),.site-jeu header nav a:nth-child(5n+4){color:var(--c4)!important}
-.site-jw header nav a:nth-child(5n+5),.site-nd #navigation a:nth-child(5n+5),.site-studio #navigation a:nth-child(5n+5),.site-jdj #navigation a:nth-child(5n+5){color:var(--c5)!important}
 .site-jw header nav a:hover,.site-nd #navigation a:hover,.site-studio #navigation a:hover,.site-jdj #navigation a:hover,.site-radio header nav a:hover,.site-blabla header nav a:hover,.site-fusion header nav a:hover,.site-finance header nav a:hover,.site-batiment header nav a:hover,.site-jeu header nav a:hover{
   filter:brightness(1.25);
   text-shadow:0 0 18px currentColor;
@@ -128,5 +124,5 @@
 .site-batiment .hero .lead{
   padding-left:14px;
   border-left:3px solid;
-  border-image:linear-gradient(180deg,var(--c1),var(--c3),var(--c5)) 1;
+  border-color:var(--c1);
 }

@@ -251,3 +251,25 @@ td:has(> .ico-lex) { position: relative; padding-left: 62px; height: 52px; }
   td:has(> .ico-lex) { padding-left: 46px; }
   .ico-lex { left: 4px; width: 36px; height: 36px; }
 }
+
+/* =========================================================
+   Thème « Pochoir et rayures » (choisi le 13/12) : titres au pochoir
+   (Saira Stencil One), jaune sécurité #ffcc00, rayures de chantier jaune/noir,
+   boutons noirs à texte jaune.
+   ========================================================= */
+@font-face { font-family: "Saira Stencil One"; src: url("fonts/saira-stencil-one-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Saira Stencil One"; src: url("fonts/saira-stencil-one-latin-ext-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+:root {
+  --jaune: #ffcc00; --jaune-fonce: #b38f00;
+  --rayures: repeating-linear-gradient(135deg, #ffcc00 0 14px, #141414 14px 28px);
+}
+h1, h2, h3, .logo { font-family: "Saira Stencil One", "Nunito", sans-serif; font-weight: 400; letter-spacing: .02em; }
+h1 { color: var(--jaune); }
+.logo b { color: var(--jaune); font-weight: 400; }
+.topbar { border-bottom: 0; box-shadow: none; position: sticky; }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: var(--rayures); background-size: 40px 40px; pointer-events: none; }
+.btn:not(.sec):not(.orange) { background: #141414; color: var(--jaune); border: 2px solid var(--jaune); box-shadow: 0 3px 0 var(--jaune-fonce); }
+.btn:not(.sec):not(.orange):hover { background: #000; }
+.btn.orange { background: var(--jaune); color: #141414; box-shadow: 0 3px 0 #141414; }
+.marche { font: 400 .82rem/1.3 "Saira Stencil One", sans-serif !important; letter-spacing: .04em; background: var(--jaune) !important; color: #141414 !important; }
+.metier b[style] { font-family: "Saira Stencil One", "Nunito", sans-serif; font-weight: 400; letter-spacing: .02em; }

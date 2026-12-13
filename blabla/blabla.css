@@ -122,3 +122,11 @@ footer a:hover{color:var(--ink)}
   .fin .actions{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Thème « Fruit tropical » (comme l'appli) : Bagel Fat One, mangue et fuchsia */
+@font-face{font-family:"Bagel Fat One";src:url("app/fonts/bagel-fat-one-latin-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Bagel Fat One";src:url("app/fonts/bagel-fat-one-latin-ext-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+:root{--jaune:#ffd23f;--rouge:#e83f8b;--rouge-fonce:#a81f5e;--fuchsia:#e83f8b}
+h1,h2,h3,.logo,.salut,.tableau thead th,.btn{font-family:"Bagel Fat One","Nunito",sans-serif;font-weight:400;letter-spacing:.005em}
+h1{color:var(--jaune)}
+.logo{color:var(--jaune)} .logo b{color:var(--fuchsia)}
