@@ -1,0 +1,177 @@
+/* J-DJ — page « La cabine » (14/12/2026)
+   Matériel DJ pro : métal brossé, LED, cyan pour la platine A, orange pour la platine B.
+   Signature : un crossfader en haut de page qui glisse de A vers B pendant que tu descends. */
+@font-face { font-family: "Michroma"; src: url("assets/polices/michroma-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Michroma"; src: url("assets/polices/michroma-latin-ext-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: "Outfit"; src: url("assets/polices/outfit-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Outfit"; src: url("assets/polices/outfit-latin-ext-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+
+:root {
+  --a: #22d3ee;
+  --b: #ff8a1f;
+  --noir: #08090c;
+  --metal: #16191f;
+  --metal-2: #1e232b;
+  --trait: rgba(255, 255, 255, .09);
+  --texte: #eef1f5;
+  --texte-2: #a9b1bd;
+  --texte-3: #7a8391;
+  --tech: "Michroma", "Eurostile", "Segoe UI", sans-serif;
+  --sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --brosse: repeating-linear-gradient(90deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--noir); color: var(--texte); font-family: var(--sans); font-size: 17.5px; line-height: 1.6; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+.skip { position: absolute; left: -9999px; z-index: 99; background: var(--a); color: #04222a; padding: 8px 14px; border-radius: 8px; }
+.skip:focus { left: 12px; top: 10px; }
+:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+
+/* ---------- En-tête + crossfader de progression ---------- */
+.entete { position: sticky; top: 0; z-index: 30; background: rgba(8, 9, 12, .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--trait); }
+.entete .wrap { display: flex; align-items: center; gap: 26px; height: 68px; }
+.marque img { height: 40px; width: auto; }
+.entete nav { display: flex; gap: 24px; margin-left: auto; }
+.entete nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--texte-2); }
+.entete nav a:hover { color: #fff; }
+.fader { position: relative; height: 18px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #050608; border-top: 1px solid rgba(255, 255, 255, .04); }
+.fader b { font-family: var(--tech); font-size: 10px; font-weight: 400; }
+.fader b:first-child { color: var(--a); }
+.fader b:last-child { color: var(--b); }
+.fader .rail { position: relative; flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--a), #3a3f48 45%, #3a3f48 55%, var(--b)); opacity: .55; }
+.fader .curseur { position: absolute; top: 50%; left: var(--p, 0%); width: 26px; height: 12px; margin: -6px 0 0 -13px; border-radius: 3px; background: linear-gradient(180deg, #e9edf2, #9aa3af); box-shadow: 0 0 0 1px #000, 0 2px 6px rgba(0, 0, 0, .6); }
+.fader .curseur::after { content: ""; position: absolute; left: 50%; top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: #222; }
+
+.bouton {
+  display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 10px; text-decoration: none; white-space: nowrap;
+  font-weight: 700; font-size: 16px; color: #031a20; background: linear-gradient(180deg, #5ee6f8, var(--a));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 1px #0a8ea3, 0 0 26px rgba(34, 211, 238, .4); transition: transform .15s, box-shadow .15s;
+}
+.bouton:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 1px #0a8ea3, 0 0 40px rgba(34, 211, 238, .6); }
+.bouton.orange { color: #2a1300; background: linear-gradient(180deg, #ffad5c, var(--b)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px #b85a07, 0 0 26px rgba(255, 138, 31, .4); }
+.bouton.metal { color: var(--texte); background: linear-gradient(180deg, #2a3039, #191d24); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 1px #333a45; }
+.bouton.petit { height: 40px; padding: 0 16px; font-size: 14.5px; }
+.bouton svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* ---------- Hero : le club, Raoul aux platines ---------- */
+.hero { position: relative; min-height: calc(100vh - 86px); display: flex; align-items: center; padding: 50px 0 60px; isolation: isolate; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("assets/fonds/club-foule.webp") center 30% / cover; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 9, 12, .95) 0%, rgba(8, 9, 12, .78) 44%, rgba(8, 9, 12, .2) 100%), linear-gradient(180deg, transparent 70%, var(--noir)); }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; align-items: center; }
+.hero .logo { width: min(440px, 100%); margin: 0 0 20px -8px; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .6)); }
+.hero h1 { margin: 0 0 18px; font-family: var(--tech); font-weight: 400; font-size: clamp(26px, 3.1vw, 42px); line-height: 1.16; letter-spacing: -.01em; }
+.hero .chapo { margin: 0 0 28px; color: #d3d9e1; font-size: 19px; max-width: 32em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .petit-mot { margin: 18px 0 0; font-size: 14.5px; color: var(--texte-3); }
+.hero .raoul { width: min(520px, 100%); justify-self: center; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .65)) drop-shadow(0 0 40px rgba(34, 211, 238, .15)); animation: groove 2.2s ease-in-out infinite; }
+@keyframes groove { 50% { transform: translateY(-6px) rotate(-.6deg); } }
+
+/* ---------- Titres de section ---------- */
+.section { padding: 110px 0; position: relative; }
+.titre { max-width: 760px; margin: 0 0 48px; }
+.titre h2 { margin: 0 0 12px; font-family: var(--tech); font-weight: 400; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.2; }
+.titre p { margin: 0; color: var(--texte-2); font-size: 18.5px; }
+.titre.centre { text-align: center; margin-inline: auto; }
+
+/* ---------- Ta première transition : 5 repères rapides sur une forme d'onde ---------- */
+.transition { background: radial-gradient(900px 400px at 15% 0%, rgba(34, 211, 238, .08), transparent 70%), radial-gradient(900px 400px at 85% 100%, rgba(255, 138, 31, .08), transparent 70%), var(--noir); }
+.onde { position: relative; height: 70px; margin: 0 0 34px; border-radius: 12px; background: #06070a; border: 1px solid var(--trait); overflow: hidden; }
+.onde svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.onde .repere { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 8px #fff; }
+.onde .repere span { position: absolute; top: 6px; left: 4px; font-family: var(--tech); font-size: 10px; padding: 2px 5px; border-radius: 3px; background: #fff; color: #000; }
+.gestes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.geste { position: relative; padding: 0 0 18px; border-radius: 14px; background: linear-gradient(180deg, var(--metal-2), var(--metal)); border: 1px solid var(--trait); overflow: hidden; }
+.geste .pad { display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-family: var(--tech); font-size: 12px; color: #04131a; }
+.geste:nth-child(odd) .pad { background: var(--a); }
+.geste:nth-child(even) .pad { background: var(--b); color: #261100; }
+.geste .pad b { font-weight: 400; font-size: 20px; }
+.geste img { height: 170px; width: auto; margin: 14px auto 4px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .5)); }
+.geste h3 { margin: 0 16px 6px; font-size: 19px; font-weight: 700; }
+.geste p { margin: 0 16px; font-size: 15px; color: var(--texte-2); }
+
+/* ---------- Le matériel : 8 modules vissés sur une plaque ---------- */
+.plaque { padding: 26px; border-radius: 22px; background: var(--brosse), linear-gradient(180deg, #1b1f26, #111419); border: 1px solid #262c35; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px rgba(0, 0, 0, .5); }
+.modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.module { position: relative; padding: 18px 18px 20px; border-radius: 14px; background: linear-gradient(180deg, #20252d, #171b21); border: 1px solid #2b313b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.module::before, .module::after { content: ""; position: absolute; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8c939e, #3a3f47); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5); }
+.module::before { left: 10px; }
+.module::after { right: 10px; }
+.module img { width: 92px; margin: 6px 0 10px; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5)); }
+.module h3 { margin: 0 0 6px; font-family: var(--tech); font-weight: 400; font-size: 14px; letter-spacing: .02em; }
+.module p { margin: 0; font-size: 15px; color: var(--texte-2); }
+.module .led { position: absolute; left: 18px; right: 18px; bottom: 8px; height: 3px; border-radius: 3px; background: var(--a); box-shadow: 0 0 10px var(--a); opacity: .7; }
+.module:nth-child(even) .led { background: var(--b); box-shadow: 0 0 10px var(--b); }
+
+/* ---------- La console en vrai ---------- */
+.console-zone { background: url("assets/fonds/club-boule.webp") center / cover; isolation: isolate; }
+.console-zone::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--noir), rgba(8, 9, 12, .82) 30%, rgba(8, 9, 12, .82) 70%, var(--noir)); }
+.ecran { position: relative; max-width: 1080px; margin: 0 auto; padding: 12px; border-radius: 18px; background: linear-gradient(180deg, #222831, #12151a); border: 1px solid #2f3640; box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 80px rgba(34, 211, 238, .08), 0 0 80px rgba(255, 138, 31, .06); }
+.ecran > img { width: 100%; border-radius: 8px; }
+.ecran .etiquette { position: absolute; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 14px; background: rgba(8, 9, 12, .9); border: 1px solid var(--trait); white-space: nowrap; }
+.etiquette.ea { left: 6%; top: -16px; color: var(--a); border-color: rgba(34, 211, 238, .5); }
+.etiquette.em { left: 50%; top: -16px; translate: -50% 0; color: #fff; }
+.etiquette.eb { right: 6%; top: -16px; color: var(--b); border-color: rgba(255, 138, 31, .5); }
+.ecran .raoul-coin { position: absolute; right: -40px; bottom: -50px; width: 170px; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .6)); }
+
+/* ---------- Les démos : des bacs à vinyles ---------- */
+.bac { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.disque { position: relative; }
+.disque .pochette { position: relative; z-index: 1; aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 30px rgba(0, 0, 0, .5); }
+.disque .pochette img { width: 100%; height: 100%; object-fit: cover; }
+.disque .vinyle { position: absolute; z-index: 0; top: 4%; left: 4%; width: 92%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--c) 0 16%, #111 17% 19%, #1a1a1a 20%, #0b0b0b 21% 30%, #161616 31% 40%, #0b0b0b 41% 52%, #151515 53% 64%, #0a0a0a 65% 100%); transition: transform .5s cubic-bezier(.3, 1.2, .5, 1); }
+.disque:hover .vinyle { transform: translateX(34%) rotate(160deg); }
+.disque:nth-child(odd) { --c: var(--a); }
+.disque:nth-child(even) { --c: var(--b); }
+.disque .infos { margin-top: 14px; }
+.disque .bpm { font-family: var(--tech); font-size: 11px; color: var(--c); }
+.disque h3 { margin: 2px 0 2px; font-size: 19px; }
+.disque p { margin: 0; font-size: 14.5px; color: var(--texte-2); }
+.note-demos { margin: 30px 0 0; color: var(--texte-2); }
+
+/* ---------- Questions : la liste de lecture ---------- */
+.playlist { max-width: 900px; margin: 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid var(--trait); background: #0d0f13; }
+.playlist .tete { display: grid; grid-template-columns: 50px 1fr; padding: 10px 18px; font-family: var(--tech); font-size: 11px; color: var(--texte-3); border-bottom: 1px solid var(--trait); }
+.playlist details { border-bottom: 1px solid var(--trait); }
+.playlist details:last-child { border-bottom: 0; }
+.playlist summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 50px 1fr 24px; align-items: center; padding: 16px 18px; font-weight: 700; font-size: 17px; }
+.playlist summary::-webkit-details-marker { display: none; }
+.playlist summary .n { font-family: var(--tech); font-size: 12px; color: var(--texte-3); }
+.playlist summary::after { content: ""; width: 0; height: 0; border-left: 9px solid var(--a); border-top: 6px solid transparent; border-bottom: 6px solid transparent; transition: transform .2s; }
+.playlist details[open] summary { background: rgba(34, 211, 238, .06); }
+.playlist details[open] summary::after { transform: rotate(90deg); border-left-color: var(--b); }
+.playlist p { margin: 0; padding: 0 18px 18px 68px; color: var(--texte-2); }
+
+/* ---------- Fin : monte sur scène ---------- */
+.fin { position: relative; padding: 120px 0 110px; text-align: center; isolation: isolate; overflow: hidden; }
+.fin::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("assets/fonds/cabine-4.webp") center bottom / cover; }
+.fin::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--noir) 0%, rgba(8, 9, 12, .7) 40%, rgba(8, 9, 12, .55) 100%); }
+.fin img { width: 230px; margin: 0 auto 6px; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .6)); }
+.fin h2 { margin: 0 0 10px; font-family: var(--tech); font-weight: 400; font-size: clamp(30px, 4vw, 52px); }
+.fin p { margin: 0 auto 26px; max-width: 34em; color: #d3d9e1; font-size: 18.5px; }
+.fin .actions { justify-content: center; }
+.fin .petit-mot { margin-top: 16px; font-size: 14px; color: var(--texte-2); }
+
+footer { border-top: 1px solid var(--trait); background: #050608; color: var(--texte-3); font-size: 14px; padding: 24px 0 32px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+@media (max-width: 1040px) {
+  .entete nav { display: none; }
+  .entete .bouton { margin-left: auto; }
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero .raoul { width: 300px; }
+  .gestes { grid-template-columns: repeat(2, 1fr); }
+  .modules, .bac { grid-template-columns: repeat(2, 1fr); }
+  .ecran .raoul-coin { width: 120px; right: -10px; bottom: -40px; }
+}
+@media (max-width: 600px) {
+  .marque img { height: 32px; }
+  .gestes, .modules { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 26px; }
+  .etiquette { font-size: 12px !important; }
+  .section { padding: 76px 0; }
+  .playlist p { padding-left: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero .raoul { animation: none; } .disque .vinyle { transition: none; } }

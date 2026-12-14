@@ -1,0 +1,51 @@
+/* J-DJ — habillage « Matériel pro » avec Raoul (14/12/2026).
+   Ne change que l'apparence : fond de cabine, panneaux en verre fumé, logo, rondelles des platines.
+   Cyan = platine A, orange = platine B, comme le logo. */
+body {
+  background:
+    linear-gradient(180deg, rgba(7, 9, 12, .78) 0%, rgba(7, 9, 12, .86) 55%, rgba(7, 9, 12, .94) 100%),
+    url("assets/fonds/cabine-calme.webp") center top / cover fixed,
+    #0a0c0f !important;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  body { background-image: linear-gradient(180deg, rgba(7,9,12,.8), rgba(7,9,12,.94)), url("assets/fonds/cabine-tel.webp") !important; }
+}
+/* Panneaux : métal brossé fumé, on devine la cabine derrière */
+.panel {
+  background:
+    linear-gradient(180deg, rgba(24, 28, 34, .86), rgba(14, 17, 21, .9)) !important;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.top {
+  background: linear-gradient(180deg, rgba(20, 23, 28, .9), rgba(11, 13, 16, .92)) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+/* Le logo J-DJ avec Raoul */
+.brand .slash, .brand .j22 { display: none !important; }
+.brand h1 { margin: 0; font-size: 0 !important; line-height: 0; text-shadow: none !important; }
+.brand h1 img { display: block; height: 46px; width: auto; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .55)); }
+@media (max-width: 760px) { .brand h1 img { height: 36px; } }
+.club { letter-spacing: .42em !important; color: #aeb6c2 !important; }
+.club .slash2 { display: none !important; }
+.club::before, .club::after { content: ""; width: 34px; height: 2px; border-radius: 2px; }
+.club::before { background: #22d3ee; box-shadow: 0 0 10px #22d3ee; }
+.club::after { background: #ff8a1f; box-shadow: 0 0 10px #ff8a1f; }
+/* Rondelles des platines : Raoul au centre du vinyle */
+.label-t { display: none; }
+.jog .raoul-rondelle { pointer-events: none; }
+/* Guide « Mon premier mix » avec Raoul */
+.jdj-guide { padding-left: 128px !important; min-height: 190px; width: min(440px, calc(100vw - 32px)) !important; overflow: visible; }
+.jdj-guide .raoul { position: absolute; left: -14px; bottom: -6px; width: 136px; height: auto; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .6)); pointer-events: none; }
+.jdj-guide-btn { display: inline-flex !important; align-items: center; gap: 8px; padding: 6px 16px 6px 6px !important; }
+.jdj-guide-btn img { width: 34px; height: 34px; border-radius: 50%; }
+@media (max-width: 520px) {
+  .jdj-guide { padding-left: 16px !important; padding-top: 86px !important; }
+  .jdj-guide .raoul { width: 92px; left: 10px; top: -40px; bottom: auto; }
+}
+.jdj-guide-btn[hidden] { display: none !important; }
+.label-s { display: none; }
+body { background:
+    linear-gradient(180deg, rgba(7, 9, 12, .62) 0%, rgba(7, 9, 12, .78) 55%, rgba(7, 9, 12, .92) 100%),
+    url("assets/fonds/cabine-calme.webp") center top / cover fixed, #0a0c0f !important; }

@@ -588,12 +588,13 @@ body.mt-open{overflow:hidden}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script data-jack-world-nav src="../jack-world-nav.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest"><script src="../jack-appli.js" defer></script>
+<link rel="stylesheet" href="raoul.css">
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand" aria-label="J-DJ J22"><span class="slash" aria-hidden="true"></span><h1>J-DJ</h1><span class="j22">J22</span></div>
-    <div class="club" aria-hidden="true"><span class="slash2"></span>CLUB GRAPHITE<span class="slash2"></span></div>
+    <div class="brand" aria-label="J-DJ"><span class="slash" aria-hidden="true"></span><h1><img src="assets/logo/complet.webp" alt="J-DJ" width="1400" height="469"></h1><span class="j22">J22</span></div>
+    <div class="club" aria-hidden="true"><span class="slash2"></span>CABINE PRO<span class="slash2"></span></div>
     <button class="btn mt-btn" id="mtBtn" aria-controls="mt">Montage</button>
     <button class="btn proj-btn" id="projBtn" aria-haspopup="dialog" title="Projet de set : enregistré automatiquement">Projet : <b id="projName">Mon set</b> ▾</button>
     <label class="btn add-top">+ Ajouter des morceaux<input type="file" accept="audio/*,.mp3,.wav" multiple id="plAddTop"></label>
@@ -1089,7 +1090,7 @@ const jogSVG = id => `<svg viewBox="0 0 200 200" aria-hidden="true">
     <path class="sheen" d="M100 100 L100 13 A87 87 0 0 1 161.5 38.5 Z"/>
     <rect class="mark" x="97.5" y="15" width="5" height="16" rx="2"/>
     <circle class="label" cx="100" cy="100" r="31"/>
-    <text class="label-t" x="100" y="104" text-anchor="middle">J22</text>
+    <text class="label-t" x="100" y="104" text-anchor="middle">J22</text><image class="raoul-rondelle" href="assets/logo/embleme.webp" x="70" y="70" width="60" height="60"/>
     <text class="label-s" x="100" y="117" text-anchor="middle">Deck ${id}</text>
     <circle class="spindle" cx="100" cy="100" r="3"/>
   </g></svg>`;

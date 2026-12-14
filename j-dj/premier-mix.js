@@ -36,10 +36,10 @@
   document.head.append(css);
 
   const ouvrir = document.createElement('button');
-  ouvrir.type = 'button'; ouvrir.className = 'jdj-guide-btn'; ouvrir.textContent = '🎓 Mon premier mix';
+  ouvrir.type = 'button'; ouvrir.className = 'jdj-guide-btn'; ouvrir.innerHTML = '<img src="assets/logo/embleme.webp" alt="">Mon premier mix avec Raoul';
   const panneau = document.createElement('section');
   panneau.className = 'jdj-guide'; panneau.hidden = true; panneau.setAttribute('aria-label', 'Guide : mon premier mix');
-  panneau.innerHTML = '<button type="button" class="fermer" aria-label="Fermer le guide">×</button><small></small><h2></h2><p></p><div class="rang"><button type="button" class="prec">← Retour</button><button type="button" class="suite">Suivant →</button></div>';
+  panneau.innerHTML = '<img class="raoul" src="assets/raoul/explique.webp" alt="">' + '<button type="button" class="fermer" aria-label="Fermer le guide">×</button><small></small><h2></h2><p></p><div class="rang"><button type="button" class="prec">← Retour</button><button type="button" class="suite">Suivant →</button></div>';
   document.body.append(ouvrir, panneau);
 
   let i = 0, cible = null;
@@ -48,8 +48,10 @@
     cible = el || null;
     if (cible) { cible.classList.add('jdj-guide-cible'); cible.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   };
+  const POSES = ['enregistre', 'explique', 'explique', 'scratch', 'reflechit', 'casque', 'bravo'];
   const montrer = () => {
     const e = ETAPES[i];
+    panneau.querySelector('.raoul').src = 'assets/raoul/' + (POSES[i] || 'explique') + '.webp';
     panneau.querySelector('small').textContent = `ÉTAPE ${i + 1} / ${ETAPES.length}`;
     panneau.querySelector('h2').textContent = e.titre;
     panneau.querySelector('p').textContent = e.texte;
