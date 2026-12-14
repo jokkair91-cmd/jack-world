@@ -49,3 +49,13 @@ body {
 body { background:
     linear-gradient(180deg, rgba(7, 9, 12, .62) 0%, rgba(7, 9, 12, .78) 55%, rgba(7, 9, 12, .92) 100%),
     url("assets/fonds/cabine-calme.webp") center top / cover fixed, #0a0c0f !important; }
+/* Le guide « Mon premier mix » : au choix, discret dans la barre du haut (14/12) */
+header.top .jdj-guide-btn {
+  position: static !important; right: auto !important; bottom: auto !important; z-index: auto !important;
+  height: 36px; padding: 0 12px 0 4px !important; gap: 7px; border-radius: 999px !important;
+  background: rgba(255, 255, 255, .05) !important; color: #aeb6c2 !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12) !important;
+  font: 600 13px/1 "Chakra Petch", system-ui, sans-serif !important;
+}
+header.top .jdj-guide-btn:hover { color: #fff !important; box-shadow: inset 0 0 0 1px #22d3ee !important; }
+header.top .jdj-guide-btn img { width: 28px !important; height: 28px !important; }
+.jdj-guide { top: 84px; bottom: auto !important; }

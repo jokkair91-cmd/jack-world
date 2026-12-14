@@ -36,11 +36,13 @@
   document.head.append(css);
 
   const ouvrir = document.createElement('button');
-  ouvrir.type = 'button'; ouvrir.className = 'jdj-guide-btn'; ouvrir.innerHTML = '<img src="assets/logo/embleme.webp" alt="">Mon premier mix avec Raoul';
+  ouvrir.type = 'button'; ouvrir.className = 'jdj-guide-btn'; ouvrir.innerHTML = '<img src="assets/logo/embleme.webp" alt="">Guide'; ouvrir.title = 'Mon premier mix avec Raoul : un guide en 7 étapes, si tu veux';
   const panneau = document.createElement('section');
   panneau.className = 'jdj-guide'; panneau.hidden = true; panneau.setAttribute('aria-label', 'Guide : mon premier mix');
   panneau.innerHTML = '<img class="raoul" src="assets/raoul/explique.webp" alt="">' + '<button type="button" class="fermer" aria-label="Fermer le guide">×</button><small></small><h2></h2><p></p><div class="rang"><button type="button" class="prec">← Retour</button><button type="button" class="suite">Suivant →</button></div>';
-  document.body.append(ouvrir, panneau);
+  document.body.append(panneau);
+  const barre = document.querySelector('header.top .rec');
+  if (barre) barre.parentNode.insertBefore(ouvrir, barre); else document.body.append(ouvrir);
 
   let i = 0, cible = null;
   const marquer = el => {
