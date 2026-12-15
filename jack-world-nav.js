@@ -16,7 +16,7 @@
   const destinations = [
     ['home','Accueil Jack World','index.html','jack-world-logo.svg'],
     ['nd','NEW DUC','newduc/index.html','newduc/assets/nd/nd-sillage.png'],
-    ['studio','JACK22 Studio','studio/index.html','newduc/assets/nd/j22-logo-jack.png'],
+    ['studio','JACK22 Studio','studio/index.html','studio/assets/logo/embleme.webp'],
     ['dj','J-DJ','j-dj/index.html','j-dj/assets/logo/embleme.webp'],
     ['radio','Jack Radio','radio/index.html','radio/scenes/logo-icone.webp'],
     ['blabla','Jack Blabla','blabla/index.html','blabla/app/images/logo/embleme.webp'],
