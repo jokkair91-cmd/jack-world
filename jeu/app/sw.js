@@ -1,7 +1,7 @@
 // JACK JEU (3D) : garde le jeu en mémoire pour qu'il s'installe et s'ouvre aussi sans connexion.
 // Réseau d'abord : en ligne, on reçoit toujours la dernière version ; hors ligne, on reprend la dernière copie gardée.
 // On garde aussi le moteur 3D (Three.js sur cdn.jsdelivr.net).
-const CACHE = 'jackworld-jeu3d-2026-11-24';
+const CACHE = 'jackworld-jeu3d-2026-12-16-fiab';
 const DEPART = ['index.html', 'manifest.webmanifest', 'favicon.svg'];
 
 self.addEventListener('install', event => {

@@ -22,7 +22,22 @@ try {
 } catch {}
 if (!['leger', 'rapide', 'malin'].includes(state.size)) state.size = 'rapide';
 if (!state.chats.some(c => c.id === state.currentId)) state.currentId = null;
-function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch {} }
+// Prévient une seule fois si le navigateur refuse d'enregistrer (navigation privée, mémoire pleine).
+function alerteSauvegarde(ok) {
+  try {
+    var id = 'jack-alerte-sauvegarde', b = document.getElementById(id);
+    if (ok) { if (b) b.remove(); return; }
+    if (b || window.__jackAlerteFermee || !document.body) return;
+    b = document.createElement('div'); b.id = id; b.setAttribute('role', 'alert');
+    b.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483646;width:max-content;max-width:min(560px,calc(100% - 24px));background:#2a1416;color:#fff;border:1px solid #e5484d;border-radius:10px;padding:12px 44px 12px 14px;font:500 14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+    b.textContent = 'Ta progression n’a pas pu être enregistrée : ce navigateur refuse la sauvegarde (navigation privée ou mémoire pleine). Tu peux continuer, mais elle sera perdue en fermant la page.';
+    var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '×';
+    x.style.cssText = 'position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;border-radius:6px;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer';
+    x.onclick = function () { window.__jackAlerteFermee = true; b.remove(); };
+    b.appendChild(x); document.body.appendChild(b);
+  } catch (e) { /* rien de plus à faire */ }
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); alerteSauvegarde(true); } catch { alerteSauvegarde(false); } }
 const currentChat = () => state.chats.find(c => c.id === state.currentId) || null;
 
 // ---------- Mise en forme des réponses (Markdown simple et sûr) ----------

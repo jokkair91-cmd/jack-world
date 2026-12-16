@@ -1,7 +1,8 @@
 // Jack Finance — importer un relevé bancaire (.csv téléchargé depuis l'espace client de sa banque).
 // Tout se passe dans le navigateur : le fichier n'est envoyé nulle part.
 // Formats acceptés : séparateur « ; », « , » ou tabulation ; dates JJ/MM/AAAA, JJ-MM-AAAA, JJ/MM/AA ou AAAA-MM-JJ ;
-// une colonne « Montant », ou deux colonnes « Débit » et « Crédit ». Les doublons déjà présents sont ignorés.
+// une colonne « Montant », ou deux colonnes « Débit » et « Crédit ». Les opérations déjà importées ne sont pas ajoutées deux fois,
+// mais deux vrais achats identiques dans le même relevé sont bien gardés tous les deux.
 (() => {
   'use strict';
 
@@ -46,16 +47,21 @@
     cases.push(cur.trim());
     return cases;
   }
+  // Renvoie AAAA-MM-JJ, ou null si la date n'existe pas (31/02, mois 13…).
+  function dateValide(a, mo, j) {
+    a = Number(a); mo = Number(mo); j = Number(j);
+    if (!a || mo < 1 || mo > 12 || j < 1) return null;
+    const d = new Date(Date.UTC(a, mo - 1, j));
+    if (d.getUTCFullYear() !== a || d.getUTCMonth() !== mo - 1 || d.getUTCDate() !== j) return null;
+    return `${a}-${pad(mo)}-${pad(j)}`;
+  }
   function lireDate(t) {
     t = String(t || '').trim();
     let m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-    m = t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);
+    if (m) return dateValide(m[1], m[2], m[3]);
+    m = t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/);
     if (!m) return null;
-    const a = m[3].length === 2 ? '20' + m[3] : m[3];
-    const j = Number(m[1]), mo = Number(m[2]);
-    if (mo < 1 || mo > 12 || j < 1 || j > 31) return null;
-    return `${a}-${pad(mo)}-${pad(j)}`;
+    return dateValide(m[3].length === 2 ? '20' + m[3] : m[3], m[2], m[1]);
   }
   function lireNombre(t) {
     t = String(t || '').replace(/\s| |€|EUR/gi, '');
@@ -111,13 +117,19 @@
     ouvrirModale('Importer un relevé bancaire', html, fd => {
       const compteId = fd.get('compte');
       const cle = o => `${o.compteId}|${o.date}|${arrondi(o.montant)}|${norm(o.libelle)}`;
-      const deja = new Set(etat.operations.map(cle));
+      // On compte les opérations identiques au lieu de les fusionner : deux vrais achats pareils le même jour
+      // sont gardés tous les deux, et réimporter le même relevé n'ajoute rien de plus.
+      const deja = new Map();
+      for (const o of etat.operations) deja.set(cle(o), (deja.get(cle(o)) || 0) + 1);
+      const vues = new Map();
       let ajout = 0, doublons = 0;
       for (const o of res.ops) {
         const op = { id: nouvelId(), date: o.date, libelle: o.libelle, montant: o.montant, categorieId: categorieAuto(o.libelle, o.montant), compteId };
         if (!op.categorieId) continue;
-        if (deja.has(cle(op))) { doublons++; continue; }
-        deja.add(cle(op)); etat.operations.push(op); ajout++;
+        const k = cle(op), n = (vues.get(k) || 0) + 1;
+        vues.set(k, n);
+        if (n <= (deja.get(k) || 0)) { doublons++; continue; }
+        etat.operations.push(op); ajout++;
       }
       if (ajout && moisDe(dates[dates.length - 1]) <= moisCourant()) moisSel = moisDe(dates[dates.length - 1]);
       enregistrer(`${ajout} opération(s) importée(s)${doublons ? `, ${doublons} déjà présente(s)` : ''}.`);
