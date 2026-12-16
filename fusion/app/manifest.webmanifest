@@ -1,13 +1,13 @@
 {
-    "name":  "Jack Fusion",
+    "name":  "Jack Fusion avec Auguste",
     "short_name":  "Fusion",
     "description":  "Monte, mixe et retouche dans un seul atelier.",
     "lang":  "fr",
     "start_url":  "index.html",
     "scope":  "./",
     "display":  "standalone",
-    "background_color":  "#14151a",
-    "theme_color":  "#14151a",
+    "background_color":  "#0b1416",
+    "theme_color":  "#0b1416",
     "icons":  [
                   {
                       "purpose":  "any",

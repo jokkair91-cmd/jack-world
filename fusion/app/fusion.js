@@ -635,8 +635,8 @@ draw = () => {
   if (space === 'audio' && region && region.clipId === selected) {
     const a = asset(clips.find(x => x.id === region.clipId)?.asset); if (!a?.duration) return;
     const x1 = waveXAt(region.from, a), x2 = waveXAt(region.to, a);
-    ctx.save(); ctx.fillStyle = '#ff7a1a33'; ctx.fillRect(x1, 70, x2 - x1, canvas.height - 170);
-    ctx.strokeStyle = '#ff9a45'; ctx.lineWidth = 4; ctx.strokeRect(x1, 70, x2 - x1, canvas.height - 170); ctx.restore();
+    ctx.save(); ctx.fillStyle = '#1fa2b033'; ctx.fillRect(x1, 70, x2 - x1, canvas.height - 170);
+    ctx.strokeStyle = '#4cc6d2'; ctx.lineWidth = 4; ctx.strokeRect(x1, 70, x2 - x1, canvas.height - 170); ctx.restore();
   }
 };
 
@@ -716,7 +716,7 @@ paintPhoto = () => {
     const source = asset(l.asset); if (l.hidden || !source?.el) return;
     const lw = W * l.scale / 100, lh = lw * source.height / source.width, x = (W - lw) / 2 + W * l.x / 100, y = (H - lh) / 2 + H * l.y / 100;
     ctx.save(); ctx.globalAlpha = l.opacity / 100; ctx.drawImage(source.el, x, y, lw, lh); ctx.restore();
-    if (!forceFullPhoto && photoTool === 'select' && selectedLayer === i) { ctx.save(); ctx.strokeStyle = '#ff9a45'; ctx.lineWidth = Math.max(2, W / 500); ctx.setLineDash([W / 120, W / 160]); ctx.strokeRect(x, y, lw, lh); ctx.restore(); }
+    if (!forceFullPhoto && photoTool === 'select' && selectedLayer === i) { ctx.save(); ctx.strokeStyle = '#4cc6d2'; ctx.lineWidth = Math.max(2, W / 500); ctx.setLineDash([W / 120, W / 160]); ctx.strokeRect(x, y, lw, lh); ctx.restore(); }
   });
   if (s.caption && s.captionVisible) { ctx.save(); ctx.font = `bold ${Math.round(W * .045)}px Segoe UI`; ctx.textAlign = 'center'; ctx.fillStyle = 'white'; ctx.strokeStyle = '#000b'; ctx.lineWidth = W * .003; ctx.strokeText(s.caption, W / 2, H * .88, W * .9); ctx.fillText(s.caption, W / 2, H * .88, W * .9); ctx.restore(); }
 };

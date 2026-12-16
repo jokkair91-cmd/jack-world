@@ -1,117 +1,180 @@
 <!doctype html>
-<html class="site-fusion" lang="fr">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=0.8"><script>/*jack-mobile*/(function(){var BIG=0,m=document.querySelector('meta[name=viewport]');if(!m)return;var z=0.8,c=m.content.indexOf('viewport-fit')>-1?',viewport-fit=cover':'';function land(){return window.matchMedia?matchMedia('(orientation: landscape)').matches:innerWidth>innerHeight}function f(){var a=screen.width,b=screen.height,p=Math.min(a,b),g=Math.max(a,b);if(p>=700)return;var L=land(),o=L?g:p,w=Math.round(o/z);if(BIG&&L)w=Math.max(w,1180);m.setAttribute('content','width='+w+',initial-scale='+(o/w).toFixed(3)+c);if(BIG)tip(!L)}function tip(show){var d=document.getElementById('jack-tourne');if(!show){if(d)d.remove();return}if(d||sessionStorage.getItem('jackTourneVu'))return;var go=function(){if(document.getElementById('jack-tourne')||!document.body)return;d=document.createElement('div');d.id='jack-tourne';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,9,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';d.innerHTML='<div style="font-size:64px;line-height:1">&#128241;&#8635;</div><div>Tourne ton t\u00e9l\u00e9phone<br>en mode horizontal</div><div style="font-weight:400;font-size:14px;opacity:.75">Cette appli a besoin de place : en horizontal, tu vois tout l\u2019\u00e9cran.</div><button style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid #555;background:#1b1b22;color:#fff;font-size:15px">Continuer quand m\u00eame</button>';d.querySelector('button').onclick=function(){sessionStorage.setItem('jackTourneVu','1');d.remove()};document.body.appendChild(d)};document.body?go():document.addEventListener('DOMContentLoaded',go)}f();addEventListener('orientationchange',function(){setTimeout(f,250)});if(window.matchMedia)matchMedia('(orientation: landscape)').addEventListener('change',function(){setTimeout(f,250)})})();</script>
-<meta name="theme-color" content="#0d0f13">
-<meta name="description" content="Jack Fusion : monte tes vidéos, mixe ton son et retouche tes photos dans un seul atelier, directement dans le navigateur. Sous-titres, export vidéo, WAV et PNG. Version bêta.">
-<title>Jack Fusion — Vidéo, son et photo dans un seul atelier</title>
+<meta name="viewport" content="width=device-width,initial-scale=0.8">
+<script>/*jack-mobile*/(function(){var BIG=0,m=document.querySelector('meta[name=viewport]');if(!m)return;var z=0.8,c=m.content.indexOf('viewport-fit')>-1?',viewport-fit=cover':'';function land(){return window.matchMedia?matchMedia('(orientation: landscape)').matches:innerWidth>innerHeight}function f(){var a=screen.width,b=screen.height,p=Math.min(a,b),g=Math.max(a,b);if(p>=700)return;var L=land(),o=L?g:p,w=Math.round(o/z);if(BIG&&L)w=Math.max(w,1180);m.setAttribute('content','width='+w+',initial-scale='+(o/w).toFixed(3)+c);if(BIG)tip(!L)}function tip(show){var d=document.getElementById('jack-tourne');if(!show){if(d)d.remove();return}if(d||sessionStorage.getItem('jackTourneVu'))return;var go=function(){if(document.getElementById('jack-tourne')||!document.body)return;d=document.createElement('div');d.id='jack-tourne';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,9,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';d.innerHTML='<div style="font-size:64px;line-height:1">&#128241;&#8635;</div><div>Tourne ton t\u00e9l\u00e9phone<br>en mode horizontal</div><div style="font-weight:400;font-size:14px;opacity:.75">Cette appli a besoin de place : en horizontal, tu vois tout l\u2019\u00e9cran.</div><button style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid #555;background:#1b1b22;color:#fff;font-size:15px">Continuer quand m\u00eame</button>';d.querySelector('button').onclick=function(){sessionStorage.setItem('jackTourneVu','1');d.remove()};document.body.appendChild(d)};document.body?go():document.addEventListener('DOMContentLoaded',go)}f();addEventListener('orientationchange',function(){setTimeout(f,250)});if(window.matchMedia)matchMedia('(orientation: landscape)').addEventListener('change',function(){setTimeout(f,250)})})();</script>
+<meta name="theme-color" content="#080c0d">
+<meta name="description" content="Jack Fusion : monte tes vidéos, mixe ton son et retouche tes photos dans une salle de montage qui s’ouvre dans ton navigateur. Avec Auguste, le canard monteur. Version bêta.">
+<title>Jack Fusion — La salle de montage d’Auguste</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="../retro.css">
+<meta property="og:title" content="Jack Fusion — La salle de montage d’Auguste">
+<meta property="og:description" content="Vidéo, son, photo et sous-titres dans un seul atelier, gratuit et sans compte.">
+<meta property="og:image" content="assets/fonds/salle.webp">
+<link rel="preload" href="assets/polices/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="salle.css">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header>
+
+<header class="barre">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Jack Fusion, accueil"><img src="fusion-logo.png" alt="" width="42" height="38"><span>JACK <b>FUSION</b></span></a>
-    <nav aria-label="Navigation principale"><a href="#atelier">L'atelier</a><a href="#comment">Comment ça marche</a><a href="#atouts">Les atouts</a><a href="#questions">Questions</a></nav>
-    <a class="cta" href="app/index.html" target="_blank" rel="noopener">Ouvrir l'atelier <span aria-hidden="true">↗</span></a>
+    <a class="marque" href="index.html" aria-label="Jack Fusion, accueil"><img src="assets/logo/complet.webp" alt="Jack Fusion, l’atelier de montage" width="186" height="62"></a>
+    <nav aria-label="Navigation principale"><a href="#bobine">Du rush au film</a><a href="#espaces">L’atelier</a><a href="#table">Les outils</a><a href="#questions">Questions</a></nav>
+    <a class="bouton petit" href="app/index.html">Ouvrir l’atelier</a>
   </div>
 </header>
 
-<main id="contenu" tabindex="-1">
-  <section class="hero" aria-labelledby="titre">
+<main id="contenu">
+  <section class="ouverture" aria-labelledby="t-ouverture">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">JACK FUSION · L'ATELIER CRÉATIF</p>
-        <h1 id="titre">Monte.<br>Mixe.<br><em>Fusionne.</em></h1>
-        <p class="lead">Vidéo, son, photo et sous-titres dans un seul projet. Importe tes médias, coupe, ajoute tes titres et tes transitions, règle le son, retouche tes photos, puis exporte ta vidéo : tout se passe dans ton navigateur.</p>
-        <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">▶ Ouvrir Jack Fusion <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#atelier">Découvrir l'atelier <span aria-hidden="true">↓</span></a></div>
-        <span class="badge">Version bêta 0.8 « Atelier »</span>
-        <p class="petit">Gratuit, sans compte. Pensé pour l'ordinateur, avec un grand écran.</p>
+      <div class="ouverture-texte">
+        <img class="titre-logo" src="assets/logo/texte.webp" alt="Jack Fusion" width="560" height="143">
+        <h1 id="t-ouverture">Ta salle de montage, ouverte toute la nuit.</h1>
+        <p class="chapo">Vidéo, son, photo et sous-titres dans un seul projet. Coupe tes rushes, pose tes titres, règle la voix, retouche tes images et exporte ton film, sans rien installer.</p>
+        <div class="actions">
+          <a class="bouton" href="app/index.html">Entrer dans la salle</a>
+          <a class="lien" href="#bobine">Voir comment on monte</a>
+        </div>
+        <p class="infos">Gratuit, sans compte. Version bêta 0.8, pensée pour l’ordinateur.</p>
       </div>
-      <div class="vitrine"><img src="fusion-logo.png" alt="Le logo Jack Fusion : un appareil photo orange et noir, un objectif bleu canard et une pellicule" width="480" height="439"></div>
+      <figure class="ouverture-auguste">
+        <img src="assets/auguste/accueil.webp" alt="Auguste, le canard monteur, te salue avec une bobine sous l’aile" width="660" height="900">
+        <figcaption><b>Auguste</b> monte des films depuis toujours. Il te fait visiter.</figcaption>
+      </figure>
     </div>
+    <div class="amorce" aria-hidden="true"></div>
   </section>
 
-  <div class="pellicule" aria-hidden="true"><div>MONTAGE <span>●</span> AUDIO <span>●</span> PHOTO <span>●</span> SOUS-TITRES <span>●</span> TITRES <span>●</span> TRANSITIONS <span>●</span> EXPORT <span>●</span> MONTAGE <span>●</span> AUDIO <span>●</span> PHOTO <span>●</span> SOUS-TITRES <span>●</span> TITRES <span>●</span> TRANSITIONS <span>●</span> EXPORT <span>●</span></div></div>
-
-  <section class="section" id="atelier" aria-labelledby="t-atelier">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">L'ATELIER</p><h2 id="t-atelier">Trois espaces,<br><em>un seul projet.</em></h2><p>On passe du montage au son et à la photo par trois onglets, sans changer de logiciel.</p></div>
-      <div class="espaces">
-        <article class="espace"><span class="ic" aria-hidden="true">🎬</span><h3>Montage</h3><p>La timeline, avec pistes vidéo, images et titres, et audio.</p>
-          <ul><li>Couper, déplacer, recadrer les clips</li><li>Titres, fondus et fondus enchaînés</li><li>Formats 16:9, 9:16 (vertical) et 1:1</li><li>Position, taille, rotation, couleur par clip</li></ul></article>
-        <article class="espace"><span class="ic" aria-hidden="true">🎚️</span><h3>Audio</h3><p>Un vrai mixeur pour que la voix et la musique sonnent bien.</p>
-          <ul><li>Vumètres, solo et muet par piste</li><li>Égaliseur avec préréglages (Voix claire, Radio…)</li><li>Normaliser, détacher le son d'une vidéo</li><li>Repérer les silences, export WAV</li></ul></article>
-        <article class="espace"><span class="ic" aria-hidden="true">📷</span><h3>Photo</h3><p>Retouche tes images avant de les mettre dans ta vidéo.</p>
-          <ul><li>Exposition, contraste, ombres, température</li><li>Recadrage 16:9, 9:16, 1:1, 4:3</li><li>Texte et calques superposés</li><li>Export PNG en pleine définition</li></ul></article>
-      </div>
-      <div class="timeline" aria-hidden="true">
-        <div class="piste"><span>Vidéo</span><div class="clips v"><i style="left:2%;width:30%"></i><i style="left:33%;width:26%"></i><i style="left:62%;width:34%"></i><span class="tete"></span></div></div>
-        <div class="piste"><span>Titres</span><div class="clips t"><i style="left:6%;width:16%"></i><i style="left:66%;width:20%"></i></div></div>
-        <div class="piste"><span>Musique</span><div class="clips a"><i style="left:2%;width:94%"></i></div></div>
-      </div>
+  <section id="bobine" class="bobine" aria-labelledby="t-bobine">
+    <div class="wrap entete">
+      <h2 id="t-bobine">Du rush au film, en quatre images.</h2>
+      <p>Chaque projet suit le même chemin qu’en salle de montage : on regarde, on coupe, on règle, on sort la copie.</p>
     </div>
-  </section>
-
-  <section class="section" id="comment" aria-labelledby="t-comment">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">COMMENT ÇA MARCHE</p><h2 id="t-comment">De tes rushes<br><em>à ta vidéo.</em></h2></div>
-      <ol class="etapes">
-        <li><h3>Importe</h3><p>Ajoute tes vidéos, sons et photos. Range-les dans des collections : Rushes, Sélection, Musique.</p></li>
-        <li><h3>Monte</h3><p>Glisse-les sur la timeline, coupe avec la lame, ajoute titres et transitions.</p></li>
-        <li><h3>Règle</h3><p>Équilibre le son dans le mixeur, retouche les couleurs, ajoute les sous-titres.</p></li>
-        <li><h3>Exporte</h3><p>Ta vidéo en WebM ou MP4, en HD ou Full HD. Ou seulement le son en WAV.</p></li>
+    <div class="pellicule" tabindex="0" aria-label="Les quatre étapes, à faire défiler">
+      <ol>
+        <li class="image">
+          <span class="tc">00:00:00:00</span>
+          <img src="assets/auguste/visionne.webp" alt="" loading="lazy" width="603" height="900">
+          <h3>Importe</h3>
+          <p>Ajoute tes vidéos, tes sons et tes photos. Range-les dans tes collections : Rushes, Sélection, Musique.</p>
+        </li>
+        <li class="image">
+          <span class="tc">00:00:12:08</span>
+          <img src="assets/auguste/coupe.webp" alt="" loading="lazy" width="632" height="900">
+          <h3>Monte</h3>
+          <p>Glisse-les sur la timeline, coupe avec la lame, ajoute tes titres et tes fondus enchaînés.</p>
+        </li>
+        <li class="image">
+          <span class="tc">00:00:31:16</span>
+          <img src="assets/auguste/son.webp" alt="" loading="lazy" width="682" height="900">
+          <h3>Règle</h3>
+          <p>Équilibre la voix et la musique au mixeur, retouche les couleurs, écris tes sous-titres.</p>
+        </li>
+        <li class="image">
+          <span class="tc">00:00:48:00</span>
+          <img src="assets/auguste/bravo.webp" alt="" loading="lazy" width="743" height="900">
+          <h3>Exporte</h3>
+          <p>Sors ta vidéo en MP4 ou WebM, en HD ou Full HD. Ou seulement le son, en WAV.</p>
+        </li>
       </ol>
     </div>
   </section>
 
-  <section class="section" id="atouts" aria-labelledby="t-atouts">
+  <section id="espaces" class="espaces" aria-labelledby="t-espaces">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">LES ATOUTS</p><h2 id="t-atouts">Ce qui change<br><em>tout.</em></h2></div>
-      <div class="atouts">
-        <article class="atout"><h3>💬 Sous-titres</h3><p>Importe ou écris tes sous-titres (SRT), corrige textes et horaires, et incruste-les dans la vidéo.</p></article>
-        <article class="atout"><h3>🎙️ Transcription</h3><p>Whisper écrit ce qui est dit dans un clip (3 minutes par lancement). Le son est traité sur ton ordinateur, pas envoyé à un service.</p></article>
-        <article class="atout"><h3>🔒 Tes fichiers restent chez toi</h3><p>Tes médias ne quittent pas ton ordinateur. Le projet se sauvegarde dans un fichier .jackfusion.</p></article>
-        <article class="atout"><h3>🛟 Récupération</h3><p>Toutes les trois secondes, le projet est gardé dans le navigateur. Après une fermeture, « Récupérer » le recharge.</p></article>
-        <article class="atout"><h3>🔗 Image et son liés</h3><p>Détache le son d'une vidéo, lie-le à l'image : ils bougent, se coupent et se retirent ensemble.</p></article>
-        <article class="atout"><h3>⌨️ Raccourcis</h3><p>Espace pour lire, S pour couper, Ctrl+Z pour annuler, flèches pour avancer image par image.</p></article>
+      <div class="entete">
+        <h2 id="t-espaces">Trois postes, un seul projet.</h2>
+        <p>Tu passes du montage au son et à la photo par trois onglets, sans changer de logiciel.</p>
       </div>
-      <p class="note">Jack Fusion est en version bêta : une base qui marche, pas encore un logiciel de montage professionnel. Teste tes vrais fichiers avant un projet important, et garde toujours tes médias d'origine.</p>
+      <div class="poste">
+        <div class="onglets" role="tablist" aria-label="Les trois espaces de l’atelier">
+          <button role="tab" id="o-montage" aria-controls="p-montage" aria-selected="true"><img src="assets/icones/montage.webp" alt="" width="64" height="64">Montage</button>
+          <button role="tab" id="o-audio" aria-controls="p-audio" aria-selected="false" tabindex="-1"><img src="assets/icones/audio.webp" alt="" width="64" height="64">Audio</button>
+          <button role="tab" id="o-photo" aria-controls="p-photo" aria-selected="false" tabindex="-1"><img src="assets/icones/photo.webp" alt="" width="64" height="64">Photo</button>
+        </div>
+        <div class="moniteur">
+          <div role="tabpanel" id="p-montage" aria-labelledby="o-montage" class="panneau">
+            <img src="assets/captures/montage.webp" alt="L’espace Montage de Jack Fusion : médiathèque, moniteur et timeline" loading="lazy" width="1600" height="900">
+            <ul><li>La timeline avec pistes vidéo, titres et voix</li><li>Couper, déplacer, recadrer les clips</li><li>Titres, fondus et fondus enchaînés</li><li>Formats 16:9, 9:16 vertical et 1:1</li></ul>
+          </div>
+          <div role="tabpanel" id="p-audio" aria-labelledby="o-audio" class="panneau" hidden>
+            <img src="assets/captures/audio.webp" alt="L’espace Audio de Jack Fusion : mixeur et égaliseur" loading="lazy" width="1600" height="900">
+            <ul><li>Vumètres, solo et muet par piste</li><li>Égaliseur avec préréglages : Voix claire, Radio…</li><li>Normaliser, détacher le son d’une vidéo</li><li>Repérer les silences, export WAV</li></ul>
+          </div>
+          <div role="tabpanel" id="p-photo" aria-labelledby="o-photo" class="panneau" hidden>
+            <img src="assets/captures/photo.webp" alt="L’espace Photo de Jack Fusion : retouche et calques" loading="lazy" width="1600" height="900">
+            <ul><li>Exposition, contraste, ombres, température</li><li>Recadrage 16:9, 9:16, 1:1, 4:3</li><li>Texte et calques superposés</li><li>Export PNG en pleine définition</li></ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section faq" id="questions" aria-labelledby="t-questions">
+  <section id="table" class="table" aria-labelledby="t-table">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">QUESTIONS</p><h2 id="t-questions">Tu te demandes…</h2></div>
-      <details><summary>Faut-il installer quelque chose ?</summary><p>Non. Jack Fusion s'ouvre dans le navigateur de ton ordinateur. Il a été testé dans Microsoft Edge.</p></details>
-      <details><summary>Où sont mes vidéos ?</summary><p>Elles restent sur ton ordinateur. Le fichier .jackfusion garde le montage, pas les médias : à la réouverture, réimporte-les pour reconnecter les clips.</p></details>
-      <details><summary>Ça marche sur téléphone ?</summary><p>L'atelier est fait pour un ordinateur : la timeline et le mixeur ont besoin de place. Sur téléphone, ce site se lit bien, mais monte plutôt sur ordinateur.</p></details>
-      <details><summary>La transcription a besoin d'Internet ?</summary><p>Oui, la première fois : le moteur Whisper se télécharge (plus de 100 Mo). Ensuite le son est traité dans ton navigateur. Relis toujours le texte : il peut contenir des erreurs.</p></details>
-      <details><summary>Quelles sont les limites ?</summary><p>L'export se fait en temps réel : garde la fenêtre ouverte et visible. Fichier exporté jusqu'à 512 Mo, export WAV jusqu'à dix minutes.</p></details>
+      <div class="entete">
+        <h2 id="t-table">Tout est posé sur la table.</h2>
+        <p>Les outils d’Auguste, rangés à portée de main.</p>
+      </div>
+      <ul class="outils">
+        <li><img src="assets/icones/montage.webp" alt="" loading="lazy" width="320" height="320"><b>Montage</b><span>La lame, la timeline et l’aimant qui cale les clips.</span></li>
+        <li><img src="assets/icones/audio.webp" alt="" loading="lazy" width="320" height="320"><b>Audio</b><span>Mixeur, vumètres et égaliseur.</span></li>
+        <li><img src="assets/icones/photo.webp" alt="" loading="lazy" width="320" height="320"><b>Photo</b><span>Réglages, recadrage et calques.</span></li>
+        <li><img src="assets/icones/soustitres.webp" alt="" loading="lazy" width="320" height="320"><b>Sous-titres</b><span>Écris ou importe un SRT, puis incruste-le.</span></li>
+        <li><img src="assets/icones/titres.webp" alt="" loading="lazy" width="320" height="320"><b>Titres</b><span>Ton générique, posé sur sa propre piste.</span></li>
+        <li><img src="assets/icones/transitions.webp" alt="" loading="lazy" width="320" height="320"><b>Transitions</b><span>Fondus et fondus enchaînés entre deux clips.</span></li>
+        <li><img src="assets/icones/mediatheque.webp" alt="" loading="lazy" width="320" height="320"><b>Médiathèque</b><span>Tes rushes rangés en collections.</span></li>
+        <li><img src="assets/icones/export.webp" alt="" loading="lazy" width="320" height="320"><b>Export</b><span>MP4, WebM, WAV ou PNG.</span></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="t-fin">
+  <section id="chutes" class="chutes" aria-labelledby="t-chutes">
     <div class="wrap">
-      <div class="fin">
-        <img src="fusion-logo.png" alt="" width="480" height="439" loading="lazy">
-        <div><h2 id="t-fin">À toi de <em>jouer.</em></h2><p>Ouvre l'atelier, glisse tes premiers médias et lance ton montage.</p>
-          <div class="actions"><a class="btn" href="app/index.html" target="_blank" rel="noopener">▶ Ouvrir Jack Fusion <span aria-hidden="true">↗</span></a></div></div>
+      <div class="entete">
+        <h2 id="t-chutes">Ce qu’on garde au mur.</h2>
+        <p>Les détails qui font gagner des heures, accrochés comme des chutes de film.</p>
+      </div>
+      <ul class="bandes">
+        <li><h3>Transcription</h3><p>Whisper écrit ce qui est dit dans un clip, trois minutes par lancement. Le son est traité sur ton ordinateur.</p></li>
+        <li><h3>Tes fichiers restent chez toi</h3><p>Tes médias ne quittent pas ton ordinateur. Le montage se garde dans un fichier .jackfusion.</p></li>
+        <li><h3>Récupération</h3><p>Toutes les trois secondes, le projet est gardé dans le navigateur. Après une fermeture, « Récupérer » le recharge.</p></li>
+        <li><h3>Image et son liés</h3><p>Détache le son d’une vidéo ou lie-le à l’image : ils bougent, se coupent et se retirent ensemble.</p></li>
+        <li><h3>Raccourcis</h3><p>Espace pour lire, S pour couper, Ctrl+Z pour annuler, les flèches pour avancer image par image.</p></li>
+      </ul>
+      <p class="avertissement">Jack Fusion est en version bêta : une base qui marche, pas encore un logiciel professionnel. Teste tes vrais fichiers avant un projet important, et garde toujours tes médias d’origine.</p>
+    </div>
+  </section>
+
+  <section id="questions" class="questions" aria-labelledby="t-questions">
+    <div class="wrap">
+      <figure class="questions-auguste"><img src="assets/auguste/reflechit.webp" alt="Auguste réfléchit, une aile sous le bec" loading="lazy" width="501" height="900"></figure>
+      <div class="bordereau">
+        <h2 id="t-questions">Tu te demandes…</h2>
+        <details><summary>Faut-il installer quelque chose ?</summary><p>Non. Jack Fusion s’ouvre dans le navigateur de ton ordinateur. Il a été testé dans Microsoft Edge.</p></details>
+        <details><summary>Où sont mes vidéos ?</summary><p>Elles restent sur ton ordinateur. Le fichier .jackfusion garde le montage, pas les médias : à la réouverture, réimporte-les pour reconnecter les clips.</p></details>
+        <details><summary>Ça marche sur téléphone ?</summary><p>L’atelier est fait pour un ordinateur : la timeline et le mixeur ont besoin de place. Sur téléphone, ce site se lit bien, mais monte plutôt sur ordinateur.</p></details>
+        <details><summary>La transcription a besoin d’Internet ?</summary><p>Oui, la première fois : le moteur Whisper se télécharge (plus de 100 Mo). Ensuite le son est traité dans ton navigateur. Relis toujours le texte : il peut contenir des erreurs.</p></details>
+        <details><summary>Quelles sont les limites ?</summary><p>L’export se fait en temps réel : garde la fenêtre ouverte et visible. Fichier exporté jusqu’à 512 Mo, export WAV jusqu’à dix minutes.</p></details>
       </div>
     </div>
+  </section>
+
+  <section class="projection" aria-labelledby="t-projection">
+    <div class="ecran">
+      <h2 id="t-projection">La salle est à toi.</h2>
+      <p>Glisse tes premiers rushes et lance ton montage. Auguste garde la lampe allumée.</p>
+      <a class="bouton" href="app/index.html">Ouvrir Jack Fusion</a>
+    </div>
+    <img class="projection-auguste" src="assets/auguste/photo.webp" alt="" loading="lazy" width="579" height="900">
   </section>
 </main>
 
-<footer><div class="wrap">
-  <span>JACK FUSION · 2026 · Une création NEW DUC</span>
-  <span>Version bêta 0.8 « Atelier »</span>
-</div></footer>
+<footer><div class="wrap"><span>Jack Fusion, 2026. Une création NEW DUC.</span><span>Version bêta 0.8 « Atelier »</span></div></footer>
+<script src="salle.js" defer></script>
 <script data-jack-world-nav src="../jack-world-nav.js" defer></script>
 <script data-jack-pub src="../jack-pub.js" defer></script>
 </body>

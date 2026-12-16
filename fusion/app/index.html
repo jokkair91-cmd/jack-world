@@ -61,7 +61,7 @@
 </defs></svg>
 
 <header class="topbar">
-  <div class="brand"><img src="assets/logo.png" alt=""><span>JACK <b>FUSION</b></span></div>
+  <div class="brand"><img class="brand-logo" src="assets/logo-complet.webp" alt="Jack Fusion, l’atelier de montage" width="135" height="45"></div>
   <div class="project">
     <input id="project-name" aria-label="Nom du projet" maxlength="80" value="Mon premier projet">
     <details class="project-menu"><summary aria-label="Menu du projet" title="Projet"><svg class="ic"><use href="#i-chevron"/></svg></summary>
@@ -106,7 +106,7 @@
       <button class="icon-btn" data-photo-action="settings" title="Réglages"><svg class="ic"><use href="#i-sliders"/></svg></button>
     </div>
     <div class="stage"><canvas id="screen" width="1920" height="1080" aria-label="Prévisualisation du montage"></canvas>
-      <div id="welcome"><div class="welcome-title" aria-hidden="true">ÉVASION</div><div class="welcome-actions"><span>Projet vide</span><button id="preview-import">Importer des médias</button></div></div>
+      <div id="welcome"><img class="welcome-auguste" src="assets/auguste-accueil.webp" alt="" aria-hidden="true"><div class="welcome-title"><b>La salle de montage est prête</b><span>Importe tes vidéos, tes sons et tes photos pour commencer.</span></div><div class="welcome-actions"><span>Projet vide</span><button id="preview-import">Importer des médias</button></div></div>
       <div id="crop-bar" class="float-bar" hidden><label>Format <select id="crop-aspect"><option value="free">Libre</option><option value="original">Original</option><option value="1.7778">16:9</option><option value="0.5625">9:16</option><option value="1">1:1</option><option value="1.3333">4:3</option></select></label><button id="crop-reset">Toute l’image</button><button id="crop-done" class="primary"><svg class="ic"><use href="#i-check"/></svg>Valider</button></div>
       <div id="region-bar" class="float-bar" hidden><span id="region-label"></span><button id="region-listen"><svg class="ic"><use href="#i-headphones"/></svg>Écouter</button><button id="region-keep">Garder</button><button id="region-cut">Supprimer</button><button id="region-clear" class="icon-btn" aria-label="Annuler la sélection"><svg class="ic"><use href="#i-x"/></svg></button></div>
     </div>

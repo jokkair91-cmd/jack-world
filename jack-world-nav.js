@@ -20,7 +20,7 @@
     ['dj','J-DJ','j-dj/index.html','j-dj/assets/logo/embleme.webp'],
     ['radio','Jack Radio','radio/index.html','radio/scenes/logo-icone.webp'],
     ['blabla','Jack Blabla','blabla/index.html','blabla/app/images/logo/embleme.webp'],
-    ['fusion','Jack Fusion','fusion/index.html','fusion/apple-touch-icon.png'],
+    ['fusion','Jack Fusion','fusion/index.html','fusion/assets/logo/embleme.webp'],
     ['finance','Jack Finance','finance/index.html','finance/app/images/logo/embleme.webp'],
     ['bours','Jack Bours','bours/index.html','bours/app/images/logo/embleme.webp'],
     ['batiment','Jack Bâtiment','batiment/index.html','batiment/app/images/logo/embleme.webp'],
