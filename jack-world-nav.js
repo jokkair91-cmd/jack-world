@@ -7,7 +7,7 @@
   const script = document.currentScript;
   const base = new URL('.', script.src);
   const relative = decodeURIComponent(location.pathname.slice(base.pathname.length));
-  const current = relative.startsWith('newduc/') ? 'nd' : relative.startsWith('studio/') ? 'studio' : relative.startsWith('j-dj/') ? 'dj' : relative.startsWith('radio/') ? 'radio' : relative.startsWith('blabla/') ? 'blabla' : relative.startsWith('fusion/') ? 'fusion' : relative.startsWith('finance/') ? 'finance' : relative.startsWith('bours/') ? 'bours' : relative.startsWith('batiment/') ? 'batiment' : relative.startsWith('ia/') ? 'ia' : relative.startsWith('jeu/') ? 'jeu' : relative.startsWith('sport/') ? 'sport' : 'home';
+  const current = relative.startsWith('newduc/') ? 'nd' : relative.startsWith('studio/') ? 'studio' : relative.startsWith('j-dj/') ? 'dj' : relative.startsWith('radio/') ? 'radio' : relative.startsWith('blabla/') ? 'blabla' : relative.startsWith('fusion/') ? 'fusion' : relative.startsWith('finance/') ? 'finance' : relative.startsWith('bours/') ? 'bours' : relative.startsWith('desk/') ? 'desk' : relative.startsWith('batiment/') ? 'batiment' : relative.startsWith('ia/') ? 'ia' : relative.startsWith('jeu/') ? 'jeu' : relative.startsWith('sport/') ? 'sport' : 'home';
   // Pages d'appli : les sites s'ouvrent dans un nouvel onglet pour ne pas fermer l'appli
   const preserve = /^(studio\/studio\/|j-dj\/console\.html|radio\/studio\.html|blabla\/app\/|fusion\/app\/|finance\/app\/|bours\/app\/|batiment\/app\/|ia\/app\/|jeu\/app\/|jeu\/retro\/|sport\/app\/)/.test(relative);
   // Dans les applis : pas de languette, elle n'apparaît que sur les sites.
@@ -23,6 +23,7 @@
     ['fusion','Jack Fusion','fusion/index.html','fusion/assets/logo/embleme.webp'],
     ['finance','Jack Finance','finance/index.html','finance/app/images/logo/embleme.webp'],
     ['bours','Jack Bours','bours/index.html','bours/app/images/logo/embleme.webp'],
+    ['desk','Jack Desk','desk/index.html','desk/favicon.svg'],
     ['batiment','Jack Bâtiment','batiment/index.html','batiment/app/images/logo/embleme.webp'],
     ['ia','AI JACK','ia/index.html','ia/app/jack-ia.svg'],
     ['jeu','JACK JEU','jeu/index.html','jeu/favicon.svg'],
