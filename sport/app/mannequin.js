@@ -755,15 +755,15 @@ function buildGym(withPeople) {
   const box = new THREE.Box3();
   function update(now) {
     const s = now / 1000;
-    tm.userData.marks.forEach((m, i) => { m.position.z = ((i / 8 + s * 0.45) % 1) * 1.8 - 0.9; });
-    bk.userData.crank.rotation.x = -s * 5.2;
+    tm.userData.marks.forEach((m, i) => { m.position.z = 0.9 - ((i / 8 + s * 0.45) % 1) * 1.8; });
+    bk.userData.crank.rotation.x = s * 5.2;
     for (const p of people) {
       if (p.kind === 'run') {
         const ph = s * 9;
         const a = Math.sin(ph), c = Math.cos(ph);
         const q = expand({
           spine: 12, head: -8,
-          lHip: -38 * a, rHip: 38 * a, lKnee: 25 + 55 * Math.max(0, -c) + 20 * Math.max(0, a), rKnee: 25 + 55 * Math.max(0, c) + 20 * Math.max(0, -a),
+          lHip: -38 * a, rHip: 38 * a, lKnee: 18 + 72 * Math.max(0, c) + 12 * Math.max(0, a), rKnee: 18 + 72 * Math.max(0, -c) + 12 * Math.max(0, -a),
           lSh: 42 * a, rSh: -42 * a, lEl: -88, rEl: -88, shA: 8,
         });
         applyPose(p.b, q);
@@ -772,14 +772,9 @@ function buildGym(withPeople) {
         box.setFromObject(p.b.root);
         p.b.root.position.y = 0.18 - box.min.y + Math.abs(a) * 0.05;
       } else {
-        const th = -s * 5.2;
-        const k = Math.sin(th);
-        const q = expand({
-          spine: 28, head: -20, sh: -58, el: -18, shA: 10,
-          lHip: -72 + 16 * k, rHip: -72 - 16 * k, lKnee: 78 - 34 * k, rKnee: 78 + 34 * k, lAnk: 0, rAnk: 0,
-        });
+        const q = poseVelo(s * 5.2, p.b.L);
         applyPose(p.b, q);
-        p.b.root.position.set(0, 1.06, -0.27);
+        p.b.root.position.set(0, SELLE.y, SELLE.z);
       }
     }
   }
@@ -792,7 +787,7 @@ function poseCourse(ph) {
   const a = Math.sin(ph), c = Math.cos(ph);
   return { ...expand({
     spine: 12, head: -8, shA: 8, lEl: -88, rEl: -88, lSh: 42 * a, rSh: -42 * a,
-    lHip: -38 * a, rHip: 38 * a, lKnee: 25 + 55 * Math.max(0, -c) + 20 * Math.max(0, a), rKnee: 25 + 55 * Math.max(0, c) + 20 * Math.max(0, -a),
+    lHip: -38 * a, rHip: 38 * a, lKnee: 18 + 72 * Math.max(0, c) + 12 * Math.max(0, a), rKnee: 18 + 72 * Math.max(0, -c) + 12 * Math.max(0, -a),
   }), lift: TAPIS_H + Math.abs(a) * 0.05 };
 }
 function poseVelo(ph, L) {

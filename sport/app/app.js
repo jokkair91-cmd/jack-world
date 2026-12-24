@@ -1,6 +1,6 @@
 // JACK SPORT : l'appli (écrans, séances guidées, alimentation, suivi).
-import { Viewer } from './mannequin.js?v=25';
-import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=25';
+import { Viewer } from './mannequin.js?v=26';
+import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=26';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
