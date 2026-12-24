@@ -314,7 +314,7 @@
       </a>`; }).join("")}</div>
       <a class="carte bot-carte at-trader" href="#/trader"><span class="bot-carte-tete"><b>Bot Trader</b><small>112 actions, et les 11 outils enchaînés tout seul</small></span><span>Chaque soir il cherche, prépare, vérifie, achète et vend. Tu vois chaque étape.</span></a>
       <section class="carte"><h2>Les 11 outils, pour le faire toi-même</h2>${window.JB_ATELIER.carteOutils()}</section>
-      <a class="carte bot-carte at-trader" href="#/analyste"><span class="bot-carte-tete"><b>L’analyste</b><small>Pour choisir tes propres parts</small></span><span>Donne ta somme, il te montre le bon et le mauvais de chaque action, calcule tes parts et vérifie ton panier.</span></a>
+      <a class="carte bot-carte at-trader" href="#/analyste"><span class="bot-carte-tete"><b>L’analyste</b><small>Le bulletin de chaque fin de semaine</small></span><span>Feu vert, orange ou rouge pour 112 actions, le bon et le mauvais de chacune, et le nombre de parts pour ta somme.</span></a>
       <a class="carte bot-carte at-trader" href="#/labo"><span class="bot-carte-tete"><b>Le labo</b><small>Fabrique ton propre bot</small></span><span>Choisis les marchés, change les règles et regarde tout de suite ce que ça donne. Tu peux garder tes bots et les mettre à l’essai.</span></a>
       <section class="carte"><h2>Comment lire ces chiffres</h2>
         <p>« Garder », c’est tout acheter le premier jour et ne plus rien faire. C’est l’adversaire à battre : si un bot rapporte moins, il n’a d’intérêt que s’il chute beaucoup moins fort et que ça compte pour toi.</p>

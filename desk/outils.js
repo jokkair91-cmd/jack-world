@@ -296,7 +296,7 @@
   function ajoute(m, p) { A.alertes = A.alertes.filter(a => !(a.k === m.k && a.prix === p)); A.alertes.unshift({ k: m.k, prix: p, sens: p >= m.px ? 1 : -1, t: Date.now() }); A.alertes.length = Math.min(A.alertes.length, 30); garde(); }
 
   window.JB_ATELIER = {
-    carteOutils, async donnees() { await Promise.all([M.length ? 0 : charge(), ...["infos", "resultats", "elus"].map(n => lit(n).catch(() => 0))]); return { D, M, parCle }; }, quitte() { page = null; tour++; }, 
+    carteOutils, async donnees() { await Promise.all([M.length ? 0 : charge(), ...["infos", "resultats", "elus", "bulletin"].map(n => lit(n).catch(() => 0))]); return { D, M, parCle }; }, quitte() { page = null; tour++; }, 
     async vue(vue, o, quoi, s) {
       outils = o; vueA = vue; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); page = quoi === "trader" ? "trader" : PAGES[s] ? s : ""; ecoute(vue);
       if (!page) return dessineTous(vue); const titre = page === "trader" ? "Bot Trader" : T11.find(t => t[0] === page)[1];

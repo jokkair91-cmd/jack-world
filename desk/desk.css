@@ -160,3 +160,7 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 700; } h1 { font-size: 1.7r
 .an-panier input { width: 84px; padding: 7px 9px; border-radius: 9px; border: 1px solid var(--bord); background: var(--carte2); text-align: right; }
 @media (max-width: 760px) { .nav a { font-size: .74rem; } }
 @media (max-width: 600px) { .an-liste:not(.tri-chute) :is(th, td):nth-child(4), .an-liste.tri-chute :is(th, td):nth-child(3) { display: none; } }
+.an-feu { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font: 700 .85rem/1.2 var(--titre); white-space: nowrap; background: var(--carte2); color: var(--texte); vertical-align: middle; } .an-feu::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #f5a742; } .an-feu.vert { background: var(--vert-fond); } .an-feu.vert::before { background: var(--vert); } .an-feu.rouge { background: var(--rouge-fond); } .an-feu.rouge::before { background: var(--rouge); }
+.an-verdict { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .an-verdict p { margin: 0; flex: 1 1 280px; }
+.an-miennes { list-style: none; margin: 0; padding: 0; } .an-miennes li { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--bord); } .an-miennes a { font-weight: 700; } .an-miennes small { flex: 1; color: var(--doux); }
+.an-verts a { font-weight: 700; } .an-verts th { white-space: normal; vertical-align: bottom; }
