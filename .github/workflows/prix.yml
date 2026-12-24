@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/scripts/prix.py", ".github/workflows/prix.yml"]
+    paths: [".github/scripts/prix.py", ".github/scripts/infos.py", ".github/workflows/prix.yml"]
 permissions:
   contents: write
 concurrency: prix
@@ -23,6 +23,9 @@ jobs:
         id: prix
         continue-on-error: true
         run: python3 .github/scripts/prix.py /tmp/prix
+      - name: Récupérer les titres de presse
+        continue-on-error: true
+        run: python3 .github/scripts/infos.py /tmp/prix
       - name: Publier sur la branche prix
         run: |
           cd /tmp/prix && ls *.json
