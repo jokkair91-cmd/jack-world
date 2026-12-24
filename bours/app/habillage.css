@@ -175,3 +175,6 @@ h1, h2, .vitrine h1, .vitrine h2 { font-weight: 700; }
 @media (max-width: 560px) { .bot-cryptos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bot-cryptos button { grid-template-columns: 1fr; padding: 11px 12px; } .bot-cryptos .tag-statut { justify-self: start; } }
 @media (max-width: 560px) { .bot-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .bot-table + .btn, .table-defil + .btn { margin-top: 12px; }
+/* 8 entrées dans le menu : sur écran moyen, le texte seul */
+@media (min-width: 901px) and (max-width: 1320px) { .nav-ico { display: none; } .nav a { padding: 8px 10px; font-size: .95rem; } }
+@media (min-width: 901px) and (max-width: 1040px) { .nav a { padding: 8px 6px; font-size: .86rem; } .entete { gap: 8px; padding: 6px 12px; } }
