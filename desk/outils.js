@@ -1,4 +1,4 @@
-/* Jack Bours : les 11 outils du trader et le Bot Trader qui les enchaîne. Vrais prix, argent fictif, aucun ordre réel.
+/* Jack Desk : les 11 outils du trader et le Bot Trader qui les enchaîne. Vrais prix, argent fictif, aucun ordre réel.
    Tout est calculé ici à partir des prix de clôture ; la presse, les résultats et les élus viennent du robot du soir (branche « prix »). */
 (function () {
   const J = 864e5, F = 0.0025, CLE = "jackbours-atelier-v1", K = window.JB_BOT, { nb, pc, cl, jourLong, propre, toile } = K.k;
@@ -121,7 +121,7 @@
 
   /* ---------- morceaux de page ---------- */
   const T11 = [["chercheur", "Le chercheur", "Il fouille tous les marchés et sort ceux où il se passe quelque chose."], ["presse", "La presse", "Ce que disent les journaux français sur ton marché."], ["entrer", "Quand entrer", "Attendre, y aller, ou laisser tomber parce que c’est trop tard."], ["sortir", "Quand sortir", "Où couper si ça baisse, où prendre le gain si ça monte."], ["rejouer", "Rejouer 10 000 fois", "Tes chances d’atteindre l’objectif avant la vente de secours."], ["budget", "Combien mettre", "Le nombre de parts pour ne pas perdre plus que prévu."], ["risque", "Le gardien", "Il vérifie 8 règles, puis il valide ou il bloque."], ["ordre", "Acheter et suivre", "Tu achètes avec de l’argent fictif, l’appli surveille et vend."], ["alertes", "Les alertes", "Un prix à surveiller ? L’appli te le dit quand il est touché."], ["resultats", "Les résultats", "L’entreprise vend-elle plus ? Gagne-t-elle plus ?"], ["elus", "Les élus américains", "Ce que les députés américains achètent et vendent en bourse."]];
-  const onglets = K.k.onglets, lien = s => "#/bot/outils/" + s;
+  const onglets = K.k.onglets, lien = s => "#/outils/" + s;
   const segm = (nom, champ, L) => `<div class="segm" role="group" aria-label="${nom}">${L.map(([v, t]) => `<button type="button" data-regle="${champ}" data-v="${v}" class="${String(A[champ]) === String(v) ? "on" : ""}" aria-pressed="${String(A[champ]) === String(v)}">${t}</button>`).join("")}</div>`;
   function choixMarche(filtre) {
     const G = {}; for (const m of M) if (!filtre || filtre(m)) (G[m.groupe] = G[m.groupe] || []).push(m); const m = parCle[A.marche];
@@ -231,13 +231,13 @@
   /* ---------- pages d'ensemble ---------- */
   function carteOutils() { return `<ol class="at-outils">${T11.map(([s, t, d], n) => `<li><a href="${lien(s)}"><i>${n + 1}</i><span><b>${t}</b><small>${d}</small></span></a></li>`).join("")}</ol>`; }
   function dessineTous(vue) {
-    vue.innerHTML = `${onglets("outils")}<h1>Les 11 outils</h1>${outils.jack("Suis-les dans l’ordre : tu trouves un marché, tu prépares ton plan, le gardien vérifie, et tu achètes avec de l’argent fictif.", "", "explique")}${carteOutils()}<p><a class="btn principal" href="${lien("chercheur")}">Commencer par le chercheur</a> <a class="btn" href="#/bot/trader">Voir le bot les faire tout seul</a></p>`;
+    vue.innerHTML = `${onglets("outils")}<h1>Les 11 outils</h1>${outils.jack("Suis-les dans l’ordre : tu trouves un marché, tu prépares ton plan, le gardien vérifie, et tu achètes avec de l’argent fictif.", "", "explique")}${carteOutils()}<p><a class="btn principal" href="${lien("chercheur")}">Commencer par le chercheur</a> <a class="btn" href="#/trader">Voir le bot les faire tout seul</a></p>`;
   }
   function dessineOutil(vue, s) {
     const n = T11.findIndex(t => t[0] === s), t = T11[n], av = T11[n - 1], ap = T11[n + 1], touchees = A.alertes.filter(a => a.ok).length;
     vue.innerHTML = `${onglets("outils")}<nav class="at-etapes" aria-label="Les 11 outils">${T11.map((x, k) => `<a href="${lien(x[0])}" ${k === n ? `class="on" aria-current="page"` : ""} title="${x[1]}" aria-label="${k + 1}, ${x[1]}${x[0] === "alertes" && touchees ? ", " + touchees + " touchées" : ""}">${k + 1}${x[0] === "alertes" && touchees ? "<em></em>" : ""}</a>`).join("")}</nav>
       <h1>${t[1]}</h1><p class="doux at-intro">${t[2]}</p>${PAGES[s]()}
-      <nav class="at-suite" aria-label="Continuer">${av ? `<a class="btn" href="${lien(av[0])}">${n}. ${av[1]}</a>` : `<span></span>`}${ap ? `<a class="btn principal" href="${lien(ap[0])}">${n + 2}. ${ap[1]}</a>` : `<a class="btn principal" href="#/bot/trader">Le Bot Trader</a>`}</nav>
+      <nav class="at-suite" aria-label="Continuer">${av ? `<a class="btn" href="${lien(av[0])}">${n}. ${av[1]}</a>` : `<span></span>`}${ap ? `<a class="btn principal" href="${lien(ap[0])}">${n + 2}. ${ap[1]}</a>` : `<a class="btn principal" href="#/trader">Le Bot Trader</a>`}</nav>
       <p class="avertissement">Argent fictif, vrais prix. Aucun outil n’est relié à un compte. Ce n’est pas un conseil en investissement.</p>`;
     vue._traces = () => vue.querySelectorAll("[data-graph]").forEach(c => graph(c, plan(parCle[A.marche]), c.dataset.graph === "plan")); vue._traces();
   }

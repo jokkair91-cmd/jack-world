@@ -168,7 +168,8 @@
   }
 
   /* ---------- navigation ---------- */
-  const NAV = [["accueil", "🏠", "Accueil"], ["apprendre", "📚", "Apprendre"], ["cartes", "🃏", "Réviser"], ["simulateur", "📈", "Simulateur"], ["bot", "🤖", "Les bots"], ["jackworld", "🌍", "Jack World"], ["glossaire", "🔎", "Glossaire"], ["reglages", "⚙️", "Réglages"]];
+  const DESK = (location.pathname.includes("/bours/app/") ? "../../desk/index.html" : "https://jokkair91-cmd.github.io/jack-world/desk/index.html");
+  const NAV = [["accueil", "🏠", "Accueil"], ["apprendre", "📚", "Apprendre"], ["cartes", "🃏", "Réviser"], ["simulateur", "📈", "Simulateur"], ["jackworld", "🌍", "Jack World"], ["glossaire", "🔎", "Glossaire"], ["reglages", "⚙️", "Réglages"]];
   function majNav(v) {
     const h = location.hash;
     const actif = ["lecon", "quiz", "test"].includes(v) ? (/\/jw(\/|$)/.test(h) ? "jackworld" : "apprendre") : v;
@@ -178,13 +179,13 @@
     arreterAuto(); taire();
     const h = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
     const v = h[0] || "accueil";
+    if (v === "bot") return location.replace(DESK + "#/" + h.slice(1).join("/")); // les bots sont dans Jack Desk
     majNav(v);
     { const ind = S.m.indice, a = ind[ind.length - 1].c, b = (ind[ind.length - 2] || ind[ind.length - 1]).c;
       document.body.dataset.marche = a >= b ? "hausse" : "baisse"; } // Léon vert ou rouge selon le marché
     const vue = $("#vue");
     vue.className = "vue vue-" + v;
-    { const e = v === "bot" ? "bot" : ""; if ((document.body.dataset.espace || "") !== e) { document.body.dataset.espace = e; const c = $("meta[name=theme-color]"); if (c) { c.dataset.base = c.dataset.base || c.content; c.content = e ? "#07141f" : c.dataset.base; } } } // l'espace des bots a sa couleur
-    ({ accueil: vueAccueil, apprendre: vueApprendre, lecon: () => vueLecon(h[1], h[2]), quiz: () => vueQuiz("lecon", h[1], h[2]), test: () => vueQuiz("test", h[1]), cartes: vueCartes, glossaire: vueGlossaire, simulateur: vueSimulateur, bot: v => window.JB_VUE_BOT(v, { jack, ecrire }, h[1], h[2]), jackworld: vueJackWorld, reglages: vueReglages }[v] || vueAccueil)(vue);
+    ({ accueil: vueAccueil, apprendre: vueApprendre, lecon: () => vueLecon(h[1], h[2]), quiz: () => vueQuiz("lecon", h[1], h[2]), test: () => vueQuiz("test", h[1]), cartes: vueCartes, glossaire: vueGlossaire, simulateur: vueSimulateur, jackworld: vueJackWorld, reglages: vueReglages }[v] || vueAccueil)(vue);
     window.scrollTo(0, 0);
   }
 
@@ -235,10 +236,9 @@
           <a class="btn ${dues ? "principal" : ""} large" href="#/cartes">${dues ? "Réviser maintenant" : "Voir les cartes"}</a>
         </section>
       </div>
-      <a class="carte jw-banniere banniere-bots" href="#/bot">
+      <a class="carte jw-banniere banniere-desk" href="${DESK}">
         <img src="images/menu/bot.webp" alt="">
-        <div><b>Les bots</b><small>Cryptos, ETF, or et actions : des bots sur de vrais marchés, avec de l'argent fictif, et 11 outils pour préparer tes propres achats.</small></div>
-      </a>
+        <div><b>Jack Desk</b><small>L'appli des bots : de vrais prix, de l'argent fictif, 11 outils et un labo pour fabriquer les tiens.</small></div></a>
       <a class="carte jw-banniere" href="#/jackworld">
         <img src="images/jack/jw.png" alt="">
         <div><b>Espace Jack World</b><small>NEW DUC, JACK22 Studio, J-DJ, Jack Radio, Jack Blabla, Jack Fusion, Jack Finance et Jack Bours en Bourse… pour de faux. Un cours, puis la pratique.</small></div>

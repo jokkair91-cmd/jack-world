@@ -1,8 +1,29 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jack Desk est dans Jack Bours</title><meta name="robots" content="noindex">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.8"><script>/*jack-mobile*/(function(){var BIG=0,m=document.querySelector('meta[name=viewport]');if(!m)return;var z=0.8,c=m.content.indexOf('viewport-fit')>-1?',viewport-fit=cover':'';function land(){return window.matchMedia?matchMedia('(orientation: landscape)').matches:innerWidth>innerHeight}function f(){var a=screen.width,b=screen.height,p=Math.min(a,b),g=Math.max(a,b);if(p>=700)return;var L=land(),o=L?g:p,w=Math.round(o/z);if(BIG&&L)w=Math.max(w,1180);m.setAttribute('content','width='+w+',initial-scale='+(o/w).toFixed(3)+c);if(BIG)tip(!L)}function tip(show){var d=document.getElementById('jack-tourne');if(!show){if(d)d.remove();return}if(d||sessionStorage.getItem('jackTourneVu'))return;var go=function(){if(document.getElementById('jack-tourne')||!document.body)return;d=document.createElement('div');d.id='jack-tourne';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,9,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';d.innerHTML='<div style="font-size:64px;line-height:1">&#128241;&#8635;</div><div>Tourne ton t\u00e9l\u00e9phone<br>en mode horizontal</div><div style="font-weight:400;font-size:14px;opacity:.75">Cette appli a besoin de place : en horizontal, tu vois tout l\u2019\u00e9cran.</div><button style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid #555;background:#1b1b22;color:#fff;font-size:15px">Continuer quand m\u00eame</button>';d.querySelector('button').onclick=function(){sessionStorage.setItem('jackTourneVu','1');d.remove()};document.body.appendChild(d)};document.body?go():document.addEventListener('DOMContentLoaded',go)}f();addEventListener('orientationchange',function(){setTimeout(f,250)});if(window.matchMedia)matchMedia('(orientation: landscape)').addEventListener('change',function(){setTimeout(f,250)})})();</script>
+<title>Jack Desk</title>
+<meta name="description" content="Des bots de trading en argent fictif, 11 outils et un labo pour fabriquer les tiens. Vrais prix, aucun ordre réel.">
+<meta name="theme-color" content="#07141f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta http-equiv="refresh" content="0;url=../bours/app/index.html#/bot">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#06110d;color:#ecf5f0;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:20px}a{color:#f5c542}</style>
-</head><body><p>Jack Desk est maintenant dans Jack Bours.<br><a href="../bours/app/index.html#/bot">Ouvrir le bot</a></p>
-<script>location.replace('../bours/app/index.html#/bot')</script></body></html>
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("jackdesk-theme")||"dark"}catch(e){}</script>
+<link rel="stylesheet" href="desk.css">
+<script src="../jack-appli.js" defer></script>
+</head>
+<body>
+<header class="entete">
+  <a href="#/" class="logo-lien"><img src="favicon.svg" alt="" width="40" height="40">JACK DESK</a>
+  <nav class="nav" id="nav" aria-label="Navigation principale"><a href="#/" data-v="bots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9M20 5h-5M20 5v5"/></svg><span>Les bots</span></a><a href="#/trader" data-v="trader"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1"/></svg><span>Bot Trader</span></a><a href="#/outils" data-v="outils"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg><span>11 outils</span></a><a href="#/labo" data-v="labo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg><span>Le labo</span></a></nav>
+  <button type="button" class="theme" id="theme" aria-label="Changer entre clair et sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16A8 8 0 0 0 12 4z" fill="currentColor"/></svg></button>
+</header>
+<main id="vue" class="vue vue-bot"></main>
+<footer class="pied"><a href="../bours/app/index.html">Apprendre la Bourse avec Jack Bours</a><a href="../index.html">Jackworld</a></footer>
+<script src="bot.js"></script>
+<script src="outils.js"></script>
+<script src="labo.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

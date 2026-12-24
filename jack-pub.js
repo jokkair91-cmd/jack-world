@@ -24,6 +24,7 @@
     ['fusion', 'JACK FUSION', 'Monte. Mixe. Fusionne.', 'fusion/index.html', 'fusion/apple-touch-icon.png'],
     ['finance', 'JACK FINANCE', 'Ton argent, enfin clair.', 'finance/index.html', 'finance/favicon.svg'],
     ['bours', 'JACK BOURS', 'Apprends la Bourse sans risquer un centime.', 'bours/index.html', 'bours/app/images/icone.svg'],
+    ['desk', 'JACK DESK', 'Des bots de trading en argent fictif.', 'desk/index.html', 'desk/favicon.svg'],
     ['batiment', 'JACK BÂTIMENT', 'Grimpe l\'échelle du chantier.', 'batiment/index.html', 'batiment/app/images/castor.svg'],
     ['ia', 'AI JACK', 'Une IA pour discuter, coder et écrire.', 'ia/index.html', 'ia/app/jack-ia.svg'],
     ['jeu', 'JACK JEU', 'Une aventure en 3D à Vinylia.', 'jeu/index.html', 'jeu/favicon.svg'],

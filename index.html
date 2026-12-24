@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=0.8"><script>/*jack-mobile*/(function(){var BIG=0,m=document.querySelector('meta[name=viewport]');if(!m)return;var z=0.8,c=m.content.indexOf('viewport-fit')>-1?',viewport-fit=cover':'';function land(){return window.matchMedia?matchMedia('(orientation: landscape)').matches:innerWidth>innerHeight}function f(){var a=screen.width,b=screen.height,p=Math.min(a,b),g=Math.max(a,b);if(p>=700)return;var L=land(),o=L?g:p,w=Math.round(o/z);if(BIG&&L)w=Math.max(w,1180);m.setAttribute('content','width='+w+',initial-scale='+(o/w).toFixed(3)+c);if(BIG)tip(!L)}function tip(show){var d=document.getElementById('jack-tourne');if(!show){if(d)d.remove();return}if(d||sessionStorage.getItem('jackTourneVu'))return;var go=function(){if(document.getElementById('jack-tourne')||!document.body)return;d=document.createElement('div');d.id='jack-tourne';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,9,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';d.innerHTML='<div style="font-size:64px;line-height:1">&#128241;&#8635;</div><div>Tourne ton t\u00e9l\u00e9phone<br>en mode horizontal</div><div style="font-weight:400;font-size:14px;opacity:.75">Cette appli a besoin de place : en horizontal, tu vois tout l\u2019\u00e9cran.</div><button style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid #555;background:#1b1b22;color:#fff;font-size:15px">Continuer quand m\u00eame</button>';d.querySelector('button').onclick=function(){sessionStorage.setItem('jackTourneVu','1');d.remove()};document.body.appendChild(d)};document.body?go():document.addEventListener('DOMContentLoaded',go)}f();addEventListener('orientationchange',function(){setTimeout(f,250)});if(window.matchMedia)matchMedia('(orientation: landscape)').addEventListener('change',function(){setTimeout(f,250)})})();</script>
 <meta name="theme-color" content="#0b0a0d">
-<meta name="description" content="Jack World : musique, langues, chantier, Bourse, sport, budget, vidéo, jeu et manga. Douze univers gratuits, dans ton navigateur, sans compte.">
+<meta name="description" content="Jack World : musique, langues, chantier, Bourse, sport, budget, vidéo, jeu et manga. Treize univers gratuits, dans ton navigateur, sans compte.">
 <title>Jack World</title>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -66,6 +66,10 @@ h2{font-size:30px}
 .pixel .perso{image-rendering:pixelated}
 .sport .image{background:radial-gradient(circle at 50% 62%,#7cff00 0 36%,#0d2a52 36.5%)}
 .sport .perso{right:50%;translate:50% 0;height:94%}
+.desk .image{background:linear-gradient(160deg,#134a73,#071726)}
+.courbe{position:absolute;inset:14% 0;width:100%;height:72%}
+.courbe path{fill:none;stroke:#8fd3ff;stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.courbe .s{stroke-width:2;stroke-dasharray:6 5;opacity:.6}
 .texte{flex:1;display:flex;flex-direction:column;padding:18px 18px 16px}
 h3{font-size:21px}
 .ouvre{text-decoration:none}
@@ -176,7 +180,7 @@ footer{border-top:1px solid var(--trait);padding:24px 0 36px;color:var(--doux);f
     </section>
     <section class="famille" id="apprendre" aria-labelledby="t-apprendre">
       <h2 id="t-apprendre">Apprendre</h2>
-      <div class="cartes n3">
+      <div class="cartes n4">
       <article class="carte " id="blabla">
         <div class="image" style="background-image:url(accueil/f-blabla.webp)" aria-hidden="true"><img class="logo" src="blabla/app/images/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/jack.webp" alt="" loading="lazy"></div>
         <div class="texte">
@@ -197,8 +201,16 @@ footer{border-top:1px solid var(--trait);padding:24px 0 36px;color:var(--doux);f
         <div class="image" style="background-image:url(accueil/f-bours.webp)" aria-hidden="true"><img class="logo" src="bours/app/images/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/leon.webp" alt="" loading="lazy"></div>
         <div class="texte">
           <h3><a class="ouvre" data-app="Jack Bours" href="bours/app/index.html">Jack Bours</a></h3>
-          <p>58 leçons, un simulateur, et quatre bots en argent fictif.</p>
+          <p>58 leçons de Bourse et de crypto, et 10 000 € fictifs.</p>
           <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="bours/index.html" aria-label="Le site Jack Bours">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte desk" id="desk">
+        <div class="image" aria-hidden="true"><svg class="courbe" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path class="s" d="M0 82H90V56H190V100H270V40H400"/><path d="M0 168 30 150 58 160 92 84 120 98 150 66 186 90 214 156 246 142 276 72 306 86 338 34 368 52 400 22"/></svg><img class="perso" src="desk/images/leon-explique.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Desk" href="desk/index.html">Jack Desk</a></h3>
+          <p>Des bots de trading, 11 outils et un labo, en argent fictif.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span></div>
         </div>
       </article>
       </div>

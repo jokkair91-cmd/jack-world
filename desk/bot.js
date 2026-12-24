@@ -1,4 +1,4 @@
-/* Jack Bours : les bots (ancien Jack Desk). Argent fictif, vrais prix, aucun ordre réel.
+/* Jack Desk : les bots. Argent fictif, vrais prix, aucun ordre réel.
    Deux familles de règles : « cassure » (achat au-dessus du plus haut récent, vente sous le plus bas récent)
    et « moyenne » (une décision par mois : on garde ce qui est au-dessus de sa moyenne de 200 jours).
    Une fois acheté, un bot ne touche plus à la quantité jusqu'à la vente : peu d'ordres, donc peu de frais. */
@@ -280,8 +280,8 @@
     return l.length ? `<h3 class="bot-titre">Dans la presse : ${nom}</h3><ul class="bot-presse">${l.map(a => `<li><a href="${propre(a.l)}" target="_blank" rel="noopener noreferrer">${propre(a.t)}</a><small>${propre(a.s)}, ${jourLong(a.d * 1000)}</small></li>`).join("")}</ul><p class="doux petit">Pour comprendre ce qui se passe. Le bot, lui, ne regarde que les prix.</p>` : "";
   }
 
-  const onglets = id => `<nav class="bot-onglets" aria-label="Les bots">${[["", "Tous les bots"], ...Object.keys(BOTS).map(k => [k, BOTS[k].court]), ["trader", "Bot Trader"], ["outils", "Les 11 outils"]].map(([k, t]) => `<a href="#/bot${k && "/" + k}" ${k === (id || "") ? `class="on" aria-current="page"` : ""}>${t}</a>`).join("")}</nav>`;
-  window.JB_BOT.k = { X, charge, enDirect, avant, nb, pc, cl, jourLong, propre, toile, SOURCE, onglets };
+  const onglets = id => id === "trader" || id === "outils" ? "" : `<nav class="bot-onglets" aria-label="Les bots">${[["", "Tous les bots"], ...Object.keys(BOTS).map(k => [k, BOTS[k].court])].map(([k, t]) => `<a href="#/${k}" ${k === (id || "") ? `class="on" aria-current="page"` : ""}>${t}</a>`).join("")}</nav>`;
+  window.JB_BOT.k = { toileCourbe: courbe, X, charge, enDirect, avant, nb, pc, cl, jourLong, propre, toile, SOURCE, onglets };
 
   /* ---------- page d'ensemble ---------- */
   const borne = v => Math.round(Math.min(1e7, Math.max(50, +v || 1000)));
@@ -291,8 +291,8 @@
     const mv = prets.flatMap(r => mouvements(r, Date.now() - 8 * J)).sort((a, b) => b.t - a.t), bi = prets.flatMap(bientot).sort((a, b) => (b.deja - a.deja) || a.pres - b.pres).slice(0, 6), manque = prets.filter(r => !r.E && r.x.connecte), neufs = mv.filter(m => m.neuf).length;
     return `<section class="carte"><h2>Le point du jour</h2>
       <div class="bot-jour"><div><h3>Ce qu’ils ont fait ces 7 derniers jours</h3>${neufs ? `<p class="bot-neufs">${neufs} ${neufs > 1 ? "nouveautés" : "nouveauté"} depuis ta dernière visite</p>` : ""}
-        ${mv.length ? `<ul class="bot-fil">${mv.slice(0, 8).map(m => `<li><a href="#/bot/${m.id}"><b class="${m.achat ? "hausse" : "baisse"}">${m.achat ? "Acheté" : "Vendu"}</b><span>${m.nom}<small>${m.bot}, ${jourLong(m.t)}</small></span>${m.neuf ? `<em>nouveau</em>` : ""}</a></li>`).join("")}</ul>${mv.length > 8 ? `<p class="doux petit">Et ${mv.length - 8} autres.</p>` : ""}` : `<p class="doux">Rien. Pas d’achat ni de vente, il n’y a rien à faire.</p>`}</div>
-      <div><h3>À surveiller</h3>${bi.length ? `<ul class="bot-fil">${bi.map(b => `<li><a href="#/bot/${b.id}" data-va="${b.c}"><b>${b.achat ? "Achat" : "Vente"}</b><span>${b.nom}<small>${b.fin ? `${b.deja ? "prévu" : "possible"}${b.deja ? "e" : ""}`.replace("prévue", b.achat ? "prévu" : "prévue") + ` le ${b.fin}, ${b.achat ? "au-dessus" : "au-dessous"} de ${b.seuil}` : `${b.achat ? "si le prix monte" : "si le prix baisse"} de ${pc(b.pres, 1).slice(1)}`}</small></span></a></li>`).join("")}</ul>` : `<p class="doux">Aucun marché n’est proche d’un achat ou d’une vente.</p>`}</div></div>
+        ${mv.length ? `<ul class="bot-fil">${mv.slice(0, 8).map(m => `<li><a href="#/${m.id}"><b class="${m.achat ? "hausse" : "baisse"}">${m.achat ? "Acheté" : "Vendu"}</b><span>${m.nom}<small>${m.bot}, ${jourLong(m.t)}</small></span>${m.neuf ? `<em>nouveau</em>` : ""}</a></li>`).join("")}</ul>${mv.length > 8 ? `<p class="doux petit">Et ${mv.length - 8} autres.</p>` : ""}` : `<p class="doux">Rien. Pas d’achat ni de vente, il n’y a rien à faire.</p>`}</div>
+      <div><h3>À surveiller</h3>${bi.length ? `<ul class="bot-fil">${bi.map(b => `<li><a href="#/${b.id}" data-va="${b.c}"><b>${b.achat ? "Achat" : "Vente"}</b><span>${b.nom}<small>${b.fin ? `${b.deja ? "prévu" : "possible"}${b.deja ? "e" : ""}`.replace("prévue", b.achat ? "prévu" : "prévue") + ` le ${b.fin}, ${b.achat ? "au-dessus" : "au-dessous"} de ${b.seuil}` : `${b.achat ? "si le prix monte" : "si le prix baisse"} de ${pc(b.pres, 1).slice(1)}`}</small></span></a></li>`).join("")}</ul>` : `<p class="doux">Aucun marché n’est proche d’un achat ou d’une vente.</p>`}</div></div>
       ${manque.length ? `<form id="b-tous" class="bot-form"><label class="champ">Capital fictif pour chaque bot<input id="b-captous" type="number" min="50" max="10000000" step="1" inputmode="numeric" value="1000"></label><button class="btn principal">${manque.length === 4 ? "Démarrer les 4 essais" : manque.length > 1 ? `Démarrer les ${manque.length} essais qui manquent` : `Démarrer l’essai du ${manque[0].B.nom}`}</button></form>` : ""}
     </section>`;
   }
@@ -304,7 +304,7 @@
       ${onglets("")}<h1>Les bots</h1>
       ${outils.jack(`${phrase}<br><span class="doux">Vrais prix, argent fictif. Chaque bot a son marché, ses règles et son propre essai.</span>`, "", "explique")}
       ${pointDuJour(prets)}
-      <div class="bots-grille">${ids.map((id, k) => { const B = BOTS[id], r = R[k]; return `<a class="carte bot-carte" href="#/bot/${id}">
+      <div class="bots-grille">${ids.map((id, k) => { const B = BOTS[id], r = R[k]; return `<a class="carte bot-carte" href="#/${id}">
         <span class="bot-carte-tete"><b>${B.nom}</b><small>${majuscule(B.quoi)}</small></span>
         ${!r ? `<span class="doux">Les prix arrivent…</span>` : `<span class="bot-fait">${majuscule(r.phrase)}.</span>
         <span class="bot-duel"><span><small>Le bot, par an</small><b class="${cl(r.bp.an)}">${pc(r.bp.an)}</b></span><span><small>${garder(r)}, par an</small><b class="${cl(r.bg.an)}">${pc(r.bg.an)}</b></span></span>
@@ -312,12 +312,13 @@
         <span class="bot-duel"><span><small>Finir un an en gain</small><b>${sur100(futurs(r, 1, false).bot.gain)}</b></span><span><small>En gardant</small><b>${sur100(futurs(r, 1, false).garder.gain)}</b></span></span>
         <span class="bot-bas"><span>${r.E ? `Essai : <b class="${cl(r.bl.gain)}">${pc(r.bl.gain, 1)}</b>` : "Essai pas commencé"}</span><span>${r.score} sur ${r.cond.length} validés</span></span>`}
       </a>`; }).join("")}</div>
-      <a class="carte bot-carte at-trader" href="#/bot/trader"><span class="bot-carte-tete"><b>Bot Trader</b><small>112 actions, et les 11 outils enchaînés tout seul</small></span><span>Chaque soir il cherche, prépare, vérifie, achète et vend. Tu vois chaque étape.</span></a>
+      <a class="carte bot-carte at-trader" href="#/trader"><span class="bot-carte-tete"><b>Bot Trader</b><small>112 actions, et les 11 outils enchaînés tout seul</small></span><span>Chaque soir il cherche, prépare, vérifie, achète et vend. Tu vois chaque étape.</span></a>
       <section class="carte"><h2>Les 11 outils, pour le faire toi-même</h2>${window.JB_ATELIER.carteOutils()}</section>
+      <a class="carte bot-carte at-trader" href="#/labo"><span class="bot-carte-tete"><b>Le labo</b><small>Fabrique ton propre bot</small></span><span>Choisis les marchés, change les règles et regarde tout de suite ce que ça donne. Tu peux garder tes bots et les mettre à l’essai.</span></a>
       <section class="carte"><h2>Comment lire ces chiffres</h2>
         <p>« Garder », c’est tout acheter le premier jour et ne plus rien faire. C’est l’adversaire à battre : si un bot rapporte moins, il n’a d’intérêt que s’il chute beaucoup moins fort et que ça compte pour toi.</p>
         <p class="doux petit">Périodes : cryptos depuis 2018, ETF depuis 2014, matières et actions depuis 2009. Frais compris. « Finir un an en gain » vient de 10\u00a0000 années fabriquées avec des morceaux de ce passé. Rien ne dit que la suite lui ressemblera.</p></section>
-      <p class="avertissement">Argent fictif, vrais prix. Aucun bot n’est relié à un compte. Jack Bours sert à apprendre, ce n'est pas un conseil en investissement.</p>`;
+      <p class="avertissement">Argent fictif, vrais prix. Aucun bot n’est relié à un compte. Jack Desk sert à tester, ce n'est pas un conseil en investissement.</p>`;
     vue._traces = null; if (prets.length === ids.length) { reglages.vu = Date.now(); sauveReglages(); }
     vue.querySelectorAll("[data-va]").forEach(a => a.addEventListener("click", () => { choisi[a.getAttribute("href").split("/").pop()] = a.dataset.va; }));
     const f = vue.querySelector("#b-tous"); if (f) f.onsubmit = e => { e.preventDefault(); const c = borne(vue.querySelector("#b-captous").value); prets.filter(r => !r.E && r.x.connecte).forEach(r => { essais[r.id] = { cap: c, jour: r.T[r.i] }; }); outils.ecrire(CLE, essais); const y = scrollY; dessineEnsemble(vue); scrollTo(0, y); };
@@ -410,7 +411,7 @@
         ${B.essais ? `<details class="calc"><summary>Les règles comparées avant de choisir</summary><div class="table-defil"><table class="bot-table"><thead><tr><th>Règle</th><th>Par an avant 2020</th><th>Par an depuis 2020</th></tr></thead><tbody>${B.essais.map(e => `<tr><td>${e[0]}</td><td>${pc(e[1] / 100, 1)}</td><td>${pc(e[2] / 100, 1)}</td></tr>`).join("")}</tbody></table></div><p class="doux petit">Mesuré le 24 décembre 2026, frais compris.</p></details>`
         : `<details class="calc"><summary>Les ${r.x.rang.length} stratégies comparées</summary><p class="doux petit">Classées sur 2018 à 2023, puis jugées sur 2024 à mai 2026, avec l’ancienne façon d’ajuster tous les jours. Être bien classé avant ne garantit rien ensuite.</p><div class="table-defil"><table class="bot-table"><thead><tr><th>Stratégie</th><th>Par an avant</th><th>Par an après</th><th>Pire chute après</th></tr></thead><tbody>${r.x.rang.map(l => `<tr><td>${l[0].replace(" | ", ", ").replace("L/S", "achat et vente")}</td><td>${pc(l[1] / 100)}</td><td>${pc(l[2] / 100)}</td><td>${pc(l[3] / 100)}</td></tr>`).join("")}</tbody></table></div></details>`}
       </section>
-      <p class="avertissement">Argent fictif, vrais prix. Jack Bours sert à apprendre, ce n'est pas un conseil en investissement.</p>`;
+      <p class="avertissement">Argent fictif, vrais prix. Jack Desk sert à tester, ce n'est pas un conseil en investissement.</p>`;
     const q = s => vue.querySelector(s), refaire = () => { const y = scrollY; dessineBot(vue, id); scrollTo(0, y); };
     vue._traces = () => { graphActif(q("#b-crypto"), r, sel); courbe(q("#b-passe"), r.passe.courbe, r.gp, r.a0, 10000, r); eventail(q("#b-futurs"), m, mise, r); if (q("#b-live")) courbe(q("#b-live"), S.courbe.concat(r.v), r.courbeG, r.a, E.cap, r); }; vue._traces();
     vue.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { choisi[id] = b.dataset.c; refaire(); const n = vue.querySelector(`[data-c="${choisi[id]}"]`); if (n) n.focus({ preventScroll: true }); });
@@ -428,7 +429,7 @@
 
   let tour = 0;
   window.JB_VUE_BOT = async function (vue, o, id, sous) {
-    outils = o; if (id === "trader" || id === "outils") { clearInterval(minuteur); tour++; return window.JB_ATELIER.vue(vue, o, id, sous); } window.JB_ATELIER.quitte(); clearInterval(minuteur); nbOrdres = 6; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); if (!BOTS[id]) id = null;
+    outils = o; if (id === "labo") { clearInterval(minuteur); tour++; window.JB_ATELIER.quitte(); return window.JB_LABO.vue(vue, o); } window.JB_LABO.quitte(); if (id === "trader" || id === "outils") { clearInterval(minuteur); tour++; return window.JB_ATELIER.vue(vue, o, id, sous); } window.JB_ATELIER.quitte(); clearInterval(minuteur); nbOrdres = 6; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); if (!BOTS[id]) id = null;
     const dessine = () => {
       if (!ici() || (document.activeElement && document.activeElement.tagName === "INPUT" && vue.contains(document.activeElement))) return;
       const y = scrollY, d = vue.querySelector("details"), ouvert = d && d.open; id ? dessineBot(vue, id) : dessineEnsemble(vue); if (ouvert && vue.querySelector("details")) vue.querySelector("details").open = true; scrollTo(0, y);
@@ -436,7 +437,7 @@
     if (!infos) fetch(SOURCE + "infos.json", { signal: AbortSignal.timeout(12000) }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.infos) { infos = d.infos; if (id && X[id]) dessine(); } }).catch(() => { });
     if (id) {
       if (!X[id]) vue.innerHTML = `<h1>${BOTS[id].nom}</h1><p class="doux">Les prix arrivent…</p>`;
-      try { await charge(id); } catch (e) { if (ici()) vue.innerHTML = `<h1>${BOTS[id].nom}</h1><p>Les prix n’ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.</p><a class="btn" href="#/bot">Tous les bots</a>`; return; }
+      try { await charge(id); } catch (e) { if (ici()) vue.innerHTML = `<h1>${BOTS[id].nom}</h1><p>Les prix n’ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.</p><a class="btn" href="#/">Tous les bots</a>`; return; }
       dessine();
     } else { dessine(); await Promise.allSettled(Object.keys(BOTS).map(k => charge(k).then(dessine))); }
     if (id && id !== "crypto") return;
