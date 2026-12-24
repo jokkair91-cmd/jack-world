@@ -49,7 +49,7 @@ def scan():
     E = {}; devE = {}
     for s in PLUS:
         c, o = prix(s, debut); time.sleep(.5)
-        if c in ("EUR", "USD") and len(o) > 230: E[s] = o; devE[s] = c
+        if c in ("EUR", "USD") and len(o) > 210: E[s] = o; devE[s] = c
         else: print("écarté (en plus)", s, c, len(o), flush=True)
     if len(P) < .8 * len(noms) or len(fx) < 300: print("scan incomplet", len(P)); return
     jours = sorted({j for o in P.values() for j in o}); jours = [j for j in jours if sum(j in o for o in P.values()) > len(P) * .2]
