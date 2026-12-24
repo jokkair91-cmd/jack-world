@@ -13,10 +13,11 @@
       fin: "Il perd plus souvent qu’il ne gagne. Il compte sur quelques grosses hausses pour rattraper beaucoup de petites pertes.", biais: "Les 12 cryptos testées existent encore aujourd’hui, ce qui embellit le passé."
     },
     etf: {
-      nom: "Bot ETF", court: "ETF", quoi: "6 ETF d’actions", devise: "€", monnaie: "euros", debut: "2014-06-02", vu: "2026-12-24", petit: 100, ref: "ces ETF achetés et gardés", refCourt: "Garder",
+      nom: "Bot ETF", court: "ETF", quoi: "6 paniers d’actions (ETF)", devise: "€", monnaie: "euros", debut: "2014-06-02", vu: "2026-12-24", petit: 100, ref: "ces ETF achetés et gardés", refCourt: "Garder",
       regle: { type: "moyenne", n: 200, frais: 0.002 }, preuve: { jours: 365, trades: 4 }, fenetre: 400,
       noms: { "CW8.PA": "Monde", "ESE.PA": "S&P 500", "PUST.PA": "Nasdaq 100", "ETZ.PA": "Europe 600", "PAEEM.PA": "Pays émergents", "CACC.PA": "CAC 40" },
-      explique: ["Une décision par mois, le dernier jour de bourse.", "Il achète ou garde un ETF qui finit le mois au-dessus de sa moyenne des 200 derniers jours.", "Il vend celui qui finit le mois en dessous.", "Il met la même part sur chaque ETF."],
+      dits: { "CW8.PA": "Plus de 1 000 grandes entreprises des pays riches, en un seul achat.", "ESE.PA": "500 grandes entreprises américaines.", "PUST.PA": "100 grandes entreprises cotées aux États-Unis, surtout dans la technologie.", "ETZ.PA": "600 entreprises européennes.", "PAEEM.PA": "De grandes entreprises de pays en développement, comme l’Inde ou Taïwan.", "CACC.PA": "40 grandes entreprises françaises." },
+      explique: ["Un ETF, c’est un panier d’actions : tu en achètes une part et tu possèdes un petit bout de toutes les entreprises.", "Une décision par mois, le dernier jour de bourse.", "Il achète ou garde un ETF qui finit le mois au-dessus de sa moyenne des 200 derniers jours.", "Il vend celui qui finit le mois en dessous.", "Il met la même part sur chaque ETF."],
       fin: "Son but est d’éviter les gros krachs. En échange, il rate une partie des remontées.", biais: "Dividendes compris. Ces ETF sont en principe éligibles au PEA, à vérifier chez ton courtier.",
       essais: [["Acheter et garder", 14.3, 12.1], ["Moyenne 200 jours, une fois par mois (le bot)", 6.0, 8.2], ["Moyenne 200 jours, chaque jour", 4.2, 5.2], ["Cassure 100 et 50 jours", 4.4, 3.8], ["Cassure 55 et 20 jours", 1.9, 1.9]]
     },
@@ -68,24 +69,32 @@
     }
     return { on, hi, lo, part };
   }
-  // Rejoue la règle du jour a au jour b
-  function rejoue(P, G, a, b, cap, frais) {
-    const C = Object.keys(P), pos = {}, px = {}, ordres = [], courbe = []; let cash = cap;
+  // Rejoue la règle du jour a au jour b. « frein » : si la valeur tombe de ce pourcentage sous son plus haut,
+  // le bot vend tout, attend 21 jours, puis reprend normalement.
+  const REPOS = 21;
+  function rejoue(P, G, a, b, cap, frais, frein) {
+    const C = Object.keys(G), pos = {}, px = {}, ordres = [], courbe = []; let cash = cap, sommet = cap, reprise = -1, arrets = 0;
     const total = () => cash + Object.keys(pos).reduce((s, c) => s + pos[c].q * px[c], 0);
+    const vend = (c, i, type) => { const v = pos[c].q * px[c]; cash += v * (1 - frais); ordres.push({ i, c, type, px: px[c], v, r: v * (1 - frais) / pos[c].mise - 1 }); delete pos[c]; };
     for (let i = a; i <= b; i++) {
       for (const c of C) if (P[c][i] != null) px[c] = P[c][i];
-      for (const c of Object.keys(pos)) if (P[c][i] != null && !G[c].on[i]) {
-        const v = pos[c].q * px[c]; cash += v * (1 - frais);
-        ordres.push({ i, c, type: "Vente", px: px[c], v, r: v * (1 - frais) / pos[c].mise - 1 }); delete pos[c];
+      for (const c of Object.keys(pos)) if (P[c][i] != null && !G[c].on[i]) vend(c, i, "Vente");
+      let t = total(), retour = false;
+      if (frein) {
+        if (i === reprise) { sommet = t; retour = true; }
+        sommet = Math.max(sommet, t);
+        if (i >= reprise && t <= sommet * (1 - frein)) { for (const c of Object.keys(pos)) vend(c, i, "Frein"); reprise = i + REPOS; arrets++; t = total(); }
       }
-      const n = C.filter(c => P[c][i] != null).length || 1, t = total();
-      for (const c of C) if (!pos[c] && P[c][i] != null && G[c].on[i] && (i === a || !G[c].on[i - 1])) {
-        const v = Math.min(cash / (1 + frais), t * G[c].part[i] / n); if (!(v >= MIN)) continue;
-        cash -= v * (1 + frais); pos[c] = { q: v / px[c], mise: v * (1 + frais), px: px[c], i }; ordres.push({ i, c, type: "Achat", px: px[c], v });
+      if (i >= reprise) {
+        const n = C.filter(c => P[c][i] != null).length || 1;
+        for (const c of C) if (!pos[c] && P[c][i] != null && G[c].on[i] && (i === a || retour || !G[c].on[i - 1])) {
+          const v = Math.min(cash / (1 + frais), t * G[c].part[i] / n); if (!(v >= MIN)) continue;
+          cash -= v * (1 + frais); pos[c] = { q: v / px[c], mise: v * (1 + frais), px: px[c], i }; ordres.push({ i, c, type: "Achat", px: px[c], v });
+        }
       }
       courbe.push(total());
     }
-    return { cash, pos, ordres, courbe, a, b, cap };
+    return { cash, pos, ordres, courbe, a, b, cap, arrets, reprise: reprise > b ? reprise - b : 0 };
   }
   // La référence : tout acheter à parts égales au jour a (ou Bitcoin seul pour les cryptos), puis ne plus toucher
   function garde(P, a, b, cap, seul) {
@@ -124,6 +133,9 @@
 
   /* ---------- données : cryptos en direct chez Hyperliquid ; ETF, matières et actions par le robot du soir (branche « prix ») ---------- */
   const SOURCE = "https://raw.githubusercontent.com/jokkair91-cmd/jack-world/prix/", X = {}; // X[bot] = { T, P, C, G, direct, connecte }
+  const CLE_R = "jackbours-bots-reglages"; let R0 = {}; try { R0 = JSON.parse(localStorage.getItem(CLE_R)) || {}; } catch (e) { }
+  const reglages = { frein: R0.frein || {}, mise: R0.mise || {}, vu: R0.vu || 0 }, vuAvant = reglages.vu; let infos = null;
+  const sauveReglages = () => outils.ecrire(CLE_R, reglages);
   let outils = null, minuteur = null, essais = {}, choisi = {}, nbOrdres = 6, crypto0 = 0, occupeCrypto = false;
   try {
     essais = JSON.parse(localStorage.getItem(CLE)) || {};
@@ -186,12 +198,12 @@
     const dit = e => etats.filter(s => s[1] === e).map(s => B.noms[s[0]]), at = dit("Attend");
     const faits = [["Achète", "il achète"], ["Vend", "il vend"], ["Garde", "il garde"]].map(([e, v]) => dit(e).length && `${v} ${dit(e).length === C.length ? "tout" : liste(dit(e))}`).filter(Boolean);
     const phrase = !faits.length ? "il attend, rien ne remplit ses conditions d’achat" : faits.join(", ") + (at.length ? `, et il attend pour ${at.length > 3 ? "les " + at.length + " autres" : liste(at)}` : "");
-    const a0 = apres(x, Date.parse(B.debut)), passe = rejoue(P, G, a0, i, 10000, B.regle.frais), bp = bilan(passe, null, T), gp = garde(P, a0, i, 10000, B.seul), bg = bilan({ ...passe, courbe: gp, ordres: [] }, null, T);
-    const iv = apres(x, Date.parse(B.vu)), neuf = T[iv] >= Date.parse(B.vu) && i - iv > 5 ? rejoue(P, G, iv, i, 10000, B.regle.frais) : null, bn = neuf && bilan(neuf, null, T), gn = neuf && garde(P, iv, i, 1, B.seul).at(-1) - 1;
+    const a0 = apres(x, Date.parse(B.debut)), frein = reglages.frein[id] || 0, passe = rejoue(P, G, a0, i, 10000, B.regle.frais, frein), bp = bilan(passe, null, T), gp = garde(P, a0, i, 10000, B.seul), bg = bilan({ ...passe, courbe: gp, ordres: [] }, null, T);
+    const iv = apres(x, Date.parse(B.vu)), neuf = T[iv] >= Date.parse(B.vu) && i - iv > 5 ? rejoue(P, G, iv, i, 10000, B.regle.frais, frein) : null, bn = neuf && bilan(neuf, null, T), gn = neuf && garde(P, iv, i, 1, B.seul).at(-1) - 1;
     // essai en direct
     const E = essais[id]; let S = null, v, bl, gl, courbeG, a;
     if (E) {
-      a = avant(x, E.jour); S = rejoue(P, G, a, i, E.cap, B.regle.frais);
+      a = avant(x, E.jour); S = rejoue(P, G, a, i, E.cap, B.regle.frais, frein);
       v = S.cash + Object.keys(S.pos).reduce((t, c) => t + S.pos[c].q * (prixDe(c) || S.pos[c].px), 0); bl = bilan(S, v, T); courbeG = garde(P, a, i, E.cap, B.seul);
       if (B.seul && x.direct[B.seul]) courbeG.push(E.cap * x.direct[B.seul] / P[B.seul][a]); else courbeG.push(courbeG.at(-1)); gl = courbeG.at(-1) / E.cap - 1;
     }
@@ -199,16 +211,16 @@
     const cond = [
       [`Mieux que garder sur le passé`, bp.an > bg.an, `${pc(bp.an)} par an contre ${pc(bg.an)}`],
       [`${B.preuve.jours} jours d’essai en direct`, mur, E ? `${jours} sur ${B.preuve.jours}` : non],
-      [`${B.preuve.trades} trades terminés`, E && bl.finis >= B.preuve.trades, E ? `${bl.finis} sur ${B.preuve.trades}` : non],
+      [`${B.preuve.trades} opérations terminées`, E && bl.finis >= B.preuve.trades, E ? `${bl.finis} sur ${B.preuve.trades}` : non],
       ["En gain, frais compris", mur && bl.gain > 0, E ? pc(bl.gain, 1) : non],
       ["Mieux que garder en direct", mur && bl.gain > gl, E ? `${pc(bl.gain, 1)} contre ${pc(gl, 1)}` : non],
       ["Chute moins forte que la pire du passé", mur && bl.chute > bp.chute, E ? `${pc(bl.chute, 1)}, limite ${pc(bp.chute)}` : non]];
-    return { id, B, x, P, G, T, C, i, prix, argent, prixDe, etats, dit, phrase, a0, passe, bp, gp, bg, bn, gn, iv, E, S, v, bl, gl, courbeG, a, cond, score: cond.filter(c => c[1]).length };
+    return { id, B, x, P, G, T, C, i, frein, prix, argent, prixDe, etats, dit, phrase, a0, passe, bp, gp, bg, bn, gn, iv, E, S, v, bl, gl, courbeG, a, cond, score: cond.filter(c => c[1]).length };
   }
 
   const mc = {}; let mcAns = 1, mcPrudent = false;
   function futurs(r, ans, prudent) { // calculé une fois par jour de prix
-    const cle = [r.id, r.i, ans, prudent].join("|"); if (mc[cle]) return mc[cle];
+    const cle = [r.id, r.i, ans, prudent, r.frein].join("|"); if (mc[cle]) return mc[cle];
     const parAn = (r.i - r.a0) / ((r.T[r.i] - r.T[r.a0]) / J / 365.25);
     return mc[cle] = Object.assign(machine(r.passe.courbe, r.gp, parAn, ans, prudent), { vrai: vraies(r.passe.courbe, parAn, ans) });
   }
@@ -247,8 +259,40 @@
     c.trace(p, k("--texte"), 2.2, [], XX, Y);
   }
 
+  /* ---------- ce qui bouge, ce qui approche, combien acheter ---------- */
+  const heureCloture = r => r.id === "crypto" ? J : J * .9; // la clôture arrive en fin de journée
+  function mouvements(r, depuis) {
+    const o = []; for (let i = r.i; i > 0 && r.T[i] >= depuis; i--) for (const c of r.C) { const g = r.G[c].on; if (g[i] !== g[i - 1] && r.P[c][i] != null) o.push({ t: r.T[i], nom: r.B.noms[c], id: r.id, bot: r.B.nom, achat: g[i] === 1, neuf: vuAvant && r.T[i] + heureCloture(r) > vuAvant }); }
+    return o;
+  }
+  function bientot(r) {
+    const moy = r.B.regle.type === "moyenne"; let fin = ""; if (moy) { let t = r.T[r.i], m = mois(t); while (mois(jourSuivant(t)) === m) t = jourSuivant(t); fin = jourLong(t); }
+    return r.C.filter(c => r.P[c][r.i] != null && r.G[c].hi[r.i] != null).map(c => { const on = r.G[c].on[r.i], p = r.prixDe(c), s = on ? r.G[c].lo[r.i] : r.G[c].hi[r.i]; return { id: r.id, c, nom: r.B.noms[c], bot: r.B.nom, achat: !on, ecart: on ? s / p - 1 : s / p - 1, seuil: r.prix(s), fin, pres: Math.abs(s / p - 1), deja: on ? p < s : p > s }; }).filter(b => b.pres < .04 || (b.deja && b.pres < .15));
+  }
+  function panier(r, mise) { // ce que le bot aurait aujourd'hui, avec des parts entières (sauf cryptos)
+    const f = r.B.regle.frais, n = r.C.filter(c => r.P[c][r.i] != null).length || 1;
+    const l = r.C.filter(c => r.G[c].on[r.i] && r.G[c].part[r.i]).map(c => { const px = r.prixDe(c), cible = mise * r.G[c].part[r.i] / n, brut = cible / (px * (1 + f)), q = r.id === "crypto" ? (cible < MIN ? 0 : brut) : Math.floor(brut); return { c, px, cible, q, cout: q * px, min: r.id === "crypto" ? MIN / (r.G[c].part[r.i] / n) : px * (1 + f) / (r.G[c].part[r.i] / n) }; });
+    const cout = l.reduce((s, x) => s + x.cout, 0), frais = cout * f; return { l, cout, frais, reste: mise - cout - frais, min: l.length ? Math.max(...l.map(x => x.min)) : 0 };
+  }
+  const propre = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function presse(c, nom) {
+    const l = ((infos && infos[c]) || []).filter(a => Date.now() / 1000 - a.d < 21 * 86400 && /^https:\/\/news\.google\.com\//.test(a.l));
+    return l.length ? `<h3 class="bot-titre">Dans la presse : ${nom}</h3><ul class="bot-presse">${l.map(a => `<li><a href="${propre(a.l)}" target="_blank" rel="noopener noreferrer">${propre(a.t)}</a><small>${propre(a.s)}, ${jourLong(a.d * 1000)}</small></li>`).join("")}</ul><p class="doux petit">Pour comprendre ce qui se passe. Le bot, lui, ne regarde que les prix.</p>` : "";
+  }
+
   /* ---------- page d'ensemble ---------- */
+  const borne = v => Math.round(Math.min(1e7, Math.max(50, +v || 1000)));
   const garder = r => r.B.seul ? "Bitcoin gardé" : "Tout garder";
+  function pointDuJour(prets) {
+    if (!prets.length) return "";
+    const mv = prets.flatMap(r => mouvements(r, Date.now() - 8 * J)).sort((a, b) => b.t - a.t), bi = prets.flatMap(bientot).sort((a, b) => (b.deja - a.deja) || a.pres - b.pres).slice(0, 6), manque = prets.filter(r => !r.E && r.x.connecte), neufs = mv.filter(m => m.neuf).length;
+    return `<section class="carte"><h2>Le point du jour</h2>
+      <div class="bot-jour"><div><h3>Ce qu’ils ont fait ces 7 derniers jours</h3>${neufs ? `<p class="bot-neufs">${neufs} ${neufs > 1 ? "nouveautés" : "nouveauté"} depuis ta dernière visite</p>` : ""}
+        ${mv.length ? `<ul class="bot-fil">${mv.slice(0, 8).map(m => `<li><a href="#/bot/${m.id}"><b class="${m.achat ? "hausse" : "baisse"}">${m.achat ? "Acheté" : "Vendu"}</b><span>${m.nom}<small>${m.bot}, ${jourLong(m.t)}</small></span>${m.neuf ? `<em>nouveau</em>` : ""}</a></li>`).join("")}</ul>${mv.length > 8 ? `<p class="doux petit">Et ${mv.length - 8} autres.</p>` : ""}` : `<p class="doux">Rien. Pas d’achat ni de vente, il n’y a rien à faire.</p>`}</div>
+      <div><h3>À surveiller</h3>${bi.length ? `<ul class="bot-fil">${bi.map(b => `<li><a href="#/bot/${b.id}" data-va="${b.c}"><b>${b.achat ? "Achat" : "Vente"}</b><span>${b.nom}<small>${b.fin ? `${b.deja ? "prévu" : "possible"}${b.deja ? "e" : ""}`.replace("prévue", b.achat ? "prévu" : "prévue") + ` le ${b.fin}, ${b.achat ? "au-dessus" : "au-dessous"} de ${b.seuil}` : `${b.achat ? "si le prix monte" : "si le prix baisse"} de ${pc(b.pres, 1).slice(1)}`}</small></span></a></li>`).join("")}</ul>` : `<p class="doux">Aucun marché n’est proche d’un achat ou d’une vente.</p>`}</div></div>
+      ${manque.length ? `<form id="b-tous" class="bot-form"><label class="champ">Capital fictif pour chaque bot<input id="b-captous" type="number" min="50" max="10000000" step="1" inputmode="numeric" value="1000"></label><button class="btn principal">${manque.length === 4 ? "Démarrer les 4 essais" : manque.length > 1 ? `Démarrer les ${manque.length} essais qui manquent` : `Démarrer l’essai du ${manque[0].B.nom}`}</button></form>` : ""}
+    </section>`;
+  }
   function dessineEnsemble(vue) {
     const ids = Object.keys(BOTS), R = ids.map(id => X[id] && bilanBot(id)), prets = R.filter(Boolean), mieux = prets.filter(r => r.cond[0][1]), moins = prets.filter(r => !r.cond[0][1]);
     const phrase = prets.length < ids.length ? "Je compare les bots, les prix arrivent…" : !mieux.length ? "Sur le passé, aucun bot n’a fait mieux que tout acheter et ne plus y toucher." : !moins.length ? "Sur le passé, les quatre bots ont fait mieux que tout acheter et ne plus y toucher." :
@@ -256,6 +300,7 @@
     vue.innerHTML = `
       <h1>Les bots</h1>
       ${outils.jack(`${phrase}<br><span class="doux">Vrais prix, argent fictif. Chaque bot a son marché, ses règles et son propre essai.</span>`, "", "explique")}
+      ${pointDuJour(prets)}
       <div class="bots-grille">${ids.map((id, k) => { const B = BOTS[id], r = R[k]; return `<a class="carte bot-carte" href="#/bot/${id}">
         <span class="bot-carte-tete"><b>${B.nom}</b><small>${majuscule(B.quoi)}</small></span>
         ${!r ? `<span class="doux">Les prix arrivent…</span>` : `<span class="bot-fait">${majuscule(r.phrase)}.</span>
@@ -268,10 +313,31 @@
         <p>« Garder », c’est tout acheter le premier jour et ne plus rien faire. C’est l’adversaire à battre : si un bot rapporte moins, il n’a d’intérêt que s’il chute beaucoup moins fort et que ça compte pour toi.</p>
         <p class="doux petit">Périodes : cryptos depuis 2018, ETF depuis 2014, matières et actions depuis 2009. Frais compris. « Finir un an en gain » vient de 10\u00a0000 années fabriquées avec des morceaux de ce passé. Rien ne dit que la suite lui ressemblera.</p></section>
       <p class="avertissement">Argent fictif, vrais prix. Aucun bot n’est relié à un compte. Jack Bours sert à apprendre, ce n'est pas un conseil en investissement.</p>`;
-    vue._traces = null;
+    vue._traces = null; if (prets.length === ids.length) { reglages.vu = Date.now(); sauveReglages(); }
+    vue.querySelectorAll("[data-va]").forEach(a => a.addEventListener("click", () => { choisi[a.getAttribute("href").split("/").pop()] = a.dataset.va; }));
+    const f = vue.querySelector("#b-tous"); if (f) f.onsubmit = e => { e.preventDefault(); const c = borne(vue.querySelector("#b-captous").value); prets.filter(r => !r.E && r.x.connecte).forEach(r => { essais[r.id] = { cap: c, jour: r.T[r.i] }; }); outils.ecrire(CLE, essais); const y = scrollY; dessineEnsemble(vue); scrollTo(0, y); };
   }
 
   /* ---------- page d'un bot ---------- */
+  function sectionPanier(r) {
+    const { B, prix, argent, id } = r, mise = reglages.mise[id] || (r.E ? r.E.cap : 1000), p = panier(r, mise), entier = id !== "crypto", achete = p.l.some(x => x.q);
+    return `<section class="carte"><h2>Combien ça ferait avec ton argent</h2>
+      <form id="b-mise" class="bot-form"><label class="champ">Somme en ${B.monnaie}<input id="b-somme" type="number" min="50" max="10000000" step="1" inputmode="numeric" value="${mise}"></label><button class="btn">Calculer</button></form>
+      ${!p.l.length ? `<p>Aujourd’hui, le bot ne possède rien : il garderait tes ${argent(mise)} de côté.</p>` : `<p>Voilà ce que le bot aurait aujourd’hui avec ${argent(mise)}${entier ? ", en achetant des parts entières" : ""}.</p>
+      <div class="table-defil"><table class="bot-table"><thead><tr><th>Quoi</th><th>Prix</th><th>${entier ? "Parts" : "Quantité"}</th><th>Ça coûte</th></tr></thead><tbody>${p.l.map(x => `<tr><td>${B.noms[x.c]}</td><td>${prix(x.px)}</td><td>${entier ? nb(x.q) : x.q ? x.q.toLocaleString("fr-FR", { maximumSignificantDigits: 4 }) : "0"}</td><td>${x.q ? argent(x.cout, 2) : `<span class="doux">pas assez</span>`}</td></tr>`).join("")}
+        <tr class="bot-total"><td>Total, avec ${argent(p.frais, 2)} de frais</td><td></td><td></td><td>${argent(p.cout + p.frais, 2)}</td></tr><tr><td>De côté</td><td></td><td></td><td>${argent(p.reste, 2)}</td></tr></tbody></table></div>
+      ${p.l.some(x => !x.q) ? `<p class="bot-note">${achete ? "Une partie ne passe pas" : "Rien ne passe"} : il faudrait environ ${argent(Math.ceil(p.min / 50) * 50)} pour ${p.l.length > 1 ? "tout acheter" : "l’acheter"}${entier ? " en parts entières" : ""}.</p>` : ""}
+      <p class="doux petit">Le bot a acheté à d’autres dates et à d’autres prix que ceux d’aujourd’hui. C’est un calcul, pas un conseil d’achat. Certains courtiers prennent aussi un minimum par ordre.</p>`}
+    </section>`;
+  }
+  function sectionFrein(r) {
+    const L = [0, .1, .15, .2].map(f => { const s = f === r.frein ? r.passe : rejoue(r.P, r.G, r.a0, r.i, 10000, r.B.regle.frais, f); return { f, s, b: bilan(s, null, r.T) }; }), nom = f => f ? pc(-f) : "Sans frein", base = L[0].b, bon = L.slice(1).filter(l => l.b.an >= base.an - .0005 && l.b.chute > base.chute + .005);
+    return `<section class="carte"><h2>Le frein de sécurité</h2>
+      <p>Si le bot perd trop depuis son plus haut, il vend tout et se repose 21 jours. ${bon.length ? `Sur le passé, le frein à ${liste(bon.map(l => nom(l.f)))} aurait un peu aidé ce bot.` : "Sur le passé, aucun réglage n’aurait aidé ce bot : il vend souvent au plus bas et rate la remontée."}</p>
+      <div class="bot-choix"><div class="segm" role="group" aria-label="Frein de sécurité">${L.map(l => `<button type="button" data-securite="${l.f}" class="${l.f === r.frein ? "on" : ""}" aria-pressed="${l.f === r.frein}">${nom(l.f)}</button>`).join("")}</div></div>
+      <div class="table-defil"><table class="bot-table bot-face"><thead><tr><th>Réglage</th><th>Par an</th><th>Pire chute</th><th>Arrêts</th></tr></thead><tbody>${L.map(l => `<tr class="${l.f === r.frein ? "bot-actif" : ""}"><td>${nom(l.f)}</td><td class="${cl(l.b.an)}">${pc(l.b.an, 1)}</td><td>${pc(l.b.chute)}</td><td>${l.s.arrets}</td></tr>`).join("")}</tbody></table></div>
+      <p class="doux petit">Ton choix s’applique à ton essai et à tous les chiffres de cette page. La chute peut dépasser le réglage : le bot ne décide qu’une fois par jour, et plusieurs arrêts peuvent se suivre.</p></section>`;
+  }
   function dessineBot(vue, id) {
     const r = bilanBot(id), { B, T, C, i, prix, argent, E, S, bl, bp, bg } = r, sel = choisi[id] || (choisi[id] = C[0]), moy = B.regle.type === "moyenne", ok = r.x.connecte, refCap = majuscule(B.ref), m = futurs(r, mcAns, mcPrudent), mise = E ? E.cap : 1000, duree = mcAns > 1 ? mcAns + " ans" : "1 an";
     const ans = []; for (let y = new Date(T[r.a0]).getUTCFullYear(); y <= new Date(T[i]).getUTCFullYear(); y++) { const d = Math.max(r.a0, avant(r.x, Date.UTC(y, 0, 1) - 1)), f = Math.max(d, avant(r.x, Date.UTC(y + 1, 0, 1) - 1)); if (f > d) ans.push([y, r.passe.courbe[f - r.a0] / r.passe.courbe[d - r.a0] - 1, r.gp[f - r.a0] / r.gp[d - r.a0] - 1]); }
@@ -286,7 +352,7 @@
           <div class="ligne-perf"><span class="${cl(bl.gain)}">${pc(bl.gain, 1)}</span> pour le bot, <span class="${cl(r.gl)}">${pc(r.gl, 1)}</span> pour ${B.ref}</div>
           <p class="doux">Départ ${argent(E.cap)} fictifs, le ${jourLong(T[r.a])}. Reviens quand tu veux, les jours manqués sont rattrapés.</p>
           ${S.courbe.length > 2 ? `<canvas class="bot-courbe petite" id="b-live" role="img" aria-label="Valeur de l’essai comparée à : ${B.ref}"></canvas>` : ""}
-          <h3>Ce qu’il possède</h3>
+          ${S.reprise ? `<p class="bot-neuf">Frein déclenché : le bot a tout vendu. Il reprend dans ${S.reprise} jour${S.reprise > 1 ? "s" : ""}${id === "crypto" ? "" : " de bourse"}.</p>` : ""}<h3>Ce qu’il possède</h3>
           <ul class="bot-pos">${Object.keys(S.pos).map(c => { const q = S.pos[c], x = r.prixDe(c) || q.px, g = q.q * x / q.mise - 1; return `<li><b>${B.noms[c]}</b><span>${argent(q.q * x, 2)}</span><span class="${cl(g)}">${pc(g, 1)}</span></li>`; }).join("")}<li><b>Pas investi</b><span>${argent(S.cash, 2)}</span><span></span></li></ul>
           ${E.cap < B.petit ? `<p class="bot-note">Avec moins de ${argent(B.petit)}, presque aucun achat ne passe : chaque part fait moins de 10 ${B.devise}.</p>` : ""}`
         : `<p>Donne-lui un capital fictif et regarde ce qu’il en fait, avec les vrais prix, à partir d’aujourd’hui.</p>`}
@@ -301,9 +367,11 @@
       </div>
       <section class="carte"><h2>Ce qu’il décide</h2>
         <div class="bot-cryptos">${r.etats.map(([c, e, k, t]) => `<button type="button" data-c="${c}" class="${c === sel ? "on" : ""}" aria-pressed="${c === sel}"><b>${B.noms[c]}</b><span class="tag-statut ${k}">${e}</span><small>${r.P[c][i] == null ? "" : prix(r.prixDe(c))}</small><small>${t}</small></button>`).join("")}</div>
-        <h3 class="bot-titre">${B.noms[sel]}, ${B.fenetre} ${id === "crypto" ? "derniers jours" : "derniers jours de bourse"}</h3><canvas class="bot-courbe" id="b-crypto" role="img" aria-label="Prix de ${B.noms[sel]} avec les seuils du bot"></canvas>
+        <h3 class="bot-titre">${B.noms[sel]}, ${B.fenetre} ${id === "crypto" ? "derniers jours" : "derniers jours de bourse"}</h3>${B.dits ? `<p class="doux">${B.dits[sel]}</p>` : ""}<canvas class="bot-courbe" id="b-crypto" role="img" aria-label="Prix de ${B.noms[sel]} avec les seuils du bot"></canvas>
         <p class="bot-leg"><span><i class="px"></i>Prix</span>${moy ? `<span><i class="mo"></i>Moyenne des 200 derniers jours</span>` : `<span><i class="ac"></i>Seuil d’achat</span><span><i class="ve"></i>Seuil de vente</span>`}<span><i class="zo"></i>Période où il possède</span></p>
+        ${presse(sel, B.noms[sel])}
       </section>
+      ${sectionPanier(r)}
       ${ordres.length ? `<section class="carte"><h2>Les ordres de ton essai</h2><div class="table-defil"><table class="bot-table"><thead><tr><th>Ordre</th><th>Prix</th><th>Montant</th><th>Résultat</th></tr></thead><tbody>${ordres.slice(0, nbOrdres).map(o => `<tr><td>${o.type} ${B.noms[o.c]}<small>${jourLong(T[o.i])}</small></td><td>${prix(o.px)}</td><td>${argent(o.v)}</td><td class="${cl(o.r || 0)}">${o.r == null ? "" : pc(o.r, 1)}</td></tr>`).join("")}</tbody></table></div>${ordres.length > nbOrdres ? `<button class="btn" id="b-plus">Voir plus</button>` : ""}</section>` : ""}
       <section class="carte"><h2>Ce qu’il aurait fait depuis ${new Date(T[r.a0]).getUTCFullYear()}</h2>
         <div class="table-defil"><table class="bot-table bot-face"><thead><tr><th></th><th>Le bot</th><th>${garder(r)}</th></tr></thead><tbody>
@@ -317,6 +385,7 @@
         <div class="table-defil"><table class="bot-table"><thead><tr><th>Année</th><th>Le bot</th><th>${garder(r)}</th></tr></thead><tbody>${ans.map(([y, x, b]) => `<tr><td>${y}</td><td class="${cl(x)}">${pc(x)}</td><td class="${cl(b)}">${pc(b)}</td></tr>`).join("")}</tbody></table></div>
         <p class="doux petit">Frais de ${nb(B.regle.frais * 100, 2)}\u00a0% par ordre compris. ${B.biais}</p>
       </section>
+      ${sectionFrein(r)}
       <section class="carte" id="b-machine"><h2>La machine à remonter le temps</h2>
         <p>Elle mélange les vrais jours du passé pour fabriquer 10\u00a0000 futurs possibles, avec ${argent(mise)} au départ. ${mcPrudent ? "Avec deux fois moins de gains qu’avant, le" : "Le"} bot finit en gain <b>${sur100(m.bot.gain)}</b> et fait mieux que garder <b>${sur100(m.mieux)}</b>.</p>
         <div class="bot-choix"><div class="segm" role="group" aria-label="Durée">${[1, 3, 5].map(a => `<button type="button" data-ans="${a}" class="${a === mcAns ? "on" : ""}" aria-pressed="${a === mcAns}">${a} ${a > 1 ? "ans" : "an"}</button>`).join("")}</div>
@@ -340,10 +409,12 @@
     const q = s => vue.querySelector(s), refaire = () => { const y = scrollY; dessineBot(vue, id); scrollTo(0, y); };
     vue._traces = () => { graphActif(q("#b-crypto"), r, sel); courbe(q("#b-passe"), r.passe.courbe, r.gp, r.a0, 10000, r); eventail(q("#b-futurs"), m, mise, r); if (q("#b-live")) courbe(q("#b-live"), S.courbe.concat(r.v), r.courbeG, r.a, E.cap, r); }; vue._traces();
     vue.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { choisi[id] = b.dataset.c; refaire(); const n = vue.querySelector(`[data-c="${choisi[id]}"]`); if (n) n.focus({ preventScroll: true }); });
+    q("#b-mise").onsubmit = e => { e.preventDefault(); reglages.mise[id] = borne(q("#b-somme").value); sauveReglages(); refaire(); };
+    vue.querySelectorAll("[data-securite]").forEach(b => b.onclick = () => { reglages.frein[id] = +b.dataset.securite; sauveReglages(); refaire(); vue.querySelector(`[data-securite="${b.dataset.securite}"]`).focus({ preventScroll: true }); });
     vue.querySelectorAll("[data-ans],[data-frein]").forEach(b => b.onclick = () => { const s = b.dataset.ans ? `[data-ans="${b.dataset.ans}"]` : `[data-frein="${b.dataset.frein}"]`; if (b.dataset.ans) mcAns = +b.dataset.ans; else mcPrudent = b.dataset.frein === "1"; refaire(); vue.querySelector(s).focus({ preventScroll: true }); });
     if (q("#b-plus")) q("#b-plus").onclick = () => { nbOrdres += 30; refaire(); };
     q("#b-form").onsubmit = e => {
-      e.preventDefault(); const c = Math.round(Math.min(1e7, Math.max(50, +q("#b-cap").value || 1000)));
+      e.preventDefault(); const c = borne(q("#b-cap").value);
       if (E && !confirm("Recommencer l’essai du " + B.nom + " avec " + argent(c) + " fictifs ? L’essai en cours sera effacé.")) return;
       essais[id] = { cap: c, jour: T[dernier(r.x)] }; outils.ecrire(CLE, essais); refaire();
     };
@@ -354,9 +425,10 @@
   window.JB_VUE_BOT = async function (vue, o, id) {
     outils = o; clearInterval(minuteur); nbOrdres = 6; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); if (!BOTS[id]) id = null;
     const dessine = () => {
-      if (!ici() || (document.activeElement && document.activeElement.id === "b-cap")) return;
+      if (!ici() || (document.activeElement && document.activeElement.tagName === "INPUT" && vue.contains(document.activeElement))) return;
       const y = scrollY, d = vue.querySelector("details"), ouvert = d && d.open; id ? dessineBot(vue, id) : dessineEnsemble(vue); if (ouvert && vue.querySelector("details")) vue.querySelector("details").open = true; scrollTo(0, y);
     };
+    if (!infos) fetch(SOURCE + "infos.json", { signal: AbortSignal.timeout(12000) }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.infos) { infos = d.infos; if (id && X[id]) dessine(); } }).catch(() => { });
     if (id) {
       if (!X[id]) vue.innerHTML = `<h1>${BOTS[id].nom}</h1><p class="doux">Les prix arrivent…</p>`;
       try { await charge(id); } catch (e) { if (ici()) vue.innerHTML = `<h1>${BOTS[id].nom}</h1><p>Les prix n’ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.</p><a class="btn" href="#/bot">Tous les bots</a>`; return; }

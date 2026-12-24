@@ -198,3 +198,14 @@ h1, h2, .vitrine h1, .vitrine h2 { font-weight: 700; }
 .bot-choix { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; } .bot-choix .segm button { min-height: 40px; padding: 5px 14px; }
 .bot-leg .f1, .bot-leg .f2 { height: 12px; border: 0; background: var(--jaune); opacity: .42; } .bot-leg .f2 { opacity: .18; }
 #b-machine .bot-face { margin-top: 18px; }
+
+/* ---------- Point du jour, presse, frein ---------- */
+.bot-jour { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+.bot-fil, .bot-presse { list-style: none; margin: 0 0 14px; padding: 0; } .bot-fil li, .bot-presse li { border-top: 1px solid var(--bord); }
+.bot-fil a { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: baseline; padding: 10px 0; color: var(--texte); text-decoration: none; } .bot-fil a:hover span { text-decoration: underline; }
+.bot-fil small, .bot-presse small { display: block; color: var(--doux); } .bot-fil em { font-style: normal; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--jaune); color: var(--sur-jaune); }
+.bot-neufs { font-weight: 700; margin: 0 0 8px; }
+.bot-presse li { padding: 10px 0; } .bot-presse a { color: var(--texte); text-underline-offset: 3px; }
+.bot-total td { font-weight: 800; } .bot-actif td { background: var(--jaune-fond); }
+.bot-titre { margin-top: 22px; }
+@media (max-width: 760px) { .bot-jour { grid-template-columns: minmax(0, 1fr); } }
