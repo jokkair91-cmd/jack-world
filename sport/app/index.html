@@ -9,11 +9,11 @@
 <link rel="icon" href="jack-sport.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
 <script data-jack-world-nav src="../../jack-world-nav.js" defer></script>
 <script src="../../jack-appli.js" defer></script>
-<script type="module" src="app.js?v=24"></script>
+<script type="module" src="app.js?v=25"></script>
 </head>
 <body>
 <header class="top">
@@ -205,10 +205,10 @@
       </div>
     </div>
     <div class="pl-side">
-      <p class="pl-label" id="pl-label"></p>
-      <h2 id="pl-name"></h2>
-      <div class="pl-dose" id="pl-dose"></div>
-      <div class="pl-count" id="pl-count" aria-live="polite"></div>
+      <div class="pl-tete" id="pl-tete">
+        <div class="pl-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="pl-arc" cx="60" cy="60" r="54" pathLength="100"/></svg><div class="pl-dose" id="pl-dose"></div></div>
+        <div class="pl-qui"><p class="pl-label" id="pl-label"></p><h2 id="pl-name"></h2><div class="pl-count" id="pl-count" aria-live="polite"></div></div>
+      </div>
       <ul class="pl-tips" id="pl-tips"></ul>
       <div class="pl-charge" id="pl-charge" hidden>
         <button type="button" data-kg="-1" aria-label="Moins lourd">−</button>

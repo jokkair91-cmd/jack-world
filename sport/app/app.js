@@ -1,6 +1,6 @@
 // JACK SPORT : l'appli (écrans, séances guidées, alimentation, suivi).
-import { Viewer } from './mannequin.js?v=24';
-import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=24';
+import { Viewer } from './mannequin.js?v=25';
+import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=25';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -79,26 +79,27 @@ let thumbV = null;
 const thumbCache = new Map();
 const queue = [];
 let busy = false;
-function thumbPhase(ex) { const n = ex.anim.frames.length; return ex.anim.thumb ?? (n > 1 ? 1 / n : 0); }
-function wantThumb(id, img) {
-  const k = S.look + ':' + id;
+function thumbPhase(ex) { const n = ex.anim.frames.length; return ex.anim.thumb ?? (ex.anim.cardio ? 0.2 : n > 1 ? 1 / n : 0); }
+// Un dessin s'écrit « squat », « squat@0.25 » (une étape précise) ou « squat! » (affiche : sans les muscles en vert)
+function wantThumb(cle, img) {
+  const k = S.look + ':' + cle;
   if (thumbCache.has(k)) { img.src = thumbCache.get(k); img.classList.add('on'); return; }
-  queue.push({ id, img });
+  queue.push(cle);
   pump();
 }
 function pump() {
   if (busy || !queue.length) return;
   busy = true;
   const next = () => {
-    const job = queue.shift();
-    if (!job) { busy = false; return; }
+    const cle = queue.shift();
+    if (!cle) { busy = false; return; }
     try {
-      if (!thumbV) { const c = document.createElement('canvas'); thumbV = new Viewer(c, { thumb: true, width: 260, height: 260, look: S.look, yaw: 34, pitch: 10 }); }
+      if (!thumbV) { const c = document.createElement('canvas'); thumbV = new Viewer(c, { thumb: true, width: 340, height: 340, look: S.look }); }
       if (thumbV.look !== S.look) thumbV.setLook(S.look);
-      const k = S.look + ':' + job.id;
-      if (!thumbCache.has(k)) thumbCache.set(k, thumbV.snapshot(EX[job.id], thumbPhase(EX[job.id])));
-      $$(`img[data-thumb="${job.id}"]`).forEach(i => { i.src = thumbCache.get(k); i.classList.add('on'); });
-    } catch (err) { console.warn('vignette', job.id, err); }
+      const k = S.look + ':' + cle, [, id, ph, sans] = /^([a-z-]+)(?:@([\d.]+))?(!)?$/.exec(cle), ex = EX[id];
+      if (!thumbCache.has(k)) thumbCache.set(k, thumbV.dessin(ex, ph ? +ph : thumbPhase(ex), ex.cardio ? 68 : 52, !sans));
+      $$(`img[data-thumb="${cle}"]`).forEach(i => { i.src = thumbCache.get(k); i.classList.add('on'); });
+    } catch (err) { console.warn('vignette', cle, err); }
     setTimeout(next, 16);
   };
   next();
@@ -106,6 +107,15 @@ function pump() {
 function refreshThumbs() { $$('img[data-thumb]').forEach(i => { i.classList.remove('on'); wantThumb(i.dataset.thumb, i); }); }
 const thumbImg = id => `<img data-thumb="${id}" alt="" loading="lazy">`;
 function hydrateThumbs(root) { $$('img[data-thumb]', root).forEach(i => wantThumb(i.dataset.thumb, i)); }
+
+// La planche : le geste en 2 ou 3 images
+function planche(e) {
+  const n = e.anim.frames.length, ph = e.anim.cardio ? [0, 0.33, 0.66] : n === 1 ? [0] : n === 2 ? (e.reps2 ? [0, 0.5] : [0, 0.27, 0.5]) : Array.from({ length: Math.min(n, 4) }, (_, i) => i / n);
+  return `<div class="planche n${ph.length}">${ph.map((p, i) => `<figure>${thumbImg(`${e.id}@${p}`)}${ph.length > 1 ? `<b>${i + 1}</b>` : ''}</figure>`).join('')}</div>`;
+}
+// L'affiche : le coach devant un disque vert
+const AFFICHE = { 'salle-5j': 'squat-barre', 'minceur-maison': 'jumping-jacks', 'minceur-salle': 'kettlebell-swing', 'masse-salle': 'developpe-militaire', 'masse-maison': 'curl', fessiers: 'squat-sumo', abdos: 'russian-twist', 'tonus-salle': 'goblet-squat', debutant: 'montees-genoux' };
+const affiche = id => `<span class="affiche" aria-hidden="true">${thumbImg(id + '!')}</span>`;
 
 // ---------- petits morceaux ----------
 const level = n => `<span class="lv" aria-label="Niveau ${n} sur 3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
@@ -126,6 +136,7 @@ function renderHome() {
   const autres = PROGRAMMES.filter(p => p.objectif === S.objectif && !reco.includes(p));
   if (!reco.length) reco = PROGRAMMES.filter(p => p.lieu === S.lieu).slice(0, 2);
   $('#reco').innerHTML = [...reco, ...autres].slice(0, 3).map(progCard).join('');
+  hydrateThumbs($('#reco'));
 }
 $('#objs').addEventListener('click', e => { const b = e.target.closest('[data-obj]'); if (!b) return; S.objectif = b.dataset.obj; save(); renderHome(); renderToday(); heroCycle(true); });
 $('#lieux').addEventListener('click', e => { const b = e.target.closest('[data-lieu]'); if (!b) return; S.lieu = b.dataset.lieu; save(); renderHome(); renderToday(); heroCycle(true); });
@@ -169,13 +180,13 @@ function renderToday() {
   const l = lundi(new Date()), st = statsData();
   const jours = Array.from({ length: 7 }, (_, i) => { const d = new Date(l); d.setDate(d.getDate() + i); return { on: st.jours.has(dayKey(d)), auj: dayKey(d) === dayKey(new Date()), j: 'LMMJVSD'[i] }; });
   const reste = S.but - st.cetteSemaine;
-  $('#today').innerHTML = `<div class="card today-s">
+  $('#today').innerHTML = `<div class="card today-s">${affiche(blocs.find(b => EX[b.ex].niveau > 1)?.ex || blocs[0].ex)}<div class="today-t">
       <p class="eyebrow">${n.reprise ? 'SÉANCE À REPRENDRE' : n.suivi ? 'TA PROCHAINE SÉANCE' : 'POUR COMMENCER'}</p>
       <h2>${esc(s.nom)}</h2>
       <p class="muted">${esc(n.p.nom)}${n.p.semaines > 1 ? ` · semaine ${n.w}, séance ${n.i + 1}` : ''} · ${n.reprise ? `arrêtée après ${Math.max(1, Math.round(n.reprise.elapsed / 60000))} min` : `environ ${Math.round(estimeMinutes(s, blocs, toursSemaine(s, n.w)))} min`}</p>
       <div class="today-ex">${blocs.slice(0, 5).map(b => `<button data-ex="${b.ex}" title="${esc(EX[b.ex].nom)}" aria-label="${esc(EX[b.ex].nom)}">${thumbImg(b.ex)}</button>`).join('')}</div>
       <div class="today-a"><button class="btn big" id="t-go">${ic('jouer')}<span>${n.reprise ? 'Reprendre' : 'Commencer'}</span></button><button class="ghost-btn" data-mesure>${ic('plus')}<span>Séance sur mesure</span></button>${n.reprise ? '<button class="link" id="t-oublie">Laisser tomber</button>' : n.p.perso ? '' : `<button class="link" data-prog="${n.p.id}">Voir le programme</button>`}</div>
-    </div>
+    </div></div>
     <div class="card today-w">
       <h2>Cette semaine</h2>
       <p class="but"><b>${st.cetteSemaine}</b> / ${S.but} séances</p>
@@ -479,15 +490,17 @@ function openExercise(id) {
   sheetEx = e;
   sheetCoachStop();
   $('#ex-txt').innerHTML = `
-    <p class="eyebrow">${e.lieu.map(l => LIEU[l]).join(' · ')} · ${esc(e.materiel)}</p>
+    <p class="eyebrow">${e.lieu.map(l => LIEU[l]).join(' · ')} · ${e.materiel === 'Aucun' ? 'Sans matériel' : esc(e.materiel)}</p>
     <h2 id="ex-title">${esc(e.nom)}</h2>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${zoneTags(e.zones)} ${level(e.niveau)}</div>
+    ${planche(e)}
     <h3>Comment faire</h3><ol>${e.etapes.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
     <h3>Les bons réflexes</h3><ul class="ok">${e.conseils.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
     <h3>À éviter</h3><ul class="ko">${e.erreurs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
     <h3>À ton niveau</h3>
     <div class="vari"><div><b style="color:var(--lime)">Plus facile</b>${esc(e.facile)}</div><div><b style="color:var(--lime)">Plus dur</b>${esc(e.dur)}</div></div>`;
   if (!dlg.open) dlg.showModal();
+  hydrateThumbs($('#ex-txt'));
   if (!detailV) detailV = new Viewer($('#ex-canvas'), { look: S.look });
   detailV.speed = +$('#ex-speed').value;
   detailV.setView('trois');
@@ -543,17 +556,18 @@ function progCard(p) {
   const o = OBJECTIFS[p.objectif];
   const total = p.semaines * p.seances.length;
   const pct = Math.round(progDone(p) / total * 100);
-  return `<button class="prog" data-prog="${p.id}">
+  return `<button class="prog" data-prog="${p.id}">${affiche(AFFICHE[p.id] || p.seances[0].blocs[0].ex)}<span class="prog-t">
     <span class="pill c">${ic(o.icone)}${o.nom}</span>
     <h3>${esc(p.nom)}</h3>
     <p>${esc(p.texte)}</p>
     <span class="meta"><span class="pill">${LIEU[p.lieu]}</span><span class="pill">${p.semaines} semaines</span><span class="pill">${p.parSemaine} séances / sem.</span>${level(p.niveau)}</span>
-    <span class="bar" aria-label="Avancement ${pct} %"><i style="width:${pct}%"></i></span>
+    <span class="bar" aria-label="Avancement ${pct} %"><i style="width:${pct}%"></i></span></span>
   </button>`;
 }
 function renderProgrammes() {
   $('#p-filtre').innerHTML = [['tout', 'Tous']].concat(Object.entries(OBJECTIFS).map(([k, o]) => [k, o.nom])).map(([k, n]) => `<button data-pf="${k}" aria-pressed="${pFiltre === k}">${n}</button>`).join('');
   $('#prog-grid').innerHTML = PROGRAMMES.filter(p => pFiltre === 'tout' || p.objectif === pFiltre).map(progCard).join('');
+  hydrateThumbs($('#prog-grid'));
   $('#mes-seances').innerHTML = S.perso.length ? `<h2>Mes séances</h2><ul class="blocs card">${S.perso.map((x, i) => `<li><b>${esc(x.s.nom)}</b><small class="muted">${x.s.blocs.map(b => esc(EX[b.ex].nom)).join(', ')}</small><button class="btn" data-perso="${i}">${ic('jouer')}<span>Lancer</span></button><button class="rond" data-perso-x="${i}" aria-label="Supprimer cette séance">${ic('croix')}</button></li>`).join('')}</ul>` : '';
 }
 $('#mes-seances').addEventListener('click', e => {
@@ -724,6 +738,7 @@ function startSession(prog, sIdx, week, reprise = null) {
     playerV.onBeat = n => onBeat(n);
   }
   playerV.setLook(S.look);
+  cadrePlayer();
   playerV.setView('trois');
   playerV.resize();
   setVoiceBtn();
@@ -734,6 +749,11 @@ function startSession(prog, sIdx, week, reprise = null) {
   Coach.attach($('#pl-coach'), playerV);
   showStep();
 }
+
+// le coach occupe tout l'écran ; on le décale à côté des textes
+function cadrePlayer() { if (playerV) { const pc = innerWidth > 980; playerV.decale = pc ? [0.19, 0.01] : [0, 0.075]; playerV.zoom = pc ? 1 : 1.42; } }
+window.addEventListener('resize', cadrePlayer);
+const anneau = f => { $('#pl-arc').style.strokeDashoffset = 100 - Math.max(0, Math.min(1, f)) * 100; };
 
 function poids() { return (S.poids.length ? S.poids[S.poids.length - 1].kg : S.nutri.poids) || 70; }
 
@@ -758,6 +778,8 @@ function showStep() {
   $('#pl-phase').classList.toggle('rest', isRest);
   $('#pl-label').textContent = st.intro ? 'Premier exercice' : isRest ? 'Prochain exercice' : st.label;
   $('#pl-name').textContent = ex.nom;
+  const tete = $('#pl-tete'); tete.classList.remove('entre'); void tete.offsetWidth; tete.classList.add('entre');
+  $('#player').classList.toggle('repos', isRest);
   showCharge(ex);
   $('#pl-plus').hidden = !isRest;
   $('#pl-tips').innerHTML = (isRest ? ex.etapes.slice(0, 2) : ex.conseils).map(t => `<li>${esc(t)}</li>`).join('');
@@ -781,7 +803,7 @@ function showStep() {
     tick(true);
   } else {
     P.left = 0;
-    dz.innerHTML = `0<small>/ ${st.reps} répétitions</small>`;
+    dz.classList.remove('long'); dz.innerHTML = `0<small>sur ${st.reps}</small>`; anneau(0);
     lab($('#pl-next'), 'ok', 'Fait');
     $('#pl-skip').hidden = false;
     $('#pl-count').textContent = 'Suis le rythme du coach : il compte avec toi.';
@@ -848,7 +870,7 @@ function scriptTimed(st, ex) {
 function onBeat(n) {
   const st = P.steps[P.i];
   if (!st || st.kind !== 'work' || !st.reps || n > st.reps || !$('#pl-end').hidden) return;
-  $('#pl-dose').innerHTML = `${n}<small>/ ${st.reps} répétitions</small>`;
+  $('#pl-dose').innerHTML = `${n}<small>sur ${st.reps}</small>`; anneau(n / st.reps);
   let t = String(n);
   if (n === st.reps) t = `${n} ! Bravo !`;
   else if (n === st.reps - 1) t = `${n}, dernière !`;
@@ -866,7 +888,10 @@ function onBeat(n) {
 
 function tick(first) {
   const st = P.steps[P.i];
-  $('#pl-dose').innerHTML = `${mmss(P.left)}<small>${P.left >= 100 ? 'minutes' : st.kind === 'rest' ? 's de repos' : P.left > 1 ? 'secondes' : 'seconde'}</small>`;
+  $('#pl-dose').innerHTML = `${mmss(P.left)}<small>${P.left >= 100 ? 'minutes' : st.kind === 'rest' ? 'secondes' : P.left > 1 ? 'secondes' : 'seconde'}</small>`;
+  $('#pl-dose').classList.toggle('long', P.left >= 100);
+  P.total = first ? Math.max(P.left, P.total && first === 'plus' ? P.total : 0) : P.total;
+  anneau(P.left / (P.total || 1));
   if (first) return;
   for (const c of P.cues[P.left] || []) Coach.say(c.text, { ...c, by: c.urgent ? 0 : Date.now() + (P.left - 3.5) * 1000 });
   if (P.left <= 3 && P.left > 0) { beep(660, 0.08); bigCount(P.left); }
@@ -983,7 +1008,7 @@ $('#pl-prev').addEventListener('click', () => { // revenir à l'exercice d'avant
   lab($('#pl-pause'), 'pause', 'Pause');
   showStep();
 });
-$('#pl-plus').addEventListener('click', () => { P.left += 15; tick(true); });
+$('#pl-plus').addEventListener('click', () => { P.left += 15; tick('plus'); });
 $('#pl-quit').addEventListener('click', () => {
   if (!$('#pl-end').hidden) return closePlayer();
   if (!P.paused) $('#pl-pause').click();
