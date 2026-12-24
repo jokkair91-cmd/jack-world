@@ -150,3 +150,13 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 700; } h1 { font-size: 1.7r
 .lab-miens { list-style: none; margin: 0; padding: 0; } .lab-miens li { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 13px 0; border-top: 1px solid var(--bord); } .lab-miens li > span:first-child { flex: 1 1 240px; } .lab-miens small { display: block; color: var(--doux); }
 @media (max-width: 900px) { .lab { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: no-preference) { .vue.entre { animation: entre .3s ease-out both; } @keyframes entre { from { opacity: 0; transform: translateY(10px); } } }
+
+/* ---------- L'analyste ---------- */
+.an-filtres { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 12px; } .an-filtres .champ { flex: 1 1 220px; max-width: 340px; margin: 0; } .an-coche { display: flex; gap: 9px; align-items: center; min-height: 44px; font-weight: 600; font-size: .95rem; cursor: pointer; } .an-coche input { width: 20px; height: 20px; accent-color: var(--jaune); }
+.an-liste a, .an-panier a { font-weight: 700; } .an-liste th { white-space: normal; max-width: 130px; vertical-align: bottom; }
+.an-retour { margin: 4px 0; font-size: .92rem; } .an-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 4px 20px; margin-bottom: 14px; } .an-tete h1 { margin: 0; } .an-tete .at-prix { text-align: right; }
+.an-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 32px; }
+.an-points { list-style: none; margin: 0 0 8px; padding: 0; } .an-points li { position: relative; padding: 10px 0 10px 24px; border-top: 1px solid var(--bord); } .an-points li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: var(--doux); } .an-points.bon li::before { background: var(--vert); } .an-points.mal li::before { background: var(--rouge); border-radius: 2px; } .an-points b { display: block; line-height: 1.35; } .an-points small { color: var(--doux); font-size: .92rem; }
+.an-panier input { width: 84px; padding: 7px 9px; border-radius: 9px; border: 1px solid var(--bord); background: var(--carte2); text-align: right; }
+@media (max-width: 760px) { .nav a { font-size: .74rem; } }
+@media (max-width: 600px) { .an-liste:not(.tri-chute) :is(th, td):nth-child(4), .an-liste.tri-chute :is(th, td):nth-child(3) { display: none; } }
