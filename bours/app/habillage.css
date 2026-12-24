@@ -178,3 +178,18 @@ h1, h2, .vitrine h1, .vitrine h2 { font-weight: 700; }
 /* 8 entrées dans le menu : sur écran moyen, le texte seul */
 @media (min-width: 901px) and (max-width: 1320px) { .nav-ico { display: none; } .nav a { padding: 8px 10px; font-size: .95rem; } }
 @media (min-width: 901px) and (max-width: 1040px) { .nav a { padding: 8px 6px; font-size: .86rem; } .entete { gap: 8px; padding: 6px 12px; } }
+
+/* ---------- Plusieurs bots ---------- */
+.bots-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; margin-bottom: 16px; }
+.bot-carte { display: flex; flex-direction: column; gap: 14px; margin: 0; text-decoration: none; color: var(--texte); } .bot-carte:hover { border-color: var(--jaune); }
+.bot-carte-tete b { display: block; font: 700 1.3rem/1.2 var(--titre); } .bot-carte-tete small, .bot-duel small { color: var(--doux); }
+.bot-fait { flex: 1; line-height: 1.45; }
+.bot-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .bot-duel small { display: block; } .bot-duel b { font: 700 1.35rem/1.3 var(--titre); }
+.bot-duel + .bot-duel b { font-size: 1.05rem; }
+.bot-bas { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--bord); color: var(--doux); font-size: .92rem; }
+.bot-onglets { display: flex; gap: 6px; overflow-x: auto; margin: 0 -4px 4px; padding: 4px; scrollbar-width: none; }
+.bot-onglets a { flex: none; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--bord); background: var(--carte); color: var(--doux); text-decoration: none; font-weight: 700; font-size: .92rem; }
+.bot-onglets a:hover { color: var(--texte); } .bot-onglets a.on { color: var(--sur-jaune); background: var(--jaune); border-color: transparent; }
+.bot-leg .mo { border-color: var(--jaune); border-top-style: dashed; }
+.bot-face { max-width: 620px; margin-bottom: 18px; } .bot-face td:nth-child(2) { font-weight: 800; }
+.bot-form + .bot-note { margin-top: 14px; }

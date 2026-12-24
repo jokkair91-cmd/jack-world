@@ -168,7 +168,7 @@
   }
 
   /* ---------- navigation ---------- */
-  const NAV = [["accueil", "🏠", "Accueil"], ["apprendre", "📚", "Apprendre"], ["cartes", "🃏", "Réviser"], ["simulateur", "📈", "Simulateur"], ["bot", "🤖", "Le bot"], ["jackworld", "🌍", "Jack World"], ["glossaire", "🔎", "Glossaire"], ["reglages", "⚙️", "Réglages"]];
+  const NAV = [["accueil", "🏠", "Accueil"], ["apprendre", "📚", "Apprendre"], ["cartes", "🃏", "Réviser"], ["simulateur", "📈", "Simulateur"], ["bot", "🤖", "Les bots"], ["jackworld", "🌍", "Jack World"], ["glossaire", "🔎", "Glossaire"], ["reglages", "⚙️", "Réglages"]];
   function majNav(v) {
     const h = location.hash;
     const actif = ["lecon", "quiz", "test"].includes(v) ? (/\/jw(\/|$)/.test(h) ? "jackworld" : "apprendre") : v;
@@ -183,7 +183,7 @@
       document.body.dataset.marche = a >= b ? "hausse" : "baisse"; } // Léon vert ou rouge selon le marché
     const vue = $("#vue");
     vue.className = "vue vue-" + v;
-    ({ accueil: vueAccueil, apprendre: vueApprendre, lecon: () => vueLecon(h[1], h[2]), quiz: () => vueQuiz("lecon", h[1], h[2]), test: () => vueQuiz("test", h[1]), cartes: vueCartes, glossaire: vueGlossaire, simulateur: vueSimulateur, bot: v => window.JB_VUE_BOT(v, { jack, ecrire }), jackworld: vueJackWorld, reglages: vueReglages }[v] || vueAccueil)(vue);
+    ({ accueil: vueAccueil, apprendre: vueApprendre, lecon: () => vueLecon(h[1], h[2]), quiz: () => vueQuiz("lecon", h[1], h[2]), test: () => vueQuiz("test", h[1]), cartes: vueCartes, glossaire: vueGlossaire, simulateur: vueSimulateur, bot: v => window.JB_VUE_BOT(v, { jack, ecrire }, h[1]), jackworld: vueJackWorld, reglages: vueReglages }[v] || vueAccueil)(vue);
     window.scrollTo(0, 0);
   }
 
@@ -236,7 +236,7 @@
       </div>
       <a class="carte jw-banniere" href="#/bot">
         <img src="images/menu/bot.webp" alt="">
-        <div><b>Le bot</b><small>Il suit 12 vraies cryptos avec de l'argent fictif. Regarde ce qu'il achète aujourd'hui, et pourquoi.</small></div>
+        <div><b>Les bots</b><small>Cryptos, ETF, or et actions : quatre bots sur de vrais marchés, avec de l'argent fictif. Regarde ce qu'ils achètent, et pourquoi.</small></div>
       </a>
       <a class="carte jw-banniere" href="#/jackworld">
         <img src="images/jack/jw.png" alt="">
