@@ -19,6 +19,7 @@ export const ZONES = {
 const SQ_UP = { sh: -20, el: -20 };
 const SQ_DOWN = { hip: -95, knee: 125, spine: 42, head: -28, sh: -132, el: -5 };
 const PLANK_HIGH = { rx: 66, sh: -88, shA: 12, el: 0, head: -10 };
+const MC = { rx: 78, sh: -84, shA: 6, el: 0, head: -14 };
 const SUPINE_KNEES = { rx: -90, hip: -50, knee: 100, ank: 40 };
 const QUAD = { rx: 76, sh: -76, shA: 6, el: 0, hip: -76, knee: 90, ank: 60, head: -14 };
 const BENT = { spine: 52, hip: -45, knee: 30, head: -35 };
@@ -36,7 +37,7 @@ export const EXERCICES = [
     conseils: ['Serre les fesses et le ventre : le corps reste une planche.', 'Regarde un peu devant tes mains.'],
     erreurs: ['Les fesses trop hautes ou le ventre qui tombe.', 'Descendre à moitié.'],
     facile: 'Pompes sur les genoux ou les mains sur une table.', dur: 'Pieds surélevés sur une chaise.',
-    anim: { dur: 2.2, frames: [PLANK_HIGH, { rx: 84, sh: -35, shA: 30, el: -62, head: -15 }] } },
+    anim: { dur: 2.2, props: ['tapis'], frames: [PLANK_HIGH, { rx: 84, sh: -35, shA: 30, el: -62, head: -15 }] } },
   { id: 'pompes-genoux', nom: 'Pompes sur les genoux', lieu: ['maison'], zones: ['pectoraux', 'triceps'], niveau: 1, materiel: 'Un tapis', type: 'reps', met: 5,
     etapes: ['Genoux au sol, mains sous les épaules un peu plus larges.', 'Le corps forme une ligne des genoux à la tête.', 'Descends la poitrine vers le sol.', 'Remonte bras tendus.'],
     conseils: ['Parfait pour débuter les pompes.', 'Va lentement en descendant.'],
@@ -66,13 +67,13 @@ export const EXERCICES = [
     conseils: ['Les épaules restent au-dessus des mains.', 'Commence lentement puis accélère.'],
     erreurs: ['Les fesses qui montent.', 'Les pieds qui ne reviennent pas en arrière.'],
     facile: 'Mains sur une chaise, plus lentement.', dur: 'Accélère ou ramène le genou vers le coude opposé.',
-    anim: { dur: 0.9, hold: 0.05, frames: [{ ...PLANK_HIGH, sh: -90, el: 0, lHip: -95, lKnee: 105, lAnk: 0 }, { ...PLANK_HIGH, sh: -90, el: 0, rHip: -95, rKnee: 105, rAnk: 0 }] } },
+    anim: { dur: 0.9, hold: 0.05, props: ['tapis'], frames: [{ ...MC, lHip: -128, lKnee: 145, lAnk: -10, rHip: -23, rKnee: 2, rAnk: 0 }, { ...MC, hip: -76, knee: 116, ank: 10 }, { ...MC, rHip: -128, rKnee: 145, rAnk: -10, lHip: -23, lKnee: 2, lAnk: 0 }, { ...MC, hip: -76, knee: 116, ank: 10 }] } },
   { id: 'burpees', nom: 'Burpees', lieu: ['maison', 'salle'], zones: ['cardio', 'cuisses', 'pectoraux'], niveau: 3, materiel: 'Aucun', type: 'reps', met: 8,
     etapes: ['Debout, descends en squat et pose les mains au sol.', 'Saute les pieds en arrière en position de pompe.', 'Ramène les pieds vers les mains.', 'Remonte en sautant, bras en l\'air.'],
     conseils: ['Garde le ventre serré en planche.', 'Mieux vaut lent et propre que rapide et mal fait.'],
     erreurs: ['Le dos qui s\'affaisse en planche.', 'Atterrir lourdement.'],
     facile: 'Sans saut : recule un pied après l\'autre.', dur: 'Ajoute une pompe en bas.',
-    anim: { dur: 3.2, hold: 0.08, frames: [{}, { hip: -115, knee: 125, spine: 65, sh: -70, el: 0, head: -30 }, { rx: 66, sh: -90, el: 0, head: -10 }, { hip: -115, knee: 125, spine: 65, sh: -70, el: 0, head: -30 }, { sh: -165, shA: 20, lift: 0.28, ank: 30 }] } },
+    anim: { dur: 4.4, hold: 0.06, props: ['tapis'], frames: [{}, { hip: -122, knee: 136, spine: 70, sh: -92, el: 0, head: -40 }, { rx: 66, sh: -90, el: 0, head: -10 }, { hip: -122, knee: 136, spine: 70, sh: -92, el: 0, head: -40 }, { sh: -165, shA: 20, lift: 0.28, ank: 30 }] } },
   { id: 'crunch', nom: 'Crunch', lieu: ['maison', 'salle'], zones: ['abdos'], niveau: 1, materiel: 'Un tapis', type: 'reps', met: 3.8,
     etapes: ['Allongé sur le dos, genoux pliés, pieds au sol.', 'Croise les bras sur la poitrine.', 'Enroule le haut du dos en décollant les épaules.', 'Redescends doucement.'],
     conseils: ['Souffle en montant.', 'Le bas du dos reste collé au sol.'],
@@ -84,7 +85,7 @@ export const EXERCICES = [
     conseils: ['Pousse avec les talons, pas les orteils.', 'Ne creuse pas le bas du dos en haut.'],
     erreurs: ['Monter trop haut en cambrant.', 'Les genoux qui s\'écartent.'],
     facile: 'Monte moins haut.', dur: 'Sur une seule jambe ou avec un poids sur les hanches.',
-    anim: { dur: 2.4, props: ['tapis'], frames: [{ ...SUPINE_KNEES, sh: 0, shA: 12, el: 0 }, { rx: -116, hip: 0, knee: 115, ank: 0, sh: 25, shA: 12, el: 0 }] } },
+    anim: { dur: 2.4, props: ['tapis'], frames: [{ ...SUPINE_KNEES, sh: 0, shA: 12, el: 0 }, { rx: -116, hip: 0, knee: 115, ank: 0, sh: 25, shA: 12, el: 0, head: 24 }] } },
   { id: 'superman', nom: 'Superman', lieu: ['maison', 'salle'], zones: ['dos', 'fessiers'], niveau: 1, materiel: 'Un tapis', type: 'reps', met: 3.5,
     etapes: ['Allongé sur le ventre, bras tendus devant.', 'Lève en même temps les bras, la poitrine et les jambes.', 'Tiens deux secondes.', 'Redescends doucement.'],
     conseils: ['Regarde le sol pour protéger la nuque.', 'Le mouvement est petit : c\'est normal.'],
@@ -209,13 +210,13 @@ export const EXERCICES = [
     conseils: ['Pas réussi ? Fais juste la descente lentement.', 'Évite de te balancer.'],
     erreurs: ['Monter avec l\'élan des jambes.', 'Remonter à moitié.'],
     facile: 'Avec un élastique sous les pieds, ou seulement la descente.', dur: 'Avec un sac lesté.',
-    anim: { dur: 2.8, mode: 'hang', H: 2.15, props: ['barre-traction'], frames: [{ sh: -178, shA: 22, el: 0, hip: -10, knee: 35, ank: 20 }, { sh: -118, shA: 28, el: -62, hip: -15, knee: 40, ank: 20, head: -10 }] } },
+    anim: { dur: 2.8, mode: 'hang', H: 2.32, props: ['barre-traction'], frames: [{ sh: -178, shA: 22, el: 0, hip: -10, knee: 35, ank: 20 }, { sh: -118, shA: 28, el: -62, hip: -15, knee: 40, ank: 20, head: -10 }] } },
   { id: 'hip-thrust', nom: 'Hip thrust', lieu: ['salle'], zones: ['fessiers', 'cuisses'], niveau: 2, materiel: 'Barre (avec mousse)', type: 'reps', met: 4,
     etapes: ['Barre posée sur les hanches, protégée par une mousse.', 'Pieds à plat, genoux pliés.', 'Pousse les hanches vers le plafond.', 'Serre les fesses en haut puis redescends.'],
     conseils: ['Le menton reste rentré.', 'En haut, les tibias sont verticaux.'],
     erreurs: ['Cambrer le bas du dos.', 'Pousser sur les orteils.'],
     facile: 'Pont fessier sans barre.', dur: 'Ajoute du poids ou une pause en haut.',
-    anim: { dur: 2.6, props: ['barre-hanches', 'tapis'], frames: [{ ...SUPINE_KNEES, sh: 0, shA: 18, el: 0 }, { rx: -116, hip: 0, knee: 115, ank: 0, sh: 25, shA: 18, el: 0 }] } },
+    anim: { dur: 2.6, props: ['barre-hanches', 'tapis'], frames: [{ ...SUPINE_KNEES, sh: 0, shA: 18, el: 0 }, { rx: -116, hip: 0, knee: 115, ank: 0, sh: 25, shA: 18, el: 0, head: 24 }] } },
   { id: 'kettlebell-swing', nom: 'Kettlebell swing', lieu: ['salle', 'maison'], zones: ['fessiers', 'dos', 'cardio'], niveau: 2, materiel: 'Kettlebell', type: 'reps', met: 9,
     etapes: ['Pieds un peu plus larges que les hanches, kettlebell à deux mains.', 'Fais passer le poids entre les jambes en poussant les fesses en arrière.', 'Pousse les hanches vers l\'avant d\'un coup pour lancer le poids.', 'Le poids monte à hauteur de poitrine, bras tendus.'],
     conseils: ['Ce sont les hanches qui lancent, pas les bras.', 'Dos plat tout le temps.'],

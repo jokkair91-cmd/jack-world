@@ -1,6 +1,6 @@
 // JACK SPORT : l'appli (écrans, séances guidées, alimentation, suivi).
-import { Viewer } from './mannequin.js?v=26';
-import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=26';
+import { Viewer } from './mannequin.js?v=28';
+import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=28';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -97,7 +97,7 @@ function pump() {
       if (!thumbV) { const c = document.createElement('canvas'); thumbV = new Viewer(c, { thumb: true, width: 340, height: 340, look: S.look }); }
       if (thumbV.look !== S.look) thumbV.setLook(S.look);
       const k = S.look + ':' + cle, [, id, ph, sans] = /^([a-z-]+)(?:@([\d.]+))?(!)?$/.exec(cle), ex = EX[id];
-      if (!thumbCache.has(k)) thumbCache.set(k, thumbV.dessin(ex, ph ? +ph : thumbPhase(ex), ex.cardio ? 68 : 52, !sans));
+      if (!thumbCache.has(k)) thumbCache.set(k, thumbV.dessin(ex, ph ? +ph : thumbPhase(ex), ex.cardio ? 68 : 52, !sans, !ph));
       $$(`img[data-thumb="${cle}"]`).forEach(i => { i.src = thumbCache.get(k); i.classList.add('on'); });
     } catch (err) { console.warn('vignette', cle, err); }
     setTimeout(next, 16);
@@ -148,10 +148,12 @@ function heroCycle(reset) {
   if (reset) heroI = 0;
   const ex = list[heroI % list.length];
   heroI++;
+  heroV.onCycle = null;
   heroV.setExercise(ex);
   $('#hero-name').textContent = ex.nom;
   clearTimeout(heroTimer);
-  heroTimer = setTimeout(() => heroCycle(false), 7000);
+  // il finit sa répétition avant de passer à autre chose
+  heroTimer = setTimeout(() => { heroV.onCycle = () => heroCycle(false); }, 15000);
 }
 
 function renderHomeStats() {
@@ -502,9 +504,10 @@ function openExercise(id) {
   if (!dlg.open) dlg.showModal();
   hydrateThumbs($('#ex-txt'));
   if (!detailV) detailV = new Viewer($('#ex-canvas'), { look: S.look });
+  detailV.cadre = [0.9, 0.7];
   detailV.speed = +$('#ex-speed').value;
   detailV.setView('trois');
-  detailV.setExercise(e);
+  detailV.setExercise(e, { rythme: 1.7 });
   detailV.resize();
   detailV.start();
   $('.sheet-txt').scrollTop = 0;
@@ -751,7 +754,7 @@ function startSession(prog, sIdx, week, reprise = null) {
 }
 
 // le coach occupe tout l'écran ; on le décale à côté des textes
-function cadrePlayer() { if (playerV) { const pc = innerWidth > 980; playerV.decale = pc ? [0.19, 0.01] : [0, 0.075]; playerV.zoom = pc ? 1 : 1.42; } }
+function cadrePlayer() { if (playerV) { const pc = innerWidth > 980; playerV.decale = pc ? [0.19, -0.02] : [0, 0.045]; playerV.cadre = pc ? [0.56, 0.78] : [0.94, 0.5]; } }
 window.addEventListener('resize', cadrePlayer);
 const anneau = f => { $('#pl-arc').style.strokeDashoffset = 100 - Math.max(0, Math.min(1, f)) * 100; };
 
@@ -772,7 +775,8 @@ function showStep() {
   playerV.setPaused(false);
   playerV.speed = isRest ? 0.6 : 1; // pendant le repos, le coach montre le prochain exercice au ralenti
   Music.rest(isRest);
-  playerV.setExercise(ex);
+  // après l'effort, s'il y a le temps, il reprend son souffle avant de montrer la suite
+  playerV.setExercise(ex, { souffler: isRest && !st.intro && st.sec >= 30 && prev?.kind === 'work', rythme: isRest ? 1.15 : 1.7 });
   playerV.start();
   $('#pl-phase').textContent = st.intro ? 'PRÊT ?' : isRest ? 'REPOS' : 'À TOI';
   $('#pl-phase').classList.toggle('rest', isRest);
@@ -955,7 +959,7 @@ function finish(partiel) {
   // le coach fait la fête avec toi
   playerV.setPaused(false);
   playerV.speed = 1;
-  playerV.setExercise(FETE);
+  playerV.setExercise(FETE, { rythme: 1.7 });
   playerV.setView('face');
   $('#pl-phase').textContent = 'BRAVO !';
   $('#pl-phase').classList.remove('rest');
@@ -1214,6 +1218,7 @@ function boot() {
   renderNutri();
   try {
     heroV = new Viewer($('#hero-canvas'), { look: S.look, spin: true });
+    heroV.cadre = [0.9, 0.74];
     heroCycle(true);
     heroV.start();
   } catch (err) {
