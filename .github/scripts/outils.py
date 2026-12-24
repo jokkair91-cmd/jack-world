@@ -46,7 +46,7 @@ def scan():
     ecrit("scan.json", {"maj": MAJ, "debut": debut.isoformat(), "jours": [(j - debut).days for j in jours], "noms": {s: noms[s] for s in P}, "pays": {s: pays[s] for s in P}, "devise": dev, "change": ligne(fx), "prix": {s: ligne(o) for s, o in P.items()}})
 
 def resultats():
-    champs = ["TotalRevenue", "NetIncome", "DilutedEPS"]; R = {}
+    champs = ["OperatingRevenue", "NetIncome"]; R = {}
     types = ",".join(a + c for a in ("quarterly", "annual") for c in champs); p1 = int(time.time()) - 6 * 366 * 86400
     for s in noms:
         b = lire(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{urllib.parse.quote(s)}?symbol={urllib.parse.quote(s)}&type={types}&period1={p1}&period2={int(time.time())}", 2); time.sleep(.5)
@@ -57,7 +57,7 @@ def resultats():
             t = bloc["meta"]["type"][0]
             for v in bloc.get(t) or []:
                 if not v: continue
-                k = "an" if t.startswith("annual") else "tri"; c = {"TotalRevenue": "ventes", "NetIncome": "benef", "DilutedEPS": "bpa"}[t.replace("annual", "").replace("quarterly", "")]
+                k = "an" if t.startswith("annual") else "tri"; c = {"OperatingRevenue": "ventes", "NetIncome": "benef"}[t.replace("annual", "").replace("quarterly", "")]
                 r.setdefault(k, {}).setdefault(v["asOfDate"], {})[c] = v["reportedValue"]["raw"]; r["devise"] = v.get("currencyCode")
         o = {k: [dict(d=d, **x) for d, x in sorted(r.get(k, {}).items()) if "ventes" in x or "benef" in x][-6:] for k in ("tri", "an")}
         if o["an"] or o["tri"]: R[s] = {"devise": r.get("devise"), **o}
@@ -93,7 +93,7 @@ def elus():
         z = zipfile.ZipFile(io.BytesIO(b)); x = ET.fromstring(z.read([n for n in z.namelist() if n.lower().endswith(".xml")][0]))
         for m in x.iter("Member"):
             f = {c.tag: (c.text or "").strip() for c in m}
-            if f.get("FilingType") == "P" and f.get("FilingDate"): F.append((jour(f["FilingDate"]), f["DocID"], f.get("Year") or an, f"{f.get('First', '')} {f.get('Last', '')}".strip(), f.get("StateDst", "")))
+            if f.get("FilingType") == "P" and f.get("FilingDate"): F.append((jour(f["FilingDate"]), f["DocID"], f.get("Year") or an, " ".join(m for m in f"{f.get('First', '')} {f.get('Last', '')}".split() if m.strip(".").lower() not in ("mr", "mrs", "ms", "dr", "hon")), f.get("StateDst", "")))
     F.sort(reverse=True); limite = (NOW - dt.timedelta(days=75)).date().isoformat(); L = [f for f in F if f[0] >= limite][:90]; pel = [f for f in F if f[3].lower().endswith("pelosi") and f not in L][:6]; O = []; vides = 0
     for depot, doc, an, nom, etat in L + pel:
         u = f"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{an}/{doc}.pdf"; b = lire(u, 2); time.sleep(.4)
@@ -101,10 +101,13 @@ def elus():
         with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
             t.write(b); t.flush(); txt = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, timeout=60).stdout.decode("utf8", "replace")
         r = declaration(txt); vides += not r
+        r = [y for y in r if y["genre"] in ("ST", "OP", "EF", None) or y["sym"]]
         for y in r:
-            if y["genre"] in ("ST", "OP", "EF", None) or y["sym"]: O.append({**y, "elu": nom, "etat": etat, "depot": depot, "u": u})
+            if y["date"] > depot: y["date"] = None  # date impossible dans la déclaration d'origine
+        gros = sorted(r, key=lambda y: -(y["de"] or 0))[:12]  # les 12 plus grosses par déclaration, pour que personne ne remplisse la liste
+        for y in gros: O.append({**y, "elu": nom, "etat": etat, "depot": depot, "u": u, "autres": len(r) - len(gros)})
     print("élus :", len(L), "déclarations,", len(O), "opérations,", vides, "illisibles (scannées)")
-    if O: O.sort(key=lambda o: (o["depot"], o["date"]), reverse=True); ecrit("elus.json", {"maj": MAJ, "operations": O[:400]})
+    if O: O.sort(key=lambda o: (o["depot"], o["elu"], o["de"] or 0), reverse=True); ecrit("elus.json", {"maj": MAJ, "operations": O[:400]})
 
 ko = []
 for f in (scan, resultats, elus):
