@@ -46,7 +46,7 @@ def scan():
     ecrit("scan.json", {"maj": MAJ, "debut": debut.isoformat(), "jours": [(j - debut).days for j in jours], "noms": {s: noms[s] for s in P}, "pays": {s: pays[s] for s in P}, "devise": dev, "change": ligne(fx), "prix": {s: ligne(o) for s, o in P.items()}})
 
 def resultats():
-    champs = ["OperatingRevenue", "NetIncome"]; R = {}
+    noms_c = {"OperatingRevenue": "ventes", "NetIncome": "benef", "OrdinarySharesNumber": "titres", "CashDividendsPaid": "div", "TotalDebt": "dette", "CashAndCashEquivalents": "caisse"}; champs = list(noms_c); R = {}
     types = ",".join(a + c for a in ("quarterly", "annual") for c in champs); p1 = int(time.time()) - 6 * 366 * 86400
     for s in noms:
         b = lire(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{urllib.parse.quote(s)}?symbol={urllib.parse.quote(s)}&type={types}&period1={p1}&period2={int(time.time())}", 2); time.sleep(.5)
@@ -57,10 +57,11 @@ def resultats():
             t = bloc["meta"]["type"][0]
             for v in bloc.get(t) or []:
                 if not v: continue
-                k = "an" if t.startswith("annual") else "tri"; c = {"OperatingRevenue": "ventes", "NetIncome": "benef"}[t.replace("annual", "").replace("quarterly", "")]
+                k = "an" if t.startswith("annual") else "tri"; c = noms_c[t.replace("annual", "").replace("quarterly", "")]
                 r.setdefault(k, {}).setdefault(v["asOfDate"], {})[c] = v["reportedValue"]["raw"]; r["devise"] = v.get("currencyCode")
         o = {k: [dict(d=d, **x) for d, x in sorted(r.get(k, {}).items()) if "ventes" in x or "benef" in x][-6:] for k in ("tri", "an")}
-        if o["an"] or o["tri"]: R[s] = {"devise": r.get("devise"), **o}
+        titres = [(d, x["titres"]) for k in ("an", "tri") for d, x in r.get(k, {}).items() if x.get("titres")]
+        if o["an"] or o["tri"]: R[s] = {"devise": r.get("devise"), "titres": max(titres)[1] if titres else None, **o}
     print("résultats", len(R)); 
     if len(R) >= 40: ecrit("resultats.json", {"maj": MAJ, "noms": {s: noms[s] for s in R}, "resultats": R})
 
