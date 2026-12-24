@@ -59,6 +59,7 @@
   function monte() {
     M = []; const s = D.scan, met = (k, sym, nom, groupe, dev, P, T, direct) => { let i = P.length - 1; while (i > 0 && P[i] == null) i--; if (i > 220) M.push({ k: k + "|" + sym, sym, nom, groupe, dev, P, T, i, px: direct || P[i], entier: k !== "crypto" }); };
     for (const c in s.prix) met("scan", c, s.noms[c], s.pays[c] === "France" ? "Actions françaises" : s.pays[c] === "Europe" ? "Actions européennes" : "Actions américaines", s.devise[c] === "USD" ? "$" : "€", s.prix[c], D.T);
+    for (const c in s.plus || {}) { const x = s.plus[c]; met("plus", c, x.nom, x.groupe, x.devise === "USD" ? "$" : "€", x.prix, D.T); }
     for (const [id, g] of [["etf", "ETF"], ["matieres", "Or et matières"], ["crypto", "Cryptos"]]) { const x = K.k.X[id], B = K.BOTS[id]; if (x) for (const c in B.noms) met(id, c, id === "etf" ? "ETF " + B.noms[c] : B.noms[c], g, B.devise, x.P[c], x.T, x.direct[c]); }
     parCle = Object.fromEntries(M.map(m => [m.k, m])); if (!parCle[A.marche]) A.marche = M[0].k;
   }
@@ -296,7 +297,7 @@
   function ajoute(m, p) { A.alertes = A.alertes.filter(a => !(a.k === m.k && a.prix === p)); A.alertes.unshift({ k: m.k, prix: p, sens: p >= m.px ? 1 : -1, t: Date.now() }); A.alertes.length = Math.min(A.alertes.length, 30); garde(); }
 
   window.JB_ATELIER = {
-    carteOutils, async donnees() { await Promise.all([M.length ? 0 : charge(), ...["infos", "resultats", "elus", "bulletin"].map(n => lit(n).catch(() => 0))]); return { D, M, parCle }; }, quitte() { page = null; tour++; }, 
+    carteOutils, async donnees() { await Promise.all([M.length ? 0 : charge(), ...["infos", "resultats", "elus", "bulletin"].map(n => lit(n).catch(() => 0))]); await Promise.race([K.k.enDirect(), new Promise(r => setTimeout(r, 7000))]); monte(); return { D, M, parCle }; }, quitte() { page = null; tour++; }, 
     async vue(vue, o, quoi, s) {
       outils = o; vueA = vue; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); page = quoi === "trader" ? "trader" : PAGES[s] ? s : ""; ecoute(vue);
       if (!page) return dessineTous(vue); const titre = page === "trader" ? "Bot Trader" : T11.find(t => t[0] === page)[1];
