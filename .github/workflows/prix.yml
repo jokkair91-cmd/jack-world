@@ -1,0 +1,34 @@
+name: Prix des bots Jack Bours
+on:
+  schedule:
+    - cron: "47 21 * * 1-5" # chaque soir de semaine, après la fermeture de New York
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/scripts/prix.py", ".github/workflows/prix.yml"]
+permissions:
+  contents: write
+concurrency: prix
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reprendre les derniers prix
+        run: |
+          mkdir -p /tmp/prix
+          git fetch --depth 1 origin prix && git archive FETCH_HEAD | tar -x -C /tmp/prix || true
+      - name: Récupérer les prix
+        id: prix
+        continue-on-error: true
+        run: python3 .github/scripts/prix.py /tmp/prix
+      - name: Publier sur la branche prix
+        run: |
+          cd /tmp/prix && ls *.json
+          git init -q -b prix && git add -A
+          git -c user.name="robot-prix" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Prix du jour"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prix
+      - name: Signaler un prix manquant
+        if: steps.prix.outcome == 'failure'
+        run: exit 1
