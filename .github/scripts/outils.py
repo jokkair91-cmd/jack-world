@@ -40,6 +40,18 @@ def prix(sym, debut):
         return d["meta"].get("currency"), o
     except Exception as e: print(sym, "illisible", e, flush=True); return None, {}
 
+# Cote trop récente ou trop peu échangée : les jours manquants viennent du même fonds sur une autre place
+JUMEAU = {"10A4.DU": "6AQQ.DE"}
+def complete(o, j):
+    r = {}; avant = None; f = 1.0
+    for d in sorted(j):  # une part divisée en plusieurs (chute de plus de 80 % en un jour) est recollée
+        if avant and j[d] < avant * .2: f *= avant / j[d]
+        avant = j[d]; r[d] = j[d] * f
+    communs = [d for d in o if d in r]
+    if not communs: return o
+    k = sorted(o[d] / r[d] for d in communs)[len(communs) // 2]; print("jumeau", len(o), "+", len(r), "rapport", round(k, 3), "écart max", round(max(abs(o[d] / r[d] / k - 1) for d in communs), 3), flush=True)
+    return {**{d: x * k for d, x in r.items()}, **o}
+
 def scan():
     debut = dt.date(2021, 7, 1); fx = prix("EURUSD=X", debut)[1]; P = {}; dev = {}
     for s in noms:
@@ -49,6 +61,7 @@ def scan():
     E = {}; devE = {}
     for s in PLUS:
         c, o = prix(s, debut); time.sleep(.5)
+        if s in JUMEAU: o = complete(o, prix(JUMEAU[s], debut)[1]); time.sleep(.5)
         if c in ("EUR", "USD") and len(o) > 210: E[s] = o; devE[s] = c
         else: print("écarté (en plus)", s, c, len(o), flush=True)
     if len(P) < .8 * len(noms) or len(fx) < 300: print("scan incomplet", len(P)); return
