@@ -183,7 +183,8 @@
       document.body.dataset.marche = a >= b ? "hausse" : "baisse"; } // Léon vert ou rouge selon le marché
     const vue = $("#vue");
     vue.className = "vue vue-" + v;
-    ({ accueil: vueAccueil, apprendre: vueApprendre, lecon: () => vueLecon(h[1], h[2]), quiz: () => vueQuiz("lecon", h[1], h[2]), test: () => vueQuiz("test", h[1]), cartes: vueCartes, glossaire: vueGlossaire, simulateur: vueSimulateur, bot: v => window.JB_VUE_BOT(v, { jack, ecrire }, h[1]), jackworld: vueJackWorld, reglages: vueReglages }[v] || vueAccueil)(vue);
+    { const e = v === "bot" ? "bot" : ""; if ((document.body.dataset.espace || "") !== e) { document.body.dataset.espace = e; const c = $("meta[name=theme-color]"); if (c) { c.dataset.base = c.dataset.base || c.content; c.content = e ? "#07141f" : c.dataset.base; } } } // l'espace des bots a sa couleur
+    ({ accueil: vueAccueil, apprendre: vueApprendre, lecon: () => vueLecon(h[1], h[2]), quiz: () => vueQuiz("lecon", h[1], h[2]), test: () => vueQuiz("test", h[1]), cartes: vueCartes, glossaire: vueGlossaire, simulateur: vueSimulateur, bot: v => window.JB_VUE_BOT(v, { jack, ecrire }, h[1], h[2]), jackworld: vueJackWorld, reglages: vueReglages }[v] || vueAccueil)(vue);
     window.scrollTo(0, 0);
   }
 
@@ -234,9 +235,9 @@
           <a class="btn ${dues ? "principal" : ""} large" href="#/cartes">${dues ? "Réviser maintenant" : "Voir les cartes"}</a>
         </section>
       </div>
-      <a class="carte jw-banniere" href="#/bot">
+      <a class="carte jw-banniere banniere-bots" href="#/bot">
         <img src="images/menu/bot.webp" alt="">
-        <div><b>Les bots</b><small>Cryptos, ETF, or et actions : quatre bots sur de vrais marchés, avec de l'argent fictif. Regarde ce qu'ils achètent, et pourquoi.</small></div>
+        <div><b>Les bots</b><small>Cryptos, ETF, or et actions : des bots sur de vrais marchés, avec de l'argent fictif, et 11 outils pour préparer tes propres achats.</small></div>
       </a>
       <a class="carte jw-banniere" href="#/jackworld">
         <img src="images/jack/jw.png" alt="">

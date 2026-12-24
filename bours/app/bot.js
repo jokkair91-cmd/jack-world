@@ -280,6 +280,9 @@
     return l.length ? `<h3 class="bot-titre">Dans la presse : ${nom}</h3><ul class="bot-presse">${l.map(a => `<li><a href="${propre(a.l)}" target="_blank" rel="noopener noreferrer">${propre(a.t)}</a><small>${propre(a.s)}, ${jourLong(a.d * 1000)}</small></li>`).join("")}</ul><p class="doux petit">Pour comprendre ce qui se passe. Le bot, lui, ne regarde que les prix.</p>` : "";
   }
 
+  const onglets = id => `<nav class="bot-onglets" aria-label="Les bots">${[["", "Tous les bots"], ...Object.keys(BOTS).map(k => [k, BOTS[k].court]), ["trader", "Bot Trader"], ["outils", "Les 11 outils"]].map(([k, t]) => `<a href="#/bot${k && "/" + k}" ${k === (id || "") ? `class="on" aria-current="page"` : ""}>${t}</a>`).join("")}</nav>`;
+  window.JB_BOT.k = { X, charge, enDirect, avant, nb, pc, cl, jourLong, propre, toile, SOURCE, onglets };
+
   /* ---------- page d'ensemble ---------- */
   const borne = v => Math.round(Math.min(1e7, Math.max(50, +v || 1000)));
   const garder = r => r.B.seul ? "Bitcoin gardé" : "Tout garder";
@@ -298,7 +301,7 @@
     const phrase = prets.length < ids.length ? "Je compare les bots, les prix arrivent…" : !mieux.length ? "Sur le passé, aucun bot n’a fait mieux que tout acheter et ne plus y toucher." : !moins.length ? "Sur le passé, les quatre bots ont fait mieux que tout acheter et ne plus y toucher." :
       `Sur le passé, ${liste(mieux.map(r => "le " + r.B.nom))} ${mieux.length > 1 ? "ont" : "a"} fait mieux que garder. Pour ${liste(moins.map(r => "le " + r.B.nom))}, tout acheter et ne plus y toucher rapportait plus.`;
     vue.innerHTML = `
-      <h1>Les bots</h1>
+      ${onglets("")}<h1>Les bots</h1>
       ${outils.jack(`${phrase}<br><span class="doux">Vrais prix, argent fictif. Chaque bot a son marché, ses règles et son propre essai.</span>`, "", "explique")}
       ${pointDuJour(prets)}
       <div class="bots-grille">${ids.map((id, k) => { const B = BOTS[id], r = R[k]; return `<a class="carte bot-carte" href="#/bot/${id}">
@@ -309,6 +312,8 @@
         <span class="bot-duel"><span><small>Finir un an en gain</small><b>${sur100(futurs(r, 1, false).bot.gain)}</b></span><span><small>En gardant</small><b>${sur100(futurs(r, 1, false).garder.gain)}</b></span></span>
         <span class="bot-bas"><span>${r.E ? `Essai : <b class="${cl(r.bl.gain)}">${pc(r.bl.gain, 1)}</b>` : "Essai pas commencé"}</span><span>${r.score} sur ${r.cond.length} validés</span></span>`}
       </a>`; }).join("")}</div>
+      <a class="carte bot-carte at-trader" href="#/bot/trader"><span class="bot-carte-tete"><b>Bot Trader</b><small>112 actions, et les 11 outils enchaînés tout seul</small></span><span>Chaque soir il cherche, prépare, vérifie, achète et vend. Tu vois chaque étape.</span></a>
+      <section class="carte"><h2>Les 11 outils, pour le faire toi-même</h2>${window.JB_ATELIER.carteOutils()}</section>
       <section class="carte"><h2>Comment lire ces chiffres</h2>
         <p>« Garder », c’est tout acheter le premier jour et ne plus rien faire. C’est l’adversaire à battre : si un bot rapporte moins, il n’a d’intérêt que s’il chute beaucoup moins fort et que ça compte pour toi.</p>
         <p class="doux petit">Périodes : cryptos depuis 2018, ETF depuis 2014, matières et actions depuis 2009. Frais compris. « Finir un an en gain » vient de 10\u00a0000 années fabriquées avec des morceaux de ce passé. Rien ne dit que la suite lui ressemblera.</p></section>
@@ -343,7 +348,7 @@
     const ans = []; for (let y = new Date(T[r.a0]).getUTCFullYear(); y <= new Date(T[i]).getUTCFullYear(); y++) { const d = Math.max(r.a0, avant(r.x, Date.UTC(y, 0, 1) - 1)), f = Math.max(d, avant(r.x, Date.UTC(y + 1, 0, 1) - 1)); if (f > d) ans.push([y, r.passe.courbe[f - r.a0] / r.passe.courbe[d - r.a0] - 1, r.gp[f - r.a0] / r.gp[d - r.a0] - 1]); }
     const ordres = E ? [...S.ordres].reverse() : [], quand = id === "crypto" && ok ? "Aujourd’hui" : "Au " + jourLong(T[i]);
     vue.innerHTML = `
-      <nav class="bot-onglets" aria-label="Les bots"><a href="#/bot">Tous les bots</a>${Object.keys(BOTS).map(k => `<a href="#/bot/${k}" ${k === id ? `class="on" aria-current="page"` : ""}>${BOTS[k].court}</a>`).join("")}</nav>
+      ${onglets(id)}
       <h1>${B.nom}</h1>
       ${outils.jack(`${quand}, ${r.phrase}.<br><span class="doux">Il suit ${B.quoi} avec de l’argent fictif et décide une fois par ${moy ? "mois" : "jour"}.${id === "crypto" ? "" : " Les prix arrivent chaque soir de semaine."}${ok ? "" : " Les derniers prix n’arrivent pas pour l’instant."}</span>`, "", r.dit("Achète").length || r.dit("Garde").length ? "hausse" : "reflechit")}
       <div class="bot-haut">
@@ -422,8 +427,8 @@
   let redim; addEventListener("resize", () => { clearTimeout(redim); redim = setTimeout(() => { const v = document.querySelector(".vue-bot"); if (v && v._traces && v.querySelector("#b-passe")) v._traces(); }, 150); });
 
   let tour = 0;
-  window.JB_VUE_BOT = async function (vue, o, id) {
-    outils = o; clearInterval(minuteur); nbOrdres = 6; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); if (!BOTS[id]) id = null;
+  window.JB_VUE_BOT = async function (vue, o, id, sous) {
+    outils = o; if (id === "trader" || id === "outils") { clearInterval(minuteur); tour++; return window.JB_ATELIER.vue(vue, o, id, sous); } window.JB_ATELIER.quitte(); clearInterval(minuteur); nbOrdres = 6; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); if (!BOTS[id]) id = null;
     const dessine = () => {
       if (!ici() || (document.activeElement && document.activeElement.tagName === "INPUT" && vue.contains(document.activeElement))) return;
       const y = scrollY, d = vue.querySelector("details"), ouvert = d && d.open; id ? dessineBot(vue, id) : dessineEnsemble(vue); if (ouvert && vue.querySelector("details")) vue.querySelector("details").open = true; scrollTo(0, y);
