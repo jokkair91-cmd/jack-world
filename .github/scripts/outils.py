@@ -11,6 +11,15 @@ noms = {}; pays = {}
 for bloc, p in ((FR, "France"), (EU, "Europe"), (US, "États-Unis")):
     for l in bloc.split("|"): s, n = l.split(" ", 1); noms[s] = n; pays[s] = p
 
+# Titres suivis en plus, hors de la règle des feux testée sur la liste du dessus : nom, groupe, une phrase
+PLUS = {
+    "18M2.DE": ("ETF Zone euro, gros dividendes", "ETF", "De grandes entreprises de la zone euro qui versent de gros dividendes."),
+    "2B79.DE": ("ETF Digitalisation", "ETF", "Des entreprises du numérique dans le monde entier : paiement, cloud, services en ligne."),
+    "IS3Q.DE": ("ETF Monde qualité", "ETF", "Des entreprises des pays riches choisies parce qu’elles sont rentables et peu endettées."),
+    "10A4.DU": ("ETF Nasdaq 100 Amundi", "ETF", "100 grandes entreprises cotées aux États-Unis, surtout dans la technologie."),
+    "1SO.F": ("Samsonite", "Actions européennes", ""), "SYENS.BR": ("Syensqo", "Actions européennes", ""), "TTWO": ("Take-Two (GTA)", "Actions américaines", ""),
+}
+
 def lire(u, essais=3, delai=30):
     for k in range(essais):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=delai).read()
@@ -37,18 +46,25 @@ def scan():
         c, o = prix(s, debut); time.sleep(.5)
         if c in ("EUR", "USD") and len(o) > 300: P[s] = o; dev[s] = c
         else: print("écarté", s, c, len(o), flush=True)
+    E = {}; devE = {}
+    for s in PLUS:
+        c, o = prix(s, debut); time.sleep(.5)
+        if c in ("EUR", "USD") and len(o) > 230: E[s] = o; devE[s] = c
+        else: print("écarté (en plus)", s, c, len(o), flush=True)
     if len(P) < .8 * len(noms) or len(fx) < 300: print("scan incomplet", len(P)); return
     jours = sorted({j for o in P.values() for j in o}); jours = [j for j in jours if sum(j in o for o in P.values()) > len(P) * .2]
     def ligne(o):
         r = []; der = None
         for j in jours: der = o.get(j, der); r.append(None if der is None else float(f"{der:.5g}"))
         return r
-    ecrit("scan.json", {"maj": MAJ, "debut": debut.isoformat(), "jours": [(j - debut).days for j in jours], "noms": {s: noms[s] for s in P}, "pays": {s: pays[s] for s in P}, "devise": dev, "change": ligne(fx), "prix": {s: ligne(o) for s, o in P.items()}})
+    ecrit("scan.json", {"maj": MAJ, "debut": debut.isoformat(), "jours": [(j - debut).days for j in jours], "noms": {s: noms[s] for s in P}, "pays": {s: pays[s] for s in P}, "devise": dev, "change": ligne(fx), "prix": {s: ligne(o) for s, o in P.items()},
+        "plus": {s: {"nom": PLUS[s][0], "groupe": PLUS[s][1], "dit": PLUS[s][2], "devise": devE[s], "prix": ligne(o)} for s, o in E.items()}})
 
 def resultats():
     noms_c = {"OperatingRevenue": "ventes", "NetIncome": "benef", "OrdinarySharesNumber": "titres", "CashDividendsPaid": "div", "TotalDebt": "dette", "CashAndCashEquivalents": "caisse"}; champs = list(noms_c); R = {}
     types = ",".join(a + c for a in ("quarterly", "annual") for c in champs); p1 = int(time.time()) - 6 * 366 * 86400
-    for s in noms:
+    suivies = {**noms, **{s: v[0] for s, v in PLUS.items() if v[1] != "ETF"}}
+    for s in suivies:
         b = lire(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{urllib.parse.quote(s)}?symbol={urllib.parse.quote(s)}&type={types}&period1={p1}&period2={int(time.time())}", 2); time.sleep(.5)
         try: L = json.loads(b)["timeseries"]["result"]
         except Exception: continue
@@ -63,7 +79,7 @@ def resultats():
         titres = [(d, x["titres"]) for k in ("an", "tri") for d, x in r.get(k, {}).items() if x.get("titres")]
         if o["an"] or o["tri"]: R[s] = {"devise": r.get("devise"), "titres": max(titres)[1] if titres else None, **o}
     print("résultats", len(R)); 
-    if len(R) >= 40: ecrit("resultats.json", {"maj": MAJ, "noms": {s: noms[s] for s in R}, "resultats": R})
+    if len(R) >= 40: ecrit("resultats.json", {"maj": MAJ, "noms": {s: suivies[s] for s in R}, "resultats": R})
 
 LIGNE = re.compile(r"^\s*(?:(SP|JT|DC)\s+)?(.*?)\s+(S \(partial\)|P|S|E)\s+(\d\d/\d\d/\d{4})\s+(\d\d/\d\d/\d{4})\s+(\$\S.*?)\s*$")
 STOP = re.compile(r"^\s*(F\s+S\s*:|S\s+O\s*:|D\s*:|L\s*:|C\s*:|FILING|SUBHOLDING|DESCRIPTION|\* For|ID\s+Owner|Type\s|I CERTIFY)")

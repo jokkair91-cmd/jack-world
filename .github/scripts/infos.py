@@ -22,7 +22,7 @@ try: infos = json.loads(fichier.read_text(encoding="utf8"))["infos"]
 except Exception: infos = {}
 # Les autres actions du chercheur : leur nom suffit
 import re
-try: noms = json.loads((fichier.parent / "scan.json").read_text(encoding="utf8"))["noms"]
+try: noms = json.loads((fichier.parent / "scan.json").read_text(encoding="utf8")); noms = {**noms["noms"], **{s: v["nom"] for s, v in noms.get("plus", {}).items() if v["groupe"] != "ETF"}}
 except Exception: noms = {}
 for sym, nom in noms.items():
     if sym not in SUJETS: court = re.sub(r"\s*\(.*\)", "", nom).replace("’", "'"); SUJETS[sym] = f'"{court}" action bourse'; MOTS[sym] = [court.lower()]
