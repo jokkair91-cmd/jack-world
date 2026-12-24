@@ -1,6 +1,6 @@
 // JACK SPORT : l'appli (écrans, séances guidées, alimentation, suivi).
-import { Viewer } from './mannequin.js?v=28';
-import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=28';
+import { Viewer } from './mannequin.js?v=29';
+import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=29';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -754,7 +754,18 @@ function startSession(prog, sIdx, week, reprise = null) {
 }
 
 // le coach occupe tout l'écran ; on le décale à côté des textes
-function cadrePlayer() { if (playerV) { const pc = innerWidth > 980; playerV.decale = pc ? [0.19, -0.02] : [0, 0.045]; playerV.cadre = pc ? [0.56, 0.78] : [0.94, 0.5]; } }
+function cadrePlayer() { // on mesure la place vraiment libre entre les textes, et la caméra cadre le coach dedans
+  if (!playerV || $('#player').hidden) return;
+  const R = s => $(s).getBoundingClientRect(), c = R('#pl-canvas'), haut = R('.pl-top').bottom + 4, cote = R('.pl-side').left > c.left + c.width * 0.3, fini = !$('#pl-end').hidden, f = fini && R('#pl-end');
+  let g = c.left + 6, d = c.right - 6, h = haut, b = c.bottom - 8;
+  if (fini) { if (f.left > c.left + c.width * 0.3) d = f.left; else b = f.top; }
+  else if (cote) { d = R('.pl-side').left; b = c.bottom - (c.height < 560 ? 76 : 84); }
+  else { h = parseFloat(getComputedStyle($('#pl-coach')).top) + 62; b = R('#pl-tete').top - 6; }
+  const l = Math.max(80, d - g), t = Math.max(80, b - h);
+  $('#player').style.setProperty('--bas', Math.round(c.bottom - b) + 'px'); // le fondu commence sous les pieds du coach
+  playerV.cadre = [l / c.width * 0.95, t / c.height * 0.94];
+  playerV.decale = [((c.left + c.width / 2) - (g + l / 2)) / c.width, ((c.top + c.height / 2) - (h + t / 2)) / c.height];
+}
 window.addEventListener('resize', cadrePlayer);
 const anneau = f => { $('#pl-arc').style.strokeDashoffset = 100 - Math.max(0, Math.min(1, f)) * 100; };
 
@@ -784,6 +795,7 @@ function showStep() {
   $('#pl-name').textContent = ex.nom;
   const tete = $('#pl-tete'); tete.classList.remove('entre'); void tete.offsetWidth; tete.classList.add('entre');
   $('#player').classList.toggle('repos', isRest);
+  requestAnimationFrame(cadrePlayer); // le panneau change de hauteur selon l'exercice
   showCharge(ex);
   $('#pl-plus').hidden = !isRest;
   $('#pl-tips').innerHTML = (isRest ? ex.etapes.slice(0, 2) : ex.conseils).map(t => `<li>${esc(t)}</li>`).join('');
@@ -976,6 +988,7 @@ function finish(partiel) {
     ${compte ? '' : '<p class="muted">Moins d\'une minute d\'effort : elle n\'est pas ajoutée à ton suivi.</p>'}
     <button class="btn big" id="pl-close">Terminer</button></div>`;
   $('#pl-end').hidden = false;
+  cadrePlayer();
   $('#pl-close').focus();
 }
 
