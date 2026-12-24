@@ -99,7 +99,26 @@
     const f = c.ordres.filter(o => o.r != null);
     return { der, gain: der / c.cap - 1, an: jours > 300 ? (der / c.cap) ** (365 / jours) - 1 : null, chute, finis: f.length, gagnants: f.length ? f.filter(o => o.r > 0).length / f.length : null };
   }
-  window.JB_BOT = { BOTS, signaux, rejoue, garde, bilan };
+  /* Machine à remonter le temps : on découpe le passé en morceaux de 21 jours, on en tire au hasard pour fabriquer
+     10 000 futurs, avec les mêmes jours pour le bot et pour « garder ». Même graine, donc mêmes chiffres à chaque fois. */
+  function machine(bot, ref, parAn, ans, prudent, N = 10000) {
+    const n = bot.length - 1, L = 21, total = Math.round(parAn * ans), cumul = c => { const o = new Float64Array(n + 1); for (let i = 1; i <= n; i++) o[i] = o[i - 1] + Math.log(c[i] / c[i - 1]); return o; };
+    const a = cumul(bot), b = cumul(ref), frein = c => { const g = Math.exp(c[n] / n * parAn) - 1; return prudent && g > 0 ? Math.log(1 + g / 2) / parAn - c[n] / n : 0; }, fa = frein(a), fb = frein(b);
+    let graine = 19; const hasard = () => { graine = graine + 0x6D2B79F5 | 0; let t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const pas = []; for (let r = total; r > 0; r -= L) pas.push(Math.min(L, r));
+    const xa = pas.map(() => new Float64Array(N)), fin = new Float64Array(N); let mieux = 0;
+    for (let k = 0; k < N; k++) {
+      let x = 0, y = 0;
+      for (let j = 0; j < pas.length; j++) { const l = pas[j], s = Math.floor(hasard() * (n - l + 1)); x += a[s + l] - a[s] + fa * l; y += b[s + l] - b[s] + fb * l; xa[j][k] = x; }
+      fin[k] = y; if (x > y) mieux++;
+    }
+    const q = (t, p) => Math.exp(t[Math.min(N - 1, Math.floor(p * N))]), resume = t => { let g = 0, p = 0; for (const v of t) { if (v > 0) g++; if (v < Math.log(.8)) p++; } return { gain: g / N, perte: p / N, bas: q(t, .05), milieu: q(t, .5), haut: q(t, .95) }; };
+    xa.forEach(t => t.sort()); fin.sort(); let d = 0;
+    return { bot: resume(xa[xa.length - 1]), garder: resume(fin), mieux: mieux / N, jours: pas.map(l => d += l), bandes: xa.map(t => [.05, .25, .5, .75, .95].map(p => q(t, p))) };
+  }
+  // Ce qui s'est vraiment passé : part des périodes de même durée finies en gain
+  function vraies(c, parAn, ans) { const l = Math.round(parAn * ans); let g = 0, t = 0; for (let i = l; i < c.length; i++) { t++; if (c[i] > c[i - l]) g++; } return t ? g / t : null; }
+  window.JB_BOT = { BOTS, signaux, rejoue, garde, bilan, machine, vraies };
   if (typeof document === "undefined") return;
 
 
@@ -187,6 +206,14 @@
     return { id, B, x, P, G, T, C, i, prix, argent, prixDe, etats, dit, phrase, a0, passe, bp, gp, bg, bn, gn, iv, E, S, v, bl, gl, courbeG, a, cond, score: cond.filter(c => c[1]).length };
   }
 
+  const mc = {}; let mcAns = 1, mcPrudent = false;
+  function futurs(r, ans, prudent) { // calculé une fois par jour de prix
+    const cle = [r.id, r.i, ans, prudent].join("|"); if (mc[cle]) return mc[cle];
+    const parAn = (r.i - r.a0) / ((r.T[r.i] - r.T[r.a0]) / J / 365.25);
+    return mc[cle] = Object.assign(machine(r.passe.courbe, r.gp, parAn, ans, prudent), { vrai: vraies(r.passe.courbe, parAn, ans) });
+  }
+  const sur100 = x => (x > .99 && x < 1 ? "plus de 99" : x > 0 && x < .005 ? "moins de 1" : Math.round(x * 100)) + "\u00a0sur\u00a0100";
+
   /* ---------- graphiques ---------- */
   function toile(cv) {
     const dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w) return null; cv.width = w * dpr; cv.height = h * dpr;
@@ -201,6 +228,15 @@
     if (s1.length > 700) { g.textAlign = "center"; const y0 = new Date(r.T[a]).getUTCFullYear() + 1, y1 = new Date(r.T[r.i]).getUTCFullYear(), pas = Math.ceil((y1 - y0 + 1) / Math.max(2, Math.floor((w - R) / 62))); for (let y = y0; y <= y1; y += pas) g.fillText(y, XX(apres(r.x, Date.UTC(y, 0, 1)) - a), h - 10); }
     else { g.fillText(jourLong(r.T[a]), 0, h - 10); g.textAlign = "right"; g.fillText("aujourd’hui", w - R, h - 10); }
     c.trace(s2, k("--doux"), 1.4, [5, 4], XX, Y); c.trace(s1, k("--jaune"), 2.4, [], XX, Y);
+  }
+  function eventail(cv, m, cap, r) {
+    const c = toile(cv); if (!c) return; const { g, w, h, k } = c, R = 74, B = [[1, 1, 1, 1, 1], ...m.bandes], D = [0, ...m.jours], n = D[D.length - 1]; let hi = Math.log(Math.max(...B.map(b => b[4]))), lo = Math.log(Math.min(...B.map(b => b[0]))); const e = (hi - lo) * .05; hi += e; lo -= e;
+    const Y = x => 6 + (hi - Math.log(x)) / (hi - lo) * (h - 34), XX = i => D[i] / n * (w - R);
+    const bande = (p, q, o) => { g.globalAlpha = o; g.fillStyle = k("--jaune"); g.beginPath(); B.forEach((b, i) => g[i ? "lineTo" : "moveTo"](XX(i), Y(b[q]))); for (let i = B.length - 1; i >= 0; i--) g.lineTo(XX(i), Y(B[i][p])); g.fill(); g.globalAlpha = 1; };
+    bande(0, 4, .16); bande(1, 3, .26);
+    c.trace(B.map(() => 1), k("--doux"), 1.2, [5, 4], XX, Y); c.trace(B.map(b => b[2]), k("--jaune"), 2.6, [], XX, Y);
+    g.fillStyle = k("--doux"); let yp = []; for (const x of [B[B.length - 1][2], B[B.length - 1][4], B[B.length - 1][0], 1]) { const y = Y(x); if (yp.some(z => Math.abs(z - y) < 14)) continue; yp.push(y); g.fillText(r.argent(x * cap), w - R + 6, y); }
+    g.fillText("aujourd’hui", 0, h - 10); g.textAlign = "right"; g.fillText("dans " + mcAns + (mcAns > 1 ? " ans" : " an"), w - R, h - 10);
   }
   function graphActif(cv, r, s0) {
     const c = toile(cv); if (!c) return; const { g, w, h, k } = c, n = r.B.fenetre, a = Math.max(0, r.i - n + 1), s = f => f.slice(a, r.i + 1), p = s(r.P[s0]), H = s(r.G[s0].hi), L = s(r.G[s0].lo), on = s(r.G[s0].on), v = [...p, ...H, ...L].filter(x => x != null), mx = Math.max(...v), mn = Math.min(...v), R = 82, N = p.length;
@@ -225,18 +261,19 @@
         ${!r ? `<span class="doux">Les prix arrivent…</span>` : `<span class="bot-fait">${majuscule(r.phrase)}.</span>
         <span class="bot-duel"><span><small>Le bot, par an</small><b class="${cl(r.bp.an)}">${pc(r.bp.an)}</b></span><span><small>${garder(r)}, par an</small><b class="${cl(r.bg.an)}">${pc(r.bg.an)}</b></span></span>
         <span class="bot-duel"><span><small>Pire chute du bot</small><b>${pc(r.bp.chute)}</b></span><span><small>Pire chute en gardant</small><b>${pc(r.bg.chute)}</b></span></span>
+        <span class="bot-duel"><span><small>Finir un an en gain</small><b>${sur100(futurs(r, 1, false).bot.gain)}</b></span><span><small>En gardant</small><b>${sur100(futurs(r, 1, false).garder.gain)}</b></span></span>
         <span class="bot-bas"><span>${r.E ? `Essai : <b class="${cl(r.bl.gain)}">${pc(r.bl.gain, 1)}</b>` : "Essai pas commencé"}</span><span>${r.score} sur ${r.cond.length} validés</span></span>`}
       </a>`; }).join("")}</div>
       <section class="carte"><h2>Comment lire ces chiffres</h2>
         <p>« Garder », c’est tout acheter le premier jour et ne plus rien faire. C’est l’adversaire à battre : si un bot rapporte moins, il n’a d’intérêt que s’il chute beaucoup moins fort et que ça compte pour toi.</p>
-        <p class="doux petit">Périodes : cryptos depuis 2018, ETF depuis 2014, matières et actions depuis 2009. Frais compris. Le passé ne dit pas ce qui va se passer.</p></section>
+        <p class="doux petit">Périodes : cryptos depuis 2018, ETF depuis 2014, matières et actions depuis 2009. Frais compris. « Finir un an en gain » vient de 10\u00a0000 années fabriquées avec des morceaux de ce passé. Rien ne dit que la suite lui ressemblera.</p></section>
       <p class="avertissement">Argent fictif, vrais prix. Aucun bot n’est relié à un compte. Jack Bours sert à apprendre, ce n'est pas un conseil en investissement.</p>`;
     vue._traces = null;
   }
 
   /* ---------- page d'un bot ---------- */
   function dessineBot(vue, id) {
-    const r = bilanBot(id), { B, T, C, i, prix, argent, E, S, bl, bp, bg } = r, sel = choisi[id] || (choisi[id] = C[0]), moy = B.regle.type === "moyenne", ok = r.x.connecte, refCap = majuscule(B.ref);
+    const r = bilanBot(id), { B, T, C, i, prix, argent, E, S, bl, bp, bg } = r, sel = choisi[id] || (choisi[id] = C[0]), moy = B.regle.type === "moyenne", ok = r.x.connecte, refCap = majuscule(B.ref), m = futurs(r, mcAns, mcPrudent), mise = E ? E.cap : 1000, duree = mcAns > 1 ? mcAns + " ans" : "1 an";
     const ans = []; for (let y = new Date(T[r.a0]).getUTCFullYear(); y <= new Date(T[i]).getUTCFullYear(); y++) { const d = Math.max(r.a0, avant(r.x, Date.UTC(y, 0, 1) - 1)), f = Math.max(d, avant(r.x, Date.UTC(y + 1, 0, 1) - 1)); if (f > d) ans.push([y, r.passe.courbe[f - r.a0] / r.passe.courbe[d - r.a0] - 1, r.gp[f - r.a0] / r.gp[d - r.a0] - 1]); }
     const ordres = E ? [...S.ordres].reverse() : [], quand = id === "crypto" && ok ? "Aujourd’hui" : "Au " + jourLong(T[i]);
     vue.innerHTML = `
@@ -280,6 +317,20 @@
         <div class="table-defil"><table class="bot-table"><thead><tr><th>Année</th><th>Le bot</th><th>${garder(r)}</th></tr></thead><tbody>${ans.map(([y, x, b]) => `<tr><td>${y}</td><td class="${cl(x)}">${pc(x)}</td><td class="${cl(b)}">${pc(b)}</td></tr>`).join("")}</tbody></table></div>
         <p class="doux petit">Frais de ${nb(B.regle.frais * 100, 2)}\u00a0% par ordre compris. ${B.biais}</p>
       </section>
+      <section class="carte" id="b-machine"><h2>La machine à remonter le temps</h2>
+        <p>Elle mélange les vrais jours du passé pour fabriquer 10\u00a0000 futurs possibles, avec ${argent(mise)} au départ. ${mcPrudent ? "Avec deux fois moins de gains qu’avant, le" : "Le"} bot finit en gain <b>${sur100(m.bot.gain)}</b> et fait mieux que garder <b>${sur100(m.mieux)}</b>.</p>
+        <div class="bot-choix"><div class="segm" role="group" aria-label="Durée">${[1, 3, 5].map(a => `<button type="button" data-ans="${a}" class="${a === mcAns ? "on" : ""}" aria-pressed="${a === mcAns}">${a} ${a > 1 ? "ans" : "an"}</button>`).join("")}</div>
+        <div class="segm" role="group" aria-label="Scénario"><button type="button" data-frein="0" class="${mcPrudent ? "" : "on"}" aria-pressed="${!mcPrudent}">Comme le passé</button><button type="button" data-frein="1" class="${mcPrudent ? "on" : ""}" aria-pressed="${mcPrudent}">Deux fois moins bon</button></div></div>
+        <canvas class="bot-courbe" id="b-futurs" role="img" aria-label="Éventail des résultats possibles du bot sur ${duree}"></canvas>
+        <p class="bot-leg"><span><i class="bo"></i>Résultat du milieu</span><span><i class="f1"></i>La moitié des futurs</span><span><i class="f2"></i>9 futurs sur 10</span><span><i class="bt"></i>Mise de départ</span></p>
+        <div class="table-defil"><table class="bot-table bot-face"><thead><tr><th>Au bout de ${duree}</th><th>Le bot</th><th>${garder(r)}</th></tr></thead><tbody>
+          <tr><td>Finir en gain</td><td>${sur100(m.bot.gain)}</td><td>${sur100(m.garder.gain)}</td></tr>
+          <tr><td>Perdre plus de 20\u00a0%</td><td>${sur100(m.bot.perte)}</td><td>${sur100(m.garder.perte)}</td></tr>
+          <tr><td>Une fois sur 20, il reste moins de</td><td>${argent(m.bot.bas * mise)}</td><td>${argent(m.garder.bas * mise)}</td></tr>
+          <tr><td>Résultat du milieu</td><td>${argent(m.bot.milieu * mise)}</td><td>${argent(m.garder.milieu * mise)}</td></tr>
+          <tr><td>Une fois sur 20, il y a plus de</td><td>${argent(m.bot.haut * mise)}</td><td>${argent(m.garder.haut * mise)}</td></tr></tbody></table></div>
+        <p class="doux petit">${mcAns === 1 ? `Dans la réalité, ${sur100(m.vrai)} des années passées ont fini en gain pour ce bot. ` : `Sur ${duree}, elle est plutôt optimiste : mélanger les jours efface les longues crises, et le passé compte trop peu de périodes aussi longues pour vérifier. `}C’est une simulation, pas une prédiction : elle ne connaît que ce qui est déjà arrivé.${id === "actions" ? " Pour les actions, les chiffres sont trop beaux, car ces entreprises sont choisies en sachant qu’elles ont réussi." : ""}</p>
+      </section>
       <section class="carte"><h2>Comment il marche</h2>
         <ol class="bot-regles">${B.explique.map(e => `<li>${e}</li>`).join("")}<li>Entre l’achat et la vente, il ne touche à rien.</li></ol><p>${B.fin}</p>
         ${B.essais ? `<details class="calc"><summary>Les règles comparées avant de choisir</summary><div class="table-defil"><table class="bot-table"><thead><tr><th>Règle</th><th>Par an avant 2020</th><th>Par an depuis 2020</th></tr></thead><tbody>${B.essais.map(e => `<tr><td>${e[0]}</td><td>${pc(e[1] / 100, 1)}</td><td>${pc(e[2] / 100, 1)}</td></tr>`).join("")}</tbody></table></div><p class="doux petit">Mesuré le 24 décembre 2026, frais compris.</p></details>`
@@ -287,8 +338,9 @@
       </section>
       <p class="avertissement">Argent fictif, vrais prix. Jack Bours sert à apprendre, ce n'est pas un conseil en investissement.</p>`;
     const q = s => vue.querySelector(s), refaire = () => { const y = scrollY; dessineBot(vue, id); scrollTo(0, y); };
-    vue._traces = () => { graphActif(q("#b-crypto"), r, sel); courbe(q("#b-passe"), r.passe.courbe, r.gp, r.a0, 10000, r); if (q("#b-live")) courbe(q("#b-live"), S.courbe.concat(r.v), r.courbeG, r.a, E.cap, r); }; vue._traces();
+    vue._traces = () => { graphActif(q("#b-crypto"), r, sel); courbe(q("#b-passe"), r.passe.courbe, r.gp, r.a0, 10000, r); eventail(q("#b-futurs"), m, mise, r); if (q("#b-live")) courbe(q("#b-live"), S.courbe.concat(r.v), r.courbeG, r.a, E.cap, r); }; vue._traces();
     vue.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { choisi[id] = b.dataset.c; refaire(); const n = vue.querySelector(`[data-c="${choisi[id]}"]`); if (n) n.focus({ preventScroll: true }); });
+    vue.querySelectorAll("[data-ans],[data-frein]").forEach(b => b.onclick = () => { const s = b.dataset.ans ? `[data-ans="${b.dataset.ans}"]` : `[data-frein="${b.dataset.frein}"]`; if (b.dataset.ans) mcAns = +b.dataset.ans; else mcPrudent = b.dataset.frein === "1"; refaire(); vue.querySelector(s).focus({ preventScroll: true }); });
     if (q("#b-plus")) q("#b-plus").onclick = () => { nbOrdres += 30; refaire(); };
     q("#b-form").onsubmit = e => {
       e.preventDefault(); const c = Math.round(Math.min(1e7, Math.max(50, +q("#b-cap").value || 1000)));

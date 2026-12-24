@@ -193,3 +193,8 @@ h1, h2, .vitrine h1, .vitrine h2 { font-weight: 700; }
 .bot-leg .mo { border-color: var(--jaune); border-top-style: dashed; }
 .bot-face { max-width: 620px; margin-bottom: 18px; } .bot-face td:nth-child(2) { font-weight: 800; }
 .bot-form + .bot-note { margin-top: 14px; }
+
+/* ---------- Machine à remonter le temps ---------- */
+.bot-choix { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; } .bot-choix .segm button { min-height: 40px; padding: 5px 14px; }
+.bot-leg .f1, .bot-leg .f2 { height: 12px; border: 0; background: var(--jaune); opacity: .42; } .bot-leg .f2 { opacity: .18; }
+#b-machine .bot-face { margin-top: 18px; }
