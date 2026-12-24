@@ -28,6 +28,7 @@ J-DJ, JACK22 Studio, Jack Radio, Jack Blabla, Jack Fusion, Jack Finance, Jack Bo
 | `jeu/retro/` | JACK JEU · version rétro 2D | le premier jeu en pixels (23 nov. 2026), gardé tel quel, avec son propre `sw.js` (cache `jackworld-jeuretro-`) |
 | `sport/index.html` | Site vitrine JACK SPORT | créé le 23 nov. 2026, complété le 24 (captures, pub, police, coach qui parle) |
 | `sport/app/` | JACK SPORT (l'appli) | coach en 3D (Three.js chargé depuis jsdelivr) : marche en ligne, pas en double-clic sur le fichier. Depuis le 24 nov. 2026, le coach parle pendant la séance (voix du navigateur + sous-titres) : explications pendant le repos, décompte 3-2-1, consignes, comptage des répétitions, fête de fin ; bouton « Le coach t'explique » dans chaque fiche |
+| `street/` | JACK STREET (le manga) | créé le 24 déc. 2026 à partir de la bible et de l’histoire de l’arc 1 (originaux dans `street/textes/`) |
 | `newduc/` | Site NEW DUC | V6 (`NEW DUC - travail/NEWDUKE-V6`) |
 
 ## Ajouts propres à la version en ligne (19 nov. 2026)
