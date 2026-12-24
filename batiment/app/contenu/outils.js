@@ -66,6 +66,11 @@ window.OUTILS = {
     }
   ],
   glossaire: [
+    { mot: "Attestation de vigilance", def: "Document de l'Urssaf qui montre qu'une entreprise est à jour de ses cotisations. À demander à un sous-traitant dès 5 000 € HT, puis tous les 6 mois." },
+    { mot: "BSDA", def: "Bordereau de suivi de déchets amiantés. Il se remplit sur la plateforme Trackdéchets." },
+    { mot: "Foisonnement", def: "Augmentation du volume de la terre une fois creusée. 100 m³ en place peuvent faire 125 m³ à transporter, selon le sol." },
+    { mot: "Homme-jour", def: "Une journée de travail d'une personne. Au-delà de 500 hommes-jours, le maître d'ouvrage envoie une déclaration préalable SPS." },
+    { mot: "Point d'arrêt", def: "Contrôle qui bloque la suite des travaux tant que l'accord écrit n'est pas donné." },
     { mot: "Acrotère", def: "Petit muret en bordure d'une toiture-terrasse, qui sert notamment à relever l'étanchéité." },
     { mot: "AIPR", def: "Autorisation d'intervention à proximité des réseaux. Délivrée par l'employeur après examen, pour concevoir, encadrer ou exécuter des travaux près des réseaux." },
     { mot: "Aplomb", def: "Verticalité d'un ouvrage. On contrôle l'aplomb au niveau, au fil à plomb ou au laser." },

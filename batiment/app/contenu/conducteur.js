@@ -95,7 +95,7 @@ window.METIERS.push({
         { titre: "Les situations de travaux", liste: [
           "Chaque mois (souvent), l'entreprise établit une **situation** : l'avancement cumulé par poste du DPGF, valorisé en euros.",
           "Le maître d'œuvre la vérifie, la valide, et le maître d'ouvrage paie dans le délai prévu par le marché.",
-          "La **retenue de garantie** (souvent 5 % au maximum) peut être prélevée sur chaque paiement ; elle peut être remplacée par une caution bancaire. Elle est libérée après le délai de garantie de parfait achèvement, sauf réserves non levées."
+          "La **retenue de garantie** (souvent 5 % au maximum) peut être prélevée sur chaque paiement ; elle peut être remplacée par une caution bancaire. En marché privé, elle est libérée un an après la réception, sauf si le client s'y oppose par une lettre recommandée motivée."
         ] },
         { titre: "Les modifications", liste: [
           "Le client ou le MOE demande un changement : on fait un **devis de travaux supplémentaires** (ou modificatifs) **avant** de les réaliser.",

@@ -888,6 +888,8 @@
     "chef-chantier/appro": "appro", "chef-chantier/journal": "journal",
     "conducteur/marche": "marche", "conducteur/budget": "budget", "conducteur/situations": "situations", "conducteur/reunions": "reunion",
     "conducteur/reception": "reception", "conducteur/pilotage": "pilotage",
+    "conducteur-2/sous-traitance": "appro", "conducteur-2/seuils-securite": "sps", "conducteur-2/chemin-critique": "planning",
+    "conducteur-2/calculs-budget": "chiffrer", "conducteur-2/qualite-dechets": "qualite", "conducteur-2/reserves-litiges": "reception",
     "maison/avant": "terrain", "maison/implantation": "chaises", "maison/fondations": "fondations", "maison/soubassement": "soubassement",
     "maison/murs": "murs", "maison/planchers": "planchers", "maison/toiture": "toiture", "maison/menuiseries": "menuiseries",
     "maison/reseaux-maison": "reseaux-maison", "maison/isolation": "isolation", "maison/finitions": "finitions", "maison/exterieurs": "exterieurs",
@@ -960,6 +962,7 @@
       const t = el.textContent.trim().replace(/\uFE0F/g, "");
       const nom = ICONES[t] || ICONES[t + "\uFE0F"];
       if (el.closest(".hero-metier") && ["manoeuvre", "chef-equipe", "chef-chantier", "conducteur"].includes(app.dataset.metier)) return; // David du métier
+      if (t === "🏢" && !el.querySelector("img")) { el.textContent = ""; el.appendChild(imgMod("pilotage", "ico-grand")); el.classList.add("a-icone"); return; }
       if (nom && !el.querySelector("img")) { el.textContent = ""; el.appendChild(img(nom, "ico-grand")); el.classList.add("a-icone"); }
     });
     app.querySelectorAll("h1, h2, h3, .btn, .etat, .onglets a, .onglet-btn, .encadre b").forEach((el) => {
