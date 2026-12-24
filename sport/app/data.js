@@ -173,6 +173,19 @@ export const EXERCICES = [
     anim: { dur: 2.8, props: ['kettlebell'], frames: [{ sh: -35, shA: 12, el: -125 }, { hip: -95, knee: 125, spine: 35, head: -25, sh: -35, shA: 12, el: -125 }] } },
 
   // ---------- salle ----------
+  { id: 'velo', nom: 'Vélo', lieu: ['salle'], zones: ['cardio', 'cuisses'], niveau: 1, materiel: 'Vélo de salle', type: 'temps', met: 6.8, cardio: true,
+    etapes: ['Règle la selle à hauteur de hanche.', 'Pose l\'avant du pied sur la pédale.', 'Pédale rond et régulier, jambe presque tendue en bas.', 'Garde les épaules basses et les mains souples.'],
+    conseils: ['Tu dois pouvoir parler en pédalant pendant l\'échauffement.', 'Monte la résistance petit à petit.'],
+    erreurs: ['La selle trop basse, ça tire sur les genoux.', 'S\'appuyer de tout son poids sur le guidon.'],
+    facile: 'Résistance légère, rythme tranquille.', dur: 'Une minute vite, une minute lente.',
+    anim: { dur: 0.95, props: ['velo'], cardio: 'velo', frames: [{}] } },
+  { id: 'course', nom: 'Course sur tapis', lieu: ['salle'], zones: ['cardio', 'mollets', 'cuisses'], niveau: 1, materiel: 'Tapis de course', type: 'temps', met: 9, cardio: true,
+    etapes: ['Démarre en marchant 1 minute.', 'Monte la vitesse jusqu\'à un petit footing.', 'Pose le pied sous toi, pas loin devant.', 'Bras pliés, épaules relâchées.'],
+    conseils: ['Regarde devant toi, pas tes pieds.', 'Mets 1 % de pente pour que ce soit comme dehors.'],
+    erreurs: ['Se tenir aux barres en courant.', 'Arrêter d\'un coup : finis par une minute de marche.'],
+    facile: 'Marche rapide avec un peu de pente.', dur: '30 secondes vite, 30 secondes lent.',
+    anim: { dur: 0.68, props: ['tapis-course'], cardio: 'course', frames: [{}] } },
+
   { id: 'squat-barre', nom: 'Squat barre', lieu: ['salle'], zones: ['cuisses', 'fessiers', 'dos'], niveau: 3, materiel: 'Barre et cage à squat', type: 'reps', met: 6,
     etapes: ['Barre posée sur le haut du dos, pas sur la nuque.', 'Pieds largeur d\'épaules, regard devant.', 'Descends cuisses parallèles au sol.', 'Remonte en gardant le dos droit.'],
     conseils: ['Commence avec la barre seule pour apprendre.', 'Règle les sécurités de la cage.'],
@@ -237,14 +250,24 @@ export const ECHAUFFEMENT = [
 ];
 
 export const OBJECTIFS = {
-  minceur: { nom: 'Minceur', c: '#22d3ee', icone: '🔥', texte: 'Brûler des calories, affiner la silhouette, gagner en souffle.' },
-  masse: { nom: 'Prise de masse', c: '#ff2d3d', icone: '💪', texte: 'Prendre du muscle et de la force.' },
-  tonus: { nom: 'Tonifier', c: '#f472b6', icone: '✨', texte: 'Raffermir le corps : fessiers, ventre, bras.' },
-  forme: { nom: 'Remise en forme', c: '#a3e635', icone: '🌱', texte: 'Reprendre le sport en douceur.' },
+  minceur: { nom: 'Minceur', c: '#22d3ee', icone: 'flamme', texte: 'Brûler des calories, affiner la silhouette, gagner en souffle.' },
+  masse: { nom: 'Prise de masse', c: '#ff2d3d', icone: 'haltere', texte: 'Prendre du muscle et de la force.' },
+  tonus: { nom: 'Tonifier', c: '#f472b6', icone: 'cible', texte: 'Raffermir le corps : fessiers, ventre, bras.' },
+  forme: { nom: 'Remise en forme', c: '#a3e635', icone: 'feuille', texte: 'Reprendre le sport en douceur.' },
 };
 
 // format : « circuit » = on enchaîne tous les exercices, puis on refait le tour ; « series » = toutes les séries d'un exercice avant le suivant.
+const VELO_10 = [{ ex: 'velo', sec: 600 }], COURSE_10 = [{ ex: 'course', sec: 600 }];
 export const PROGRAMMES = [
+  { id: 'salle-5j', nom: 'Salle 5 jours', objectif: 'masse', lieu: 'salle', niveau: 2, semaines: 4, parSemaine: 5,
+    texte: 'Un jour, un groupe de muscles. 10 minutes de vélo pour chauffer, 10 minutes de course pour finir.',
+    seances: [
+      { nom: 'Pecs et triceps', format: 'series', repos: 75, avant: VELO_10, apres: COURSE_10, blocs: [{ ex: 'developpe-couche', series: 4, reps: 8, repos: 120 }, { ex: 'pompes', series: 3, reps: 12 }, { ex: 'extension-triceps', series: 4, reps: 12 }, { ex: 'gainage', series: 3, sec: 40, repos: 45 }] },
+      { nom: 'Dos et biceps', format: 'series', repos: 75, avant: VELO_10, apres: COURSE_10, blocs: [{ ex: 'tractions', series: 4, reps: 6, repos: 120 }, { ex: 'rowing-barre', series: 3, reps: 10 }, { ex: 'rowing-haltere', series: 3, reps: 12 }, { ex: 'curl', series: 4, reps: 12 }] },
+      { nom: 'Jambes et fessiers', format: 'series', repos: 90, avant: VELO_10, apres: COURSE_10, blocs: [{ ex: 'squat-barre', series: 4, reps: 8, repos: 150 }, { ex: 'hip-thrust', series: 3, reps: 10 }, { ex: 'fentes', series: 3, reps: 12 }, { ex: 'goblet-squat', series: 3, reps: 12 }] },
+      { nom: 'Épaules et abdos', format: 'series', repos: 60, avant: VELO_10, apres: COURSE_10, blocs: [{ ex: 'developpe-militaire', series: 4, reps: 10, repos: 90 }, { ex: 'elevations-laterales', series: 4, reps: 12 }, { ex: 'releves-jambes', series: 3, reps: 12, repos: 45 }, { ex: 'russian-twist', series: 3, reps: 20, repos: 45 }] },
+      { nom: 'Tout le corps', format: 'series', repos: 90, avant: VELO_10, apres: COURSE_10, blocs: [{ ex: 'souleve-terre', series: 4, reps: 6, repos: 150 }, { ex: 'developpe-couche', series: 3, reps: 10 }, { ex: 'kettlebell-swing', series: 3, reps: 15 }, { ex: 'crunch', series: 3, reps: 15, repos: 45 }] },
+    ] },
   { id: 'minceur-maison', nom: 'Minceur à la maison', objectif: 'minceur', lieu: 'maison', niveau: 1, semaines: 4, parSemaine: 3,
     texte: 'Des circuits courts et intenses, sans matériel. Environ 25 minutes par séance.',
     seances: [

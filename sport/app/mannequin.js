@@ -534,10 +534,10 @@ function bike() {
   frame.rotation.x = -0.35;
   g.add(frame);
   const post = deco(new THREE.BoxGeometry(0.07, 0.9, 0.07), 0x13254a, 0, 0.5, 0.42);
-  post.rotation.x = 0.25;
+  post.rotation.x = 0.04;
   g.add(post);
   g.add(deco(new THREE.BoxGeometry(0.22, 0.06, 0.3), 0x0a0a0d, 0, 0.95, -0.25));
-  g.add(deco(new THREE.BoxGeometry(0.5, 0.04, 0.06), 0x9aa0aa, 0, 1.02, 0.6));
+  g.add(deco(new THREE.BoxGeometry(0.5, 0.04, 0.06), 0x9aa0aa, 0, 1.03, 0.44));
   const wheel = deco(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 28), 0x7cff00, 0, 0.36, 0.38);
   wheel.rotation.z = Math.PI / 2;
   g.add(wheel);
@@ -546,9 +546,8 @@ function bike() {
   g.add(crank);
   for (const s of [1, -1]) {
     const arm = deco(new THREE.BoxGeometry(0.03, 0.34, 0.03), 0x9aa0aa, s * 0.12, 0, 0);
-    if (s < 0) arm.rotation.x = Math.PI;
-    arm.position.y = s * 0.0;
     crank.add(arm);
+    crank.add(deco(new THREE.BoxGeometry(0.1, 0.03, 0.14), 0x0a0a0d, s * 0.17, s * 0.17, 0, false)); // pédale
   }
   g.userData.crank = crank;
   return g;
@@ -600,10 +599,10 @@ function buildGym(withPeople) {
     const w = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, H), wallMat);
     w.position.set(x, H / 2, z); w.rotation.y = ry;
     g.add(w);
-    const strip = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, 0.06), glow(i % 2 ? 0x00c8ff : 0x7cff00));
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, 0.06), glow(0x7cff00));
     strip.position.set(x * 0.998, 3.8, z * 0.998); strip.rotation.y = ry;
     g.add(strip);
-    const base = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, 0.05), glow(0x00c8ff));
+    const base = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, 0.05), glow(0x2b4a78));
     base.position.set(x * 0.998, 0.14, z * 0.998); base.rotation.y = ry;
     g.add(base);
   });
@@ -681,6 +680,30 @@ function buildGym(withPeople) {
     }
   }
   return { group: g, update };
+}
+
+// ---------- cardio : course sur le tapis et vélo, avec les pieds vraiment posés sur les pédales ----------
+const TAPIS_H = 0.18, SELLE = { y: 1.06, z: -0.27 }, PEDALE = { y: 0.42, z: 0.05, r: 0.17 };
+function poseCourse(ph) {
+  const a = Math.sin(ph), c = Math.cos(ph);
+  return { ...expand({
+    spine: 12, head: -8, shA: 8, lEl: -88, rEl: -88, lSh: 42 * a, rSh: -42 * a,
+    lHip: -38 * a, rHip: 38 * a, lKnee: 25 + 55 * Math.max(0, -c) + 20 * Math.max(0, a), rKnee: 25 + 55 * Math.max(0, c) + 20 * Math.max(0, -a),
+  }), lift: TAPIS_H + Math.abs(a) * 0.05 };
+}
+function poseVelo(ph, L) {
+  const jambe = k => {
+    const ty = PEDALE.y + k * PEDALE.r * Math.cos(ph) + 0.09 - SELLE.y, tz = PEDALE.z + k * PEDALE.r * Math.sin(ph) - 0.07 - SELLE.z;
+    const d = Math.min(L.th + L.sn - 0.004, Math.hypot(ty, tz)), ac = v => Math.acos(Math.max(-1, Math.min(1, v))) / D;
+    const hip = Math.atan2(-tz, -ty) / D - ac((L.th * L.th + d * d - L.sn * L.sn) / (2 * L.th * d));
+    return { hip, knee: 180 - ac((L.th * L.th + L.sn * L.sn - d * d) / (2 * L.th * L.sn)) };
+  };
+  const l = jambe(1), r = jambe(-1);
+  // les mains sur le guidon
+  const dos = 40, by = 1.07 - SELLE.y - L.torso * Math.cos(dos * D), bz = 0.42 - SELLE.z - L.torso * Math.sin(dos * D);
+  const bd = Math.min(L.ua + L.fa - 0.01, Math.hypot(by, bz)), acos = v => Math.acos(Math.max(-1, Math.min(1, v))) / D;
+  const sh = Math.atan2(-bz, -by) / D + acos((L.ua * L.ua + bd * bd - L.fa * L.fa) / (2 * L.ua * bd)) - dos, el = acos((L.ua * L.ua + L.fa * L.fa - bd * bd) / (2 * L.ua * L.fa)) - 180;
+  return expand({ spine: dos, head: -30, sh, el, shA: 4, lHip: l.hip, lKnee: l.knee, rHip: r.hip, rKnee: r.knee, lAnk: 6 - l.hip - l.knee, rAnk: 6 - r.hip - r.knee });
 }
 
 // ---------- la scène ----------
@@ -850,6 +873,8 @@ export class Viewer {
       b.root.add(bb);
     }
     if (props.includes('barre-traction')) this.props.add(pullBar(this.ex.anim.H || 2.15));
+    if (props.includes('tapis-course')) { this.live.tm = treadmill(); this.props.add(this.live.tm); }
+    if (props.includes('velo')) { this.live.bk = bike(); this.props.add(this.live.bk); }
     // pose de départ : sert à placer le banc et le tapis
     this.pose(0);
     if (props.includes('banc')) {
@@ -872,7 +897,8 @@ export class Viewer {
   /** Place le corps à la phase donnée (0 → 1) et met à jour accessoires et cadrage. */
   pose(phase) {
     const b = this.body;
-    let q = sample(this.ex.anim, phase, this.frames);
+    const cardio = this.ex.anim.cardio, tour = phase * Math.PI * 2;
+    let q = cardio === 'course' ? poseCourse(tour) : cardio === 'velo' ? poseVelo(tour, b.L) : sample(this.ex.anim, phase, this.frames);
     if (this.blend) {
       const k = Math.min(1, (performance.now() - this.blend.t0) / 650);
       if (k >= 1) this.blend = null;
@@ -889,6 +915,9 @@ export class Viewer {
       let top = -Infinity;
       for (const h of b.hands) { tmpBox.setFromObject(h, true); top = Math.max(top, tmpBox.max.y); }
       dy = (this.ex.anim.H || 2.15) + 0.02 - top;
+    } else if (cardio === 'velo') {
+      dy = SELLE.y - 1.3;
+      b.root.position.z = SELLE.z;
     } else {
       dy = -bodyBox.min.y + 0.002 + (q.lift || 0);
     }
@@ -897,6 +926,8 @@ export class Viewer {
     bodyBox.max.y += dy;
     b.root.updateMatrixWorld(true);
     if (b.pony) b.pony.rotation.x = 0.45 + Math.sin(phase * Math.PI * 4) * 0.12 - (q.spine + q.rx) * D * 0.6;
+    if (this.live.bk) this.live.bk.userData.crank.rotation.x = tour;
+    if (this.live.tm) this.live.tm.userData.marks.forEach((o, i) => { o.position.z = 0.9 - ((i / 8 + (performance.now() / 1000) * 1.1) % 1) * 1.8; });
     if (this.live.bar || this.live.kb) {
       b.J.lHand.getWorldPosition(vA);
       b.J.rHand.getWorldPosition(vB);
@@ -944,7 +975,7 @@ export class Viewer {
     for (const m of b.eyes) m.scale.y = m.userData.sy * bl;
     if (q) {
       // le corps cherche son équilibre (debout) : léger balancement
-      if (!q.rx && this.ex.anim.mode !== 'hang') {
+      if (!q.rx && !this.ex.anim.cardio && this.ex.anim.mode !== 'hang') {
         b.root.rotation.z += Math.sin(s * 0.9) * 0.012;
         b.root.rotation.y += Math.sin(s * 0.53) * 0.035;
       }

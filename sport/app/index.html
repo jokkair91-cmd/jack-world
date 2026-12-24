@@ -41,14 +41,13 @@
       <div class="hero-txt">
         <p class="eyebrow">JACK WORLD · SPORT</p>
         <h1 id="t-accueil">Ton coach.<br><span class="glowline">En 3D.</span></h1>
-        <p><span class="letsgo">LET'S GO</span></p>
         <p class="lead">Des exercices montrés par un mannequin 3D que tu peux tourner dans tous les sens, des programmes pour la maison et la salle, et des conseils pour bien manger. Pour les filles comme pour les garçons.</p>
-        <h2 class="mini">1 · Ton objectif</h2>
+        <h2 class="mini">Ton objectif</h2>
         <div class="objs" id="objs"></div>
-        <h2 class="mini">2 · Où tu t'entraînes</h2>
+        <h2 class="mini">Où tu t'entraînes</h2>
         <div class="seg" id="lieux" role="group" aria-label="Lieu">
-          <button data-lieu="maison">🏠 À la maison</button>
-          <button data-lieu="salle">🏋️ En salle</button>
+          <button data-lieu="maison">À la maison</button>
+          <button data-lieu="salle">En salle</button>
         </div>
       </div>
       <div class="hero-3d">
@@ -57,8 +56,9 @@
         <div class="glow" aria-hidden="true"></div>
       </div>
     </div>
+    <div class="today" id="today"></div>
     <div class="block">
-      <div class="block-head"><h2>3 · Programmes pour toi</h2><button class="link" data-go="programmes">Tous les programmes →</button></div>
+      <div class="block-head"><h2>Programmes pour toi</h2><button class="link" data-go="programmes">Tous les programmes →</button></div>
       <div class="grid progs" id="reco"></div>
     </div>
     <div class="block stats-band" id="home-stats"></div>
@@ -84,8 +84,10 @@
   <section class="view" id="v-programmes" aria-labelledby="t-pr" hidden>
     <div class="page-head">
       <h1 id="t-pr">Programmes</h1>
-      <p class="muted">4 semaines, 3 séances par semaine. Ça devient un peu plus dur chaque semaine.</p>
+      <p class="muted">4 semaines, de 3 à 5 séances par semaine. Ça devient un peu plus dur chaque semaine.</p>
     </div>
+    <div class="sm-bande card"><div><h2>Séance sur mesure</h2><p class="muted">Choisis la durée et les muscles, l'appli compose la séance.</p></div><button class="btn" data-mesure data-ic="plus"><span>Composer</span></button></div>
+    <div class="block" id="mes-seances"></div>
     <div class="seg small" id="p-filtre" role="group" aria-label="Objectif"></div>
     <div class="grid progs" id="prog-grid"></div>
   </section>
@@ -129,6 +131,10 @@
       <p class="muted">Tout reste dans ton navigateur, rien n'est envoyé sur Internet.</p>
     </div>
     <div class="stats" id="stats"></div>
+    <div class="suivi-2">
+      <div class="card"><h2>Mes 8 dernières semaines</h2><div id="semaines"></div></div>
+      <div class="card"><h2>Mes charges</h2><ul class="charges" id="charges"></ul></div>
+    </div>
     <div class="block card">
       <h2>Les 14 derniers jours</h2>
       <div class="days" id="days"></div>
@@ -147,15 +153,17 @@
         <ol class="histo" id="histo"></ol>
       </div>
     </div>
+    <div class="card sauve"><div><h2>Changer d'appareil</h2><p class="muted">Enregistre une copie de ton suivi, puis ouvre-la sur l'autre appareil.</p></div>
+      <div class="today-a"><button class="ghost-btn" id="sv-out">Enregistrer une copie</button><label class="ghost-btn">Ouvrir une copie<input type="file" id="sv-in" accept="application/json,.json"></label></div></div>
   </section>
 </main>
 
 <nav class="bottom" aria-label="Sections">
-  <button data-go="accueil"><span>🏠</span>Accueil</button>
-  <button data-go="exercices"><span>🏃</span>Exercices</button>
-  <button data-go="programmes"><span>📅</span>Programmes</button>
-  <button data-go="nutrition"><span>🥗</span>Manger</button>
-  <button data-go="suivi"><span>📈</span>Suivi</button>
+  <button data-go="accueil"><span data-ic="maison"></span>Accueil</button>
+  <button data-go="exercices"><span data-ic="haltere"></span>Exercices</button>
+  <button data-go="programmes"><span data-ic="agenda"></span>Programmes</button>
+  <button data-go="nutrition"><span data-ic="repas"></span>Manger</button>
+  <button data-go="suivi"><span data-ic="suivi"></span>Suivi</button>
 </nav>
 
 <!-- FICHE D'UN EXERCICE -->
@@ -167,24 +175,24 @@
         <button data-view="face">Face</button><button data-view="trois">3/4</button><button data-view="profil">Profil</button><button data-view="dos">Dos</button><button data-view="dessus">Dessus</button>
       </div>
       <label class="speed">Vitesse <input type="range" id="ex-speed" min="0.4" max="1.6" step="0.1" value="1"></label>
-      <button class="coach-btn" id="ex-coach" type="button" aria-pressed="false">🔊 Le coach t'explique</button>
+      <button class="coach-btn" id="ex-coach" type="button" aria-pressed="false" data-ic="son"><span>Le coach t'explique</span></button>
       <div class="pl-coach in-sheet" id="ex-say" hidden aria-live="polite">
         <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <div><b>TON COACH</b><p></p></div>
       </div>
     </div>
     <div class="sheet-txt" id="ex-txt"></div>
-    <button class="close" id="ex-close" aria-label="Fermer">✕</button>
+    <button class="close" id="ex-close" aria-label="Fermer" data-ic="croix"></button>
   </div>
 </dialog>
 
 <!-- SÉANCE EN COURS -->
 <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="pl-name">
   <div class="pl-top">
-    <button class="ghost-btn" id="pl-quit">✕ Arrêter</button>
+    <button class="ghost-btn" id="pl-quit" data-ic="croix"><span>Arrêter</span></button>
     <div class="pl-progress"><i id="pl-bar"></i></div>
-    <button class="ghost-btn" id="pl-music" aria-pressed="true">🎵 Musique</button>
-    <button class="ghost-btn" id="pl-voice" aria-pressed="true">🔊 Voix</button>
+    <button class="ghost-btn" id="pl-music" aria-pressed="true">Musique</button>
+    <button class="ghost-btn" id="pl-voice" aria-pressed="true">Voix</button>
   </div>
   <div class="pl-body">
     <div class="pl-3d">
@@ -202,15 +210,33 @@
       <div class="pl-dose" id="pl-dose"></div>
       <div class="pl-count" id="pl-count" aria-live="polite"></div>
       <ul class="pl-tips" id="pl-tips"></ul>
+      <div class="pl-charge" id="pl-charge" hidden>
+        <button type="button" data-kg="-1" aria-label="Moins lourd">−</button>
+        <label><input id="pl-kg" type="text" inputmode="decimal" placeholder="0" aria-label="Poids en kilos"> kg</label>
+        <button type="button" data-kg="1" aria-label="Plus lourd">+</button>
+        <small id="pl-kg-n"></small>
+      </div>
       <div class="pl-actions">
-        <button class="btn big" id="pl-next">Fait ✓</button>
-        <button class="ghost-btn" id="pl-pause">⏸ Pause</button>
-        <button class="ghost-btn" id="pl-skip">Passer ⏭</button>
+        <button class="ghost-btn seul" id="pl-prev" data-ic="avant" aria-label="Exercice d'avant"></button>
+        <button class="btn big" id="pl-next">Fait</button>
+        <button class="ghost-btn" id="pl-pause">Pause</button>
+        <button class="ghost-btn" id="pl-plus" hidden>+ 15 s</button>
+        <button class="ghost-btn" id="pl-skip" data-ic="suite"><span>Passer</span></button>
       </div>
       <p class="pl-after" id="pl-after"></p>
     </div>
   </div>
   <div class="pl-end" id="pl-end" hidden></div>
+  <div class="pl-stop" id="pl-stop" hidden role="alertdialog" aria-labelledby="st-t">
+    <div class="card"><h2 id="st-t">Tu t'arrêtes là ?</h2>
+      <button class="btn big" id="st-non">Continuer la séance</button>
+      <button class="ghost-btn" id="st-garde">Reprendre plus tard</button>
+      <button class="ghost-btn" id="st-fin">Terminer et compter ce que j'ai fait</button>
+      <button class="link" id="st-jette">Tout annuler</button></div>
+  </div>
 </div>
+
+<!-- SÉANCE SUR MESURE -->
+<dialog id="sm" aria-labelledby="sm-t"><div class="sm"><button class="close" id="sm-close" aria-label="Fermer" data-ic="croix"></button><div id="sm-in"></div></div></dialog>
 </body>
 </html>

@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--noir:#07070b;--carte:#121219;--ligne:#2a2a36;--txt:#f4f4f6;--doux:#a9a9b8;--rouge:#ff2a3d;--orange:#ff8a3d;--jaune:#ffd166;--cyan:#2ee6d6;--violet:#9b5cff;--rose:#ff5fa2;--vert:#3ddc84;
-  --degrade:linear-gradient(90deg,#ffd166,#ff8a3d,#ff2a3d,#ff5fa2,#9b5cff,#2ee6d6);
+:root{--noir:#07070b;--carte:#121219;--ligne:#2a2a36;--txt:#f4f4f6;--doux:#a9a9b8;--rouge:#ff2a3d;--orange:#ff8a3d;--jaune:#ffffff;--or:#ffd166;--cyan:#2ee6d6;--violet:#9b5cff;--rose:#ff5fa2;--vert:#3ddc84;
+  --degrade:var(--rouge);
   --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--noir);color:var(--txt);font:16px/1.45 "Chakra Petch",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
@@ -31,8 +31,8 @@ a{color:var(--jaune)}
 .coeurs svg{width:28px;height:26px;filter:drop-shadow(0 2px 0 #000c)}
 .coeurs svg.bat{animation:bat .35s ease-out}
 @keyframes bat{50%{transform:scale(1.3)}}
-.notes{position:absolute;left:calc(16px + var(--sl));top:calc(46px + var(--st));font:700 16px "Silkscreen",monospace;color:var(--jaune);text-shadow:0 2px 0 #000,0 0 12px #000}
-#objectif{position:absolute;left:calc(14px + var(--sl));top:calc(72px + var(--st));max-width:min(320px,56vw);font-size:13.5px;font-weight:600;color:#fff;background:#07070baa;border-left:3px solid var(--jaune);padding:4px 10px 5px;border-radius:0 9px 9px 0;text-shadow:0 1px 0 #000}
+.notes{position:absolute;left:calc(16px + var(--sl));top:calc(46px + var(--st));font:700 16px "Silkscreen",monospace;color:var(--or);display:flex;gap:14px;text-shadow:0 2px 0 #000,0 0 12px #000}
+#objectif{position:absolute;left:calc(14px + var(--sl));top:calc(72px + var(--st));max-width:min(320px,56vw);font-size:13.5px;font-weight:600;color:#fff;background:#07070baa;border-left:3px solid var(--rouge);padding:4px 10px 5px;border-radius:0 9px 9px 0;text-shadow:0 1px 0 #000}
 #objectif:empty{display:none}
 #objectif small{display:block;font:700 10px "Silkscreen",monospace;color:var(--jaune);letter-spacing:.1em}
 #objectif .fait{color:var(--vert)}
@@ -40,7 +40,7 @@ a{color:var(--jaune)}
 .frags{display:flex;gap:5px}
 .frags i{width:30px;height:22px;border-radius:5px;border:2px solid #ffffff3a;background:#0009;position:relative}
 .frags i::after{content:"";position:absolute;left:5px;right:5px;top:6px;height:6px;border-radius:3px;background:#ffffff1f}
-.frags i.ok{border-color:#fff;background:linear-gradient(135deg,var(--jaune),var(--orange) 50%,var(--rouge));box-shadow:0 0 16px #ffd16699}
+.frags i.ok{border-color:#fff;background:var(--or);box-shadow:0 0 16px #ffd16699}
 .frags i.ok::after{background:#07070b}
 .hud-btn{pointer-events:auto;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff30;background:#07070bb8;font-size:16px}
 #carte{position:absolute;right:calc(14px + var(--sr));top:calc(62px + var(--st));width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 2px #ffffff38,0 6px 20px #0008}
@@ -51,7 +51,7 @@ a{color:var(--jaune)}
 #boss{position:absolute;left:50%;top:calc(14px + var(--st));transform:translateX(-50%);width:min(520px,46vw);text-align:center}
 #boss b{font:700 13px "Silkscreen",monospace;color:#fff;letter-spacing:.12em;text-shadow:0 2px 0 #000}
 #boss .barre{height:14px;border:2px solid #000;background:#2a0a10;border-radius:4px;margin-top:4px;box-shadow:0 0 0 2px #ff2a3d77,0 0 20px #ff2a3d55;overflow:hidden}
-#boss .barre i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--rouge),var(--orange));transition:width .35s}
+#boss .barre i{display:block;height:100%;width:100%;background:var(--rouge);transition:width .35s}
 #invite{position:absolute;transform:translate(-50%,-100%);background:#07070be6;border:2px solid var(--jaune);border-radius:9px;padding:4px 10px;font:700 12px "Silkscreen",monospace;white-space:nowrap;box-shadow:0 4px 0 #000a}
 #invite kbd{color:var(--jaune);font:inherit;background:none;border:0;padding:0}
 #toast{position:absolute;left:50%;top:30%;transform:translate(-50%,0) scale(.9);font:700 clamp(15px,2.4vw,22px) "Silkscreen",monospace;color:var(--jaune);text-shadow:0 3px 0 #000,0 0 20px #000;opacity:0;transition:opacity .35s,transform .35s;text-align:center;width:92vw}
@@ -92,6 +92,12 @@ body.cine #cineH,body.cine #cineB{transform:none}
 #tS{right:calc(120px + var(--sr));bottom:calc(18px + var(--sb));width:64px;height:64px}
 #tD{right:calc(34px + var(--sr));bottom:calc(140px + var(--sb));width:60px;height:60px}
 
+.choix{display:grid;gap:10px;margin-top:16px}
+.choix .btn{text-align:left;display:grid;gap:2px;padding:12px 16px}
+.choix .btn small{font:500 14px/1.35 "Chakra Petch",sans-serif;color:#c9c9d6;letter-spacing:0}
+.choix .btn.on{border-color:var(--rouge)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deux .btn{padding:12px 8px;font-size:13px}
 /* ---------- écrans ---------- */
 .ecran{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:calc(18px + var(--st)) calc(16px + var(--sr)) calc(18px + var(--sb)) calc(16px + var(--sl));background:radial-gradient(circle at 50% 40%,#07070b99,#07070bf2);overflow:auto}
 .boite{width:min(560px,100%);background:#0d0d14f0;border:2px solid var(--ligne);border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 0 0 3px #000,0 20px 60px #000c;position:relative}
@@ -110,15 +116,15 @@ body.cine #cineH,body.cine #cineB{transform:none}
 .stats div{background:#15151f;border:1px solid var(--ligne);border-radius:10px;padding:8px}
 .stats b{display:block;font:700 20px "Silkscreen",monospace;color:var(--jaune)}
 .stats small{color:var(--doux);font-size:12px}
-.badge{display:inline-block;margin-top:6px;background:var(--degrade);color:#07070b;font:700 12px "Silkscreen",monospace;padding:4px 10px;border-radius:999px;animation:bat 1s ease-in-out infinite}
+.badge{display:inline-block;margin-top:6px;background:var(--degrade);color:#fff;font:700 12px "Silkscreen",monospace;padding:4px 10px;border-radius:999px;animation:bat 1s ease-in-out infinite}
 .commandes{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;text-align:left;margin:12px 0}
 .commandes dt{font:700 12px "Silkscreen",monospace;color:var(--jaune);padding-top:3px}
 .commandes dd{font-size:14.5px;color:#dcdce6}
 kbd{font:700 11px "Silkscreen",monospace;background:#1b1b25;border:1px solid var(--ligne);border-radius:5px;padding:1px 6px;color:#fff}
 .titre{display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#07070bd0 0%,#07070b00 34%,#07070b00 52%,#07070bf0 100%)}
 .titre-haut{text-align:center;padding-top:2vh}
-.titre h1{font:700 clamp(40px,9vw,92px)/1 "Silkscreen",monospace;letter-spacing:.02em;background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #000) drop-shadow(0 0 30px #ff2a3d55)}
-.titre h1 em{display:block;font:italic 700 clamp(20px,4vw,38px)/1.2 "Chakra Petch",sans-serif;color:#fff;-webkit-text-fill-color:#fff;margin-top:8px;letter-spacing:.01em}
+.titre h1{font:700 clamp(40px,9vw,92px)/1 "Silkscreen",monospace;letter-spacing:.02em;color:#fff;text-shadow:0 5px 0 #000,0 9px 0 var(--rouge)}
+.titre h1 em{display:block;text-shadow:0 2px 0 #000,0 0 20px #000;margin-top:16px!important;font:italic 700 clamp(20px,4vw,38px)/1.2 "Chakra Petch",sans-serif;color:#fff;-webkit-text-fill-color:#fff;margin-top:8px;letter-spacing:.01em}
 .accroche{font-weight:600;color:#fff!important;text-shadow:0 2px 0 #000,0 0 20px #000;margin-top:10px!important}
 .titre-bas{width:min(420px,100%);text-align:center}
 .titre-bas .btns{margin-top:0}
@@ -148,7 +154,7 @@ kbd{font:700 11px "Silkscreen",monospace;background:#1b1b25;border:1px solid var
 
 <div id="hud" hidden>
   <div class="coeurs" id="coeurs" role="img" aria-label="Cœurs"></div>
-  <div class="notes" id="notes" aria-label="Notes de musique ramassées">♪ 0</div>
+  <div class="notes" id="notes" aria-label="Notes et vinyles ramassés"><span id="nNotes">♪ 0</span><span id="nVin">◉ 0/8</span></div>
   <div id="objectif" aria-live="polite"></div>
   <div class="droite">
     <div class="frags" id="frags" role="img" aria-label="Fragments de la cassette : 0 sur 3"><i></i><i></i><i></i></div>
@@ -189,10 +195,20 @@ kbd{font:700 11px "Silkscreen",monospace;background:#1b1b25;border:1px solid var
     <div class="btns">
       <button class="btn principal" id="bNouvelle" type="button">▶ NOUVELLE PARTIE</button>
       <button class="btn" id="bContinuer" type="button" hidden>↻ CONTINUER</button>
-      <button class="btn" id="bAide" type="button">COMMENT JOUER</button>
+      <div class="deux"><button class="btn" id="bDefi" type="button">DÉFI</button><button class="btn" id="bAide" type="button">COMMENT JOUER</button></div>
     </div>
-    <p class="options"><button class="lien" id="bSon" type="button">🔊 Son : oui</button> · <a class="lien" href="../retro/index.html">Version rétro 2D</a> · <a class="lien" href="../index.html">Le site</a></p>
+    <p class="options"><button class="lien" id="bSon" type="button">Son : oui</button> · <a class="lien" href="../retro/index.html">Version rétro 2D</a> · <a class="lien" href="../index.html">Le site</a></p>
     <p class="record" id="recTitre"></p>
+  </div>
+</section>
+
+<section class="ecran" id="eDiff" hidden aria-labelledby="tDiff">
+  <div class="boite">
+    <p class="surtitre">NOUVELLE PARTIE</p>
+    <h2 id="tDiff">Tu la joues comment ?</h2>
+    <p class="petit" id="diffInfo"></p>
+    <div class="choix" id="diffs"></div>
+    <div class="btns"><button class="btn" id="bDiffNon" type="button">Retour</button></div>
   </div>
 </section>
 
@@ -202,10 +218,12 @@ kbd{font:700 11px "Silkscreen",monospace;background:#1b1b25;border:1px solid var
     <h2 id="tAide">Comment jouer</h2>
     <dl class="commandes">
       <dt>BOUGER</dt><dd><kbd>ZQSD</kbd> / <kbd>WASD</kbd> ou les flèches · au doigt : le joystick rouge · manette : stick gauche</dd>
-      <dt>ÉPÉE</dt><dd><kbd>J</kbd> ou clic gauche · bouton ⚔ · manette : X</dd>
+      <dt>ÉPÉE</dt><dd><kbd>J</kbd> ou clic gauche · bouton ⚔ · manette : X. Trois coups d'affilée : le troisième est un tourbillon qui frappe tout autour et fait double dégât</dd>
       <dt>SAUTER</dt><dd><kbd>Espace</kbd> · bouton ⤒ · manette : A</dd>
       <dt>ESQUIVE</dt><dd><kbd>Maj</kbd> ou <kbd>K</kbd> · bouton » · manette : B (tu ne prends pas de coup pendant l'esquive)</dd>
       <dt>PARLER</dt><dd><kbd>E</kbd> ou <kbd>Entrée</kbd> · bouton ⚔ quand une bulle apparaît · manette : Y</dd>
+      <dt>PLATINES</dt><dd>Passe à côté d'une platine : elle te soigne, et tu repars de là si tu tombes ou si tu reviens plus tard</dd>
+      <dt>VINYLES ◉</dt><dd>8 vinyles d'or sont cachés sur l'île. À 4 : un cœur en plus. À 8 : la Lame Dorée, deux fois plus forte</dd>
       <dt>PAUSE</dt><dd><kbd>Échap</kbd> ou <kbd>P</kbd> · bouton ⏸</dd>
     </dl>
     <p class="petit">Ramasse les notes ♪ : toutes les 10 notes, tu récupères un cœur. Les ondes du Grand Larsen se sautent, ses boules de son s'esquivent, et son cœur-enceinte ne craint ta lame que quand il est à bout de souffle.</p>
@@ -221,10 +239,10 @@ kbd{font:700 11px "Silkscreen",monospace;background:#1b1b25;border:1px solid var
     <div class="btns">
       <button class="btn principal" id="bReprendre" type="button">▶ REPRENDRE</button>
       <button class="btn" id="bAide2" type="button">Comment jouer</button>
-      <button class="btn" id="bSon2" type="button">🔊 Son : oui</button>
+      <button class="btn" id="bSon2" type="button">Son : oui</button>
       <button class="btn" id="bMenu1" type="button">Retour au menu</button>
     </div>
-    <p class="petit">La partie est enregistrée à chaque fragment.</p>
+    <p class="petit">La partie s'enregistre toute seule.</p>
   </div>
 </section>
 
@@ -232,7 +250,7 @@ kbd{font:700 11px "Silkscreen",monospace;background:#1b1b25;border:1px solid var
   <div class="boite">
     <p class="surtitre">JACK JEU</p>
     <h2 id="tMort">Le silence t'a rattrapé…</h2>
-    <p>Mamie Bobine t'a ramené à la clairière. Tes fragments sont toujours là.</p>
+    <p id="mortTxt"></p>
     <div class="btns">
       <button class="btn principal" id="bReessayer" type="button">↻ RÉESSAYER</button>
       <button class="btn" id="bMenu2" type="button">Menu</button>
@@ -248,7 +266,8 @@ kbd{font:700 11px "Silkscreen",monospace;background:#1b1b25;border:1px solid var
     <div class="stats" id="fStats"></div>
     <span class="badge" id="fBadge" hidden>NOUVEAU RECORD !</span>
     <div class="btns">
-      <button class="btn principal" id="bRejouer" type="button">↻ REJOUER</button>
+      <button class="btn principal" id="bLibre" type="button">SE BALADER SUR L'ÎLE</button>
+      <button class="btn" id="bRejouer" type="button">↻ REJOUER</button>
       <button class="btn" id="bMenu3" type="button">Menu</button>
     </div>
   </div>
@@ -372,7 +391,7 @@ setInterval(() => {
 function majSon() {
   if (A.m) A.m.gain.value = A.son ? .55 : 0;
   try { localStorage.setItem('jackjeu3d.son', A.son ? 'oui' : 'non'); } catch (e) { /* rien */ }
-  for (const b of [$('#bSon'), $('#bSon2')]) b.textContent = A.son ? '🔊 Son : oui' : '🔇 Son : non';
+  for (const b of [$('#bSon'), $('#bSon2')]) b.textContent = A.son ? 'Son : oui' : 'Son : non';
 }
 
 /* ---------------- Rendu ---------------- */
@@ -1149,7 +1168,7 @@ function creerEnnemi(type, x, z, zone) {
   m.g.traverse(o => { if (o.isMesh && !o.userData.encre) o.castShadow = true; });
   const mats = []; m.g.traverse(o => { if (o.isMesh && o.material.isMeshToonMaterial && !mats.includes(o.material)) mats.push(o.material); });
   const e = { type, zone, m, mats, pos: new THREE.Vector3(x, sol(x, z), z), depart: new THREE.Vector3(x, 0, z), vx: 0, vz: 0, vy: 0, sol: true,
-    pv: T.pv, r: T.r, h: T.h, inv: 0, flash: 0, recul: new THREE.Vector2(), etat: 'attente', t: rnd(.2, 2), dir: rnd(0, TAU), vivant: true, ang: rnd(0, TAU), ecrase: 0 };
+    pv: T.pv + (P ? diff().pv : 0), r: T.r, h: T.h, inv: 0, flash: 0, recul: new THREE.Vector2(), etat: 'attente', t: rnd(.2, 2), dir: rnd(0, TAU), vivant: true, ang: rnd(0, TAU), ecrase: 0 };
   if (type === 'gresil') e.pos.y += 2;
   m.g.position.copy(e.pos);
   scene.add(m.g);
@@ -1280,14 +1299,21 @@ function majParticules(dt) {
    LA PARTIE
    ===================================================================== */
 const CLE_PARTIE = 'jackjeu3d.partie', CLE_RECORD = 'jackjeu3d.record';
-const ATK_T = .3, VIT = 8.2;
+const VIT = 8.2;
+const DIFFS = [
+  { nom: 'TRANQUILLE', txt: '7 cœurs, plus de soins, un boss moins coriace. Pour l’histoire.', coeurs: 7, pv: 0, boss: 9, inv: 1.8, soin: .45 },
+  { nom: 'NORMAL', txt: '5 cœurs. Le jeu comme il est pensé.', coeurs: 5, pv: 0, boss: 15, inv: 1.2, soin: .3 },
+  { nom: 'COSTAUD', txt: '4 cœurs, des monstres plus solides, un boss qui encaisse.', coeurs: 4, pv: 1, boss: 18, inv: 1.1, soin: .18 },
+];
+const diff = () => DIFFS[P && P.diff != null ? P.diff : 1];
+const vibre = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* rien */ } };
 const MAMIE_POS = { x: -4.6, z: -4.4 };
 let JACK = null, MAMIE = null, BOSS = null, P = null;
 let mode = 'charge'; // titre, jeu, dialogue, cine, pause, mort, fin
 const J = { pos: new THREE.Vector3(0, 0, 7), vel: new THREE.Vector3(), vy: 0, sol: true, dir: Math.PI, coeurs: 5, max: 5, inv: 0, atk: 0, atkCd: 0, touches: new Set(),
-  dash: 0, dashCd: 0, dashDir: new THREE.Vector2(0, 1), recul: new THREE.Vector2(), phase: 0, r: .5, notesCoeur: 0, couche: false, brandit: false };
-const MONDE = { combat: false, zone: null, secousse: 0, satCible: 1, satPnj: 1, satVitesse: .35, fin: false, feux: false, tFeux: 0, jukeboxOn: false };
-function nouvellePartie() { return { v: 1, frags: { foret: false, plage: false, boss: false }, mamie: false, mamieVu: -1, coeursMax: 5, notes: [], bonus: 0, coffre: false, porte: false, temps: 0, monstres: 0, chutes: 0, fini: false }; }
+  dash: 0, dashCd: 0, dashDir: new THREE.Vector2(0, 1), recul: new THREE.Vector2(), phase: 0, r: .5, notesCoeur: 0, atkT: .3, combo: 0, comboT: 0, tamponAtk: 0, tamponSaut: 0, air: 0, couche: false, brandit: false };
+const MONDE = { combat: false, zone: null, secousse: 0, satCible: 1, satPnj: 1, satVitesse: .35, fin: false, feux: false, tFeux: 0, jukeboxOn: false, gel: 0, tSauve: 0 };
+function nouvellePartie(d = 1) { return { v: 1, diff: d, borne: null, bornes: [], vinyles: [], frags: { foret: false, plage: false, boss: false }, mamie: false, mamieVu: -1, coeursMax: DIFFS[d].coeurs, notes: [], bonus: 0, coffre: false, porte: false, temps: 0, monstres: 0, chutes: 0, fini: false }; }
 const nbFrags = () => (P.frags.foret ? 1 : 0) + (P.frags.plage ? 1 : 0) + (P.frags.boss ? 1 : 0);
 const notesTotal = () => P.notes.length + P.bonus;
 const satPour = n => [.3, .55, .78, .92][n];
@@ -1308,9 +1334,9 @@ function alerteSauvegarde(ok) {
     b.appendChild(x); document.body.appendChild(b);
   } catch (e) { /* rien de plus à faire */ }
 }
-function sauver() { try { localStorage.setItem(CLE_PARTIE, JSON.stringify(P)); alerteSauvegarde(true); } catch (e) { alerteSauvegarde(false); } }
+function sauver() { if (!P || P.defi) return; try { localStorage.setItem(CLE_PARTIE, JSON.stringify(P)); alerteSauvegarde(true); } catch (e) { alerteSauvegarde(false); } }
 function chargerPartie() {
-  try { const p = JSON.parse(localStorage.getItem(CLE_PARTIE)); if (p && p.v === 1 && !p.fini) return Object.assign(nouvellePartie(), p, { frags: Object.assign({ foret: false, plage: false, boss: false }, p.frags) }); } catch (e) { /* rien */ }
+  try { const p = JSON.parse(localStorage.getItem(CLE_PARTIE)); if (p && p.v === 1 && (!p.fini || p.libre)) return Object.assign(nouvellePartie(), p, { frags: Object.assign({ foret: false, plage: false, boss: false }, p.frags) }); } catch (e) { /* rien */ }
   return null;
 }
 function lireRecord() { try { return JSON.parse(localStorage.getItem(CLE_RECORD)) || null; } catch (e) { return null; } }
@@ -1423,8 +1449,14 @@ function majJack(dt) {
   let ix = IN.x, iz = IN.z;
   const l = Math.hypot(ix, iz); if (l > 1) { ix /= l; iz /= l; }
   const bouge = Math.hypot(ix, iz) > .12;
-  if (IN.atk && J.atkCd <= 0 && J.dash <= 0) {
-    J.atk = ATK_T; J.atkCd = ATK_T + .06; J.touches.clear(); SFX.epee();
+  // un appui un poil trop tôt compte quand même
+  J.tamponAtk = IN.atk ? .18 : J.tamponAtk - dt; J.tamponSaut = IN.saut ? .13 : J.tamponSaut - dt;
+  J.comboT -= dt; J.air = J.sol ? 0 : J.air + dt;
+  if (J.tamponAtk > 0 && J.atkCd <= 0 && J.dash <= 0) {
+    J.tamponAtk = 0;
+    J.combo = J.comboT > 0 && J.combo < 3 ? J.combo + 1 : 1;
+    J.atkT = J.combo === 3 ? .46 : .3;
+    J.atk = J.atkT; J.atkCd = J.atkT + (J.combo === 3 ? .16 : .05); J.comboT = J.atkCd + .32; J.touches.clear(); SFX.epee(); if (J.combo === 3) SFX.esquive();
     if (bouge) J.dir = Math.atan2(ix, iz);
     else { const c = plusProche(4.5); if (c) J.dir = Math.atan2(c.x - J.pos.x, c.z - J.pos.z); }
   }
@@ -1434,7 +1466,7 @@ function majJack(dt) {
     J.dashDir.set(Math.sin(a), Math.cos(a)); J.dir = a;
     SFX.esquive(); particules(J.pos.x, J.pos.y + .2, J.pos.z, 8, { couleur: 0xd8c8a8, vitesse: 2.5, haut: 1.5, vie: .4 });
   }
-  if (IN.saut && J.sol) { J.vy = 9.8; J.sol = false; SFX.saut(); }
+  if (J.tamponSaut > 0 && (J.sol || (J.air < .1 && J.vy <= 0))) { J.tamponSaut = 0; J.vy = 9.8; J.sol = false; J.air = 1; SFX.saut(); }
   const v = J.atk > 0 ? 2.8 : VIT, acc = (J.sol ? 60 : 32) * dt;
   J.vel.x += clamp(ix * v - J.vel.x, -acc, acc);
   J.vel.z += clamp(iz * v - J.vel.z, -acc, acc);
@@ -1454,21 +1486,21 @@ function majJack(dt) {
   } else J.sol = false;
   if (g < NIVEAU_EAU - .15 && J.sol && Math.random() < Math.hypot(J.vel.x, J.vel.z) * dt * .9) particules(J.pos.x, NIVEAU_EAU + .1, J.pos.z, 3, { couleur: 0xbfe8ff, vitesse: 1.5, haut: 2, vie: .4 });
   J.inv -= dt; J.atkCd -= dt;
-  if (J.atk > 0) { J.atk -= dt; const p = 1 - J.atk / ATK_T; if (p > .2 && p < .85) frapper(); }
+  if (J.atk > 0) { J.atk -= dt; const p = 1 - J.atk / J.atkT; if (p > .2 && p < .85) frapper(); }
 }
 function frapper() {
-  const fx = Math.sin(J.dir), fz = Math.cos(J.dir);
+  const fx = Math.sin(J.dir), fz = Math.cos(J.dir), tour = J.combo === 3, force = (tour ? 2 : 1) * (P.vinyles.length >= 8 ? 2 : 1);
   for (const e of ENNEMIS) {
     if (!e.vivant || J.touches.has(e)) continue;
     const dx = e.pos.x - J.pos.x, dz = e.pos.z - J.pos.z, d = Math.hypot(dx, dz);
-    if (d > 2.4 + e.r) continue;
-    if (d > e.r + .5 && (dx * fx + dz * fz) / d < .2) continue;
+    if (d > (tour ? 3.2 : 2.4) + e.r) continue;
+    if (!tour && d > e.r + .5 && (dx * fx + dz * fz) / d < .2) continue;
     if (Math.abs((e.pos.y + e.h * .5) - (J.pos.y + 1)) > 1.6 + e.h * .5) continue;
-    J.touches.add(e); blesserEnnemi(e, J.pos);
+    J.touches.add(e); blesserEnnemi(e, J.pos, force); MONDE.gel = tour ? .07 : .035;
   }
   if (BOSS && !J.touches.has(BOSS) && !['mort', 'intro'].includes(BOSS.etat)) {
     const dx = BOSS.x - J.pos.x, dz = BOSS.z - J.pos.z, d = Math.hypot(dx, dz);
-    if (d < 5 && (dx * fx + dz * fz) / (d || 1) > .2) { J.touches.add(BOSS); toucherBoss(fx, fz); }
+    if (d < 5 && (dx * fx + dz * fz) / (d || 1) > .2) { J.touches.add(BOSS); toucherBoss(fx, fz, force); MONDE.gel = .06; }
   }
   if (!P.frags.plage && !DECOR.monticule.ouvert) {
     const dx = MONTICULE.x - J.pos.x, dz = MONTICULE.z - J.pos.z, d = Math.hypot(dx, dz);
@@ -1477,7 +1509,7 @@ function frapper() {
 }
 function blesserJack(n, depuis) {
   if (mode !== 'jeu' || J.inv > 0 || J.dash > 0) return;
-  J.coeurs = Math.max(0, J.coeurs - n); J.inv = 1.2;
+  J.coeurs = Math.max(0, J.coeurs - n); J.inv = diff().inv; vibre(70);
   const a = Math.atan2(J.pos.x - depuis.x, J.pos.z - depuis.z);
   J.recul.set(Math.sin(a) * 9, Math.cos(a) * 9); J.vy = Math.max(J.vy, 4); J.sol = false;
   SFX.aie(); MONDE.secousse = Math.max(MONDE.secousse, .35);
@@ -1592,10 +1624,10 @@ function majEnnemi(e, dt, t) {
   const f = e.flash > 0;
   if (f !== e.fl) { e.fl = f; for (const m of e.mats) { m.emissive.setHex(f ? 0xffffff : 0); m.emissiveIntensity = f ? .85 : 1; } }
 }
-function blesserEnnemi(e, depuis) {
+function blesserEnnemi(e, depuis, n = 1) {
   if (e.inv > 0 || !e.vivant) return;
-  e.pv--; e.inv = .25; e.flash = .14;
-  const a = Math.atan2(e.pos.x - depuis.x, e.pos.z - depuis.z), f = e.type === 'ampli' ? 6 : 11;
+  e.pv -= n; e.inv = .22; e.flash = .14;
+  const a = Math.atan2(e.pos.x - depuis.x, e.pos.z - depuis.z), f = (e.type === 'ampli' ? 6 : 11) * (n > 1 ? 1.25 : 1);
   e.recul.set(Math.sin(a) * f, Math.cos(a) * f);
   if (e.type === 'gloop') { e.vy = 4; e.sol = false; }
   if (e.type === 'gresil') { e.etat = 'remonte'; e.t = .6; e.pa = a + Math.PI; }
@@ -1610,7 +1642,7 @@ function tuerEnnemi(e, sansButin) {
   particules(e.pos.x, e.pos.y + .6, e.pos.z, 18, { couleur: c, vitesse: 5, haut: 5, vie: .7, taille: 1.2 });
   particules(e.pos.x, e.pos.y + .6, e.pos.z, 8, { couleur: 0xff2a3d, vitesse: 4, haut: 4, vie: .5 });
   SFX.boum();
-  if (!sansButin) { const r = Math.random(); if (r < .3 && J.coeurs < J.max) lacherButin('coeur', e.pos); else if (r < .75) lacherButin('note', e.pos); }
+  if (!sansButin) { const r = Math.random(); if (r < diff().soin && J.coeurs < J.max) lacherButin('coeur', e.pos); else if (r < .75) lacherButin('note', e.pos); }
   if (e.zone === 'foret' && !P.frags.foret && !FRAGS_SOL.some(f => f.id === 'foret')) {
     if (!ENNEMIS.some(x => x.vivant && x.zone === 'foret')) { poserFragment('foret', AUTEL.x, AUTEL.z); toast('La forêt se tait… un fragment apparaît sur la Pierre des Échos !', 3600); SFX.secret(); }
     majObjectif();
@@ -1669,6 +1701,108 @@ function ramasserNotes() {
       particules(n.x, n.y, n.z, 10, { couleur: 0xffd166, vitesse: 3, haut: 3, vie: .45 });
     }
   }
+}
+/* Platines : elles soignent, et on repart de la dernière allumée. Vinyles d'or : 8, bien cachés. */
+const BORNES = [
+  { id: 'clairiere', nom: 'Clairière', x: 4.5, z: 8.5 }, { id: 'foret', nom: 'Forêt des Échos', x: -23, z: 4 }, { id: 'plage', nom: 'Plage des Bobines', x: 4, z: 29 },
+  { id: 'lac', nom: 'Lac Miroir', x: 27, z: 4 }, { id: 'studio', nom: 'Studio Hanté', x: 3.5, z: -26 },
+];
+const VINYLES = [[-50, 15], [-51, -13], [-25, -41], [25, -39], [53, 3], [31, 41], [-20, 49], [-13, -13]].map(([x, z]) => ({ x, z }));
+function placeLibre(x, z, r) { // le point dégagé le plus proche : pas dans un arbre, pas dans l'eau
+  for (let k = 0; k < 160; k++) {
+    const a = k * 2.4, d = Math.sqrt(k) * .7, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
+    if (sol(px, pz) < .1 || Math.hypot(px, pz) > RAYON - 8 || Math.abs(Math.hypot(px - ARENE.x, pz - ARENE.z) - ARENE.r) < 3) continue;
+    if (!SOLIDES.some(s => Math.hypot(px - s.x, pz - s.z) < s.r + r)) return { x: px, z: pz };
+  }
+  return { x, z };
+}
+function placerTresors() {
+  const noir = new THREE.MeshLambertMaterial({ color: 0x15151c }), socle = new THREE.MeshLambertMaterial({ color: 0x3a3a48 });
+  for (const b of BORNES) {
+    Object.assign(b, placeLibre(b.x, b.z, 1.6));
+    const g = new THREE.Group(); g.position.set(b.x, sol(b.x, b.z), b.z);
+    const bas = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.15, .42, 28), socle); bas.position.y = .2; bas.receiveShadow = bas.castShadow = true;
+    b.disque = new THREE.Group(); b.disque.position.y = .46;
+    b.disque.add(new THREE.Mesh(new THREE.CylinderGeometry(.88, .88, .06, 32), noir));
+    b.rond = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .08, 20), new THREE.MeshBasicMaterial({ color: 0x5a5a68 })); b.disque.add(b.rond);
+    const trait = new THREE.Mesh(new THREE.BoxGeometry(.46, .09, .05), noir); trait.position.set(.12, .01, 0); b.disque.add(trait);
+    b.halo = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 3.4, 28, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); b.halo.position.y = 2; b.halo.visible = false;
+    g.add(bas, b.disque, b.halo); scene.add(g);
+  }
+  const or = new THREE.MeshLambertMaterial({ color: 0xffc63a, emissive: 0x7a4a00 });
+  for (const v of VINYLES) {
+    Object.assign(v, placeLibre(v.x, v.z, 1.1));
+    v.g = new THREE.Group(); v.y = sol(v.x, v.z) + 1.15;
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(.56, .56, .07, 30), or); d.rotation.x = Math.PI / 2; d.castShadow = true;
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .09, 18), new THREE.MeshBasicMaterial({ color: 0xff2a3d })); c.rotation.x = Math.PI / 2;
+    v.g.add(d, c); v.g.position.set(v.x, v.y, v.z); scene.add(v.g);
+  }
+}
+function majTresors(dt, t) {
+  for (const b of BORNES) {
+    const on = !!P && P.borne === b.id, connue = !!P && P.bornes.includes(b.id);
+    b.rond.material.color.setHex(connue ? 0xffd166 : 0x5a5a68); b.halo.visible = on;
+    if (connue) b.disque.rotation.y += dt * 3;
+    if (mode !== 'jeu' || P.defi || MONDE.combat || on || dist(J.pos, b) > 2.3) continue;
+    P.borne = b.id;
+    if (!connue) P.bornes.push(b.id);
+    if (J.coeurs < J.max || !connue) { soigner(J.max); SFX.coeur(); }
+    particules(b.x, sol(b.x, b.z) + .8, b.z, 20, { couleur: 0xffd166, vitesse: 3, haut: 5, vie: .7 });
+    toast(connue ? 'Platine : tu repartiras d’ici' : `Platine allumée : ${b.nom}`, 2200); sauver();
+  }
+  VINYLES.forEach((v, i) => {
+    const pris = !P || P.defi ? !!P : P.vinyles.includes(i);
+    v.g.visible = !pris;
+    if (pris) return;
+    v.g.rotation.y = t * 2; v.g.position.y = v.y + Math.sin(t * 2 + i) * .14;
+    if (mode === 'jeu' && dist(J.pos, v) < 1.5) prendreVinyle(i);
+  });
+}
+function prendreVinyle(i) {
+  const v = VINYLES[i];
+  P.vinyles.push(i); SFX.objet(); vibre(30);
+  particules(v.x, v.y, v.z, 34, { couleur: 0xffd166, vitesse: 5, haut: 6, vie: .9 });
+  const n = P.vinyles.length;
+  if (n === 4) { P.coeursMax++; J.max = P.coeursMax; J.coeurs = J.max; }
+  toast(n === 4 ? '4 vinyles d’or : + 1 cœur !' : n === 8 ? 'Les 8 vinyles d’or ! Ta lame devient la Lame Dorée' : `Vinyle d’or ${n} / 8`, n % 4 ? 2200 : 4200);
+  majHud(); majLame(); sauver();
+}
+function majLame() {
+  const or = !!P && P.vinyles.length >= 8;
+  JACK.lame.traverse(o => {
+    if (!o.isMesh || !o.material.emissive) return;
+    if (!o.userData.neon) { if (!o.material.emissive.getHex()) return; o.material = o.material.clone(); o.userData.neon = [o.material.color.getHex(), o.material.emissive.getHex()]; }
+    o.material.color.setHex(or ? 0xffd166 : o.userData.neon[0]); o.material.emissive.setHex(or ? 0xffa21a : o.userData.neon[1]);
+  });
+  JACK.trainee.material.color.setHex(or ? 0xffd166 : 0x6ff7ff);
+}
+function allerBorne() {
+  const b = P.defi ? { x: ARENE.x, z: ARENE.z + 3 } : BORNES.find(x => x.id === P.borne);
+  if (!b) J.pos.set(0, sol(0, 7), 7); else J.pos.set(b.x, sol(b.x, b.z + (P.defi ? 0 : 1.7)), b.z + (P.defi ? 0 : 1.7));
+}
+/* Le Défi : des vagues de monstres dans l'arène, jusqu'à ce que tu tombes. */
+const CLE_DEFI = 'jackjeu3d.defi';
+const recordDefi = () => { try { return +localStorage.getItem(CLE_DEFI) || 0; } catch (e) { return 0; } };
+function lancerDefi() {
+  P = nouvellePartie(1); P.defi = { vague: 0, t: 1.6 }; P.mamie = true; P.mamieVu = 0;
+  demarrer(false);
+  MONDE.satCible = 1; SAT.monde = 1; appliquerTeintes(); jouerMusique('boss');
+  toast('Tiens le plus de vagues possible', 2600);
+}
+function majDefi(dt) {
+  const d = P.defi;
+  if (ENNEMIS.some(e => e.vivant)) return;
+  if (d.t <= 0) { d.t = 2.4; if (d.vague) { soigner(d.vague % 3 ? 1 : J.max); SFX.fragment(); toast(d.vague % 3 ? `Vague ${d.vague} passée` : `Vague ${d.vague} passée, tu es soigné`, 2000); } }
+  d.t -= dt;
+  if (d.t > 0) return;
+  d.vague++;
+  const n = Math.min(12, 2 + d.vague), types = ['gloop', ...(d.vague > 1 ? ['gresil'] : []), ...(d.vague > 2 ? ['ampli'] : []), ...(d.vague > 5 ? ['ampli', 'gresil'] : [])];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * TAU + rnd(-.2, .2), x = ARENE.x + Math.cos(a) * 9.5, z = ARENE.z + Math.sin(a) * 9.5;
+    const e = creerEnnemi(types[Math.floor(rnd(0, types.length))], x, z, 'arene'); e.pv += Math.floor(d.vague / 6);
+    particules(x, 1.2, z, 10, { couleur: 0x9b5cff, vitesse: 3, haut: 4 });
+  }
+  SFX.cri(); banniere(`VAGUE ${d.vague}`, `${n} monstres`); majObjectif();
 }
 const FRAGS_SOL = [];
 function poserFragment(id, x, z) {
@@ -1817,14 +1951,16 @@ function parlerMamie() {
   const n = nbFrags(), Q = 'MAMIE BOBINE';
   P.mamieVu = n;
   if (!P.mamie) { finIntro(); return; }
+  if (P.libre) return dire([{ q: Q, t: P.vinyles.length < 8 ? `L’île danse grâce à toi ! Il reste ${8 - P.vinyles.length} vinyle${P.vinyles.length < 7 ? 's' : ''} d’or caché${P.vinyles.length < 7 ? 's' : ''}, si tu as envie de chercher.` : 'Les huit vinyles d’or, et toute l’île qui danse… Mon Jack, tu es une légende.' }]);
   if (n === 3) return dire([{ q: Q, t: 'Tu les as tous les trois ! Vite, glisse la Cassette dans le Grand Juke-box, juste là !' }]);
   const conseils = [];
   if (!P.frags.foret) { const r = ENNEMIS.filter(e => e.vivant && e.zone === 'foret').length; conseils.push(`La Forêt des Échos, à l’ouest, garde un fragment. Fais taire ses monstres (il en reste ${r}) et la Pierre des Échos te le rendra.`); }
   if (!P.frags.plage) conseils.push('Sur la Plage des Bobines, au sud, un monticule de sable est entouré d’étoiles de mer. Donne-lui un bon coup de lame !');
   if (!P.frags.boss) conseils.push(n >= 2 ? 'Avec deux fragments, la grille du Studio Hanté vibre enfin. Le Grand Larsen t’attend au nord : saute par-dessus ses ondes et frappe son cœur quand il est essoufflé !' : 'Le dernier fragment, c’est le Grand Larsen qui le garde, au nord. Sa grille ne s’ouvrira qu’avec deux fragments.');
   if (!P.coffre) conseils.push('À l’est, près du Lac Miroir, des Amplis gardent un vieux coffre. Il paraît qu’il renferme un Cœur de Vinyle…');
+  if (!P.vinyles.length) conseils.push('On raconte que huit vinyles d’or sont cachés loin des chemins. Quand tu approches de l’un d’eux, il scintille sur ta carte.');
   const debut = n === 0 ? 'Courage, Jack. Toute l’île compte sur toi.' : `Déjà ${n} fragment${n > 1 ? 's' : ''} ! Tu entends ? La musique revient doucement…`;
-  dire([{ q: Q, t: debut }, ...conseils.slice(0, 2).map(t => ({ q: Q, t }))]);
+  dire([{ q: Q, t: debut }, ...conseils.slice(0, 3).map(t => ({ q: Q, t }))]);
 }
 function lirePanneau() { dire([{ q: 'PANNEAU', t: 'VINYLIA · Ouest : Forêt des Échos · Sud : Plage des Bobines · Nord : Studio Hanté · Est : Lac Miroir' }]); }
 function examinerAutel() {
@@ -1836,14 +1972,15 @@ function examinerPorte() {
   else ouvrirPorte();
 }
 function ouvrirCoffre() {
-  P.coffre = true; P.coeursMax = 6; J.max = 6; J.coeurs = 6; sauver();
+  P.coffre = true; P.coeursMax++; J.max = P.coeursMax; J.coeurs = J.max; sauver();
   SFX.objet(); majCoeurs();
   particules(COFFRE.x, sol(COFFRE.x, COFFRE.z) + 1.2, COFFRE.z, 24, { couleur: 0xff2a3d, vitesse: 4, haut: 5 });
   dire([{ q: 'JACK', t: 'Un Cœur de Vinyle ! Je peux encaisser un coup de plus. (+ 1 cœur)' }]);
 }
 function utiliserJukebox() {
   const n = nbFrags();
-  if (n < 3) dire([{ q: 'GRAND JUKE-BOX', t: `… (Le Grand Juke-box est muet. Il manque encore ${3 - n} fragment${3 - n > 1 ? 's' : ''} de la Cassette Originelle.)` }]);
+  if (P.libre) dire([{ q: 'GRAND JUKE-BOX', t: '♪ ♫ ♪ (Il joue à fond, et il n’a pas l’air de vouloir s’arrêter.)' }]);
+  else if (n < 3) dire([{ q: 'GRAND JUKE-BOX', t: `… (Le Grand Juke-box est muet. Il manque encore ${3 - n} fragment${3 - n > 1 ? 's' : ''} de la Cassette Originelle.)` }]);
   else finale();
 }
 function obtenirFragment(id) {
@@ -1883,7 +2020,7 @@ function demarrerCombat() {
 }
 function creerBoss() {
   const m = modeleLarsen(); m.g.scale.setScalar(.85); scene.add(m.g);
-  BOSS = { m, x: ARENE.x, z: ARENE.z - 4, y: -8, haut: 0, pv: 9, phase: 1, etat: 'intro', t: 0, dir: 0, flash: 0, cycle: 0, ondes: 0, tOnde: 0, volees: 0, tVolee: 0, invoque: false };
+  BOSS = { m, x: ARENE.x, z: ARENE.z - 4, y: -8, haut: 0, pv: diff().boss, max: diff().boss, phase: 1, etat: 'intro', t: 0, dir: 0, flash: 0, cycle: 0, ondes: 0, tOnde: 0, volees: 0, tVolee: 0, invoque: false };
   m.g.position.set(BOSS.x, BOSS.y, BOSS.z);
   return BOSS;
 }
@@ -1954,19 +2091,20 @@ function poseBoss(b, t) {
   const f = b.flash > 0;
   if (f !== b.fl) { b.fl = f; for (const mt of m.mats) { mt.emissive.setHex(f ? 0xffffff : 0); mt.emissiveIntensity = f ? .8 : 1; } }
 }
-function majBarreBoss() { $('#boss .barre i').style.width = `${BOSS ? BOSS.pv / 9 * 100 : 0}%`; }
-function toucherBoss(fx, fz) {
+function majBarreBoss() { $('#boss .barre i').style.width = `${BOSS ? Math.max(0, BOSS.pv / BOSS.max * 100) : 0}%`; }
+function toucherBoss(fx, fz, n = 1) {
   const b = BOSS;
   if (b.etat !== 'epuise') {
     SFX.clang(); particules(b.x - fx * 2.2, 2, b.z - fz * 2.2, 8, { couleur: 0xffffff, vitesse: 5, haut: 3, vie: .3 });
     J.recul.set(-fx * 7, -fz * 7);
     return;
   }
-  b.pv--; b.flash = .2; SFX.touche(); SFX.boum(); MONDE.secousse = .3;
+  b.pv -= n; b.flash = .2; SFX.touche(); SFX.boum(); MONDE.secousse = .3;
   particules(b.x, 2.2, b.z, 18, { couleur: 0xffd166, vitesse: 6, haut: 5, vie: .5 });
   majBarreBoss();
   if (b.pv <= 0) { battreBoss(); return; }
-  if (b.pv === 6 || b.pv === 3) {
+  if (b.pv <= b.max * (3 - b.phase) / 3) {
+    b.pv = Math.max(b.pv, b.max * (2 - b.phase) / 3 + 1); majBarreBoss();
     b.phase++; b.etat = 'rage'; b.t = 1.6; b.cycle = 0; SFX.cri();
     toast(b.phase === 2 ? 'Le Grand Larsen sature !' : 'Larsen total ! Dernière ligne droite !', 2400);
     tirer('choc', b.x, .62, b.z, 0, { rayon: 2.4, vr: 9, vie: 2.4 });
@@ -2005,7 +2143,7 @@ const INTERACTIONS = [
   { id: 'panneau', pos: () => DECOR.panneau, r: 2.4, h: 2.8, texte: 'Lire', ok: () => true, faire: lirePanneau },
   { id: 'coffre', pos: () => COFFRE, r: 2.5, h: 2, texte: 'Ouvrir', ok: () => !P.coffre, faire: ouvrirCoffre },
   { id: 'jukebox', pos: () => JUKEBOX, r: 3.8, h: 5.4, texte: () => (nbFrags() === 3 ? 'Insérer la cassette' : 'Regarder'), ok: () => true, faire: utiliserJukebox },
-  { id: 'porte', pos: () => PORTE, r: 4.6, h: 5.6, texte: 'Examiner', ok: () => !P.porte, faire: examinerPorte },
+  { id: 'porte', pos: () => PORTE, r: 4.6, h: 5.6, texte: 'Examiner', ok: () => !P.porte && !P.defi, faire: examinerPorte },
   { id: 'autel', pos: () => AUTEL, r: 3.4, h: 3.2, texte: 'Examiner', ok: () => !P.frags.foret && !FRAGS_SOL.some(f => f.id === 'foret'), faire: examinerAutel },
 ];
 function chercherInteraction() {
@@ -2028,7 +2166,7 @@ function majCoeurs(bat) {
   $('#coeurs').innerHTML = h;
   $('#coeurs').setAttribute('aria-label', `${J.coeurs} cœurs sur ${J.max}`);
 }
-function majNotesHud() { $('#notes').textContent = `♪ ${notesTotal()}`; }
+function majNotesHud() { $('#nNotes').textContent = `♪ ${notesTotal()}`; $('#nVin').textContent = P.defi ? '' : `◉ ${P.vinyles.length}/8`; }
 function majFrags() {
   const n = nbFrags();
   [...$('#frags').children].forEach((el, i) => el.classList.toggle('ok', i < n));
@@ -2039,7 +2177,9 @@ function majObjectif() {
   if (!P) { el.innerHTML = ''; return; }
   const n = nbFrags();
   let h;
-  if (!P.mamie) h = 'Parle à Mamie Bobine, dans la clairière';
+  if (P.defi) h = `Vague ${Math.max(1, P.defi.vague)} · record : ${recordDefi()}`;
+  else if (P.libre) h = P.vinyles.length < 8 ? `L’île est libre. Vinyles d’or : ${P.vinyles.length} / 8` : 'L’île est libre, et tu as tout trouvé';
+  else if (!P.mamie) h = 'Parle à Mamie Bobine, dans la clairière';
   else if (n === 3) h = 'Rapporte la Cassette au Grand Juke-box, dans la clairière';
   else {
     const f = (ok, t) => `<span class="${ok ? 'fait' : ''}">${ok ? '✓' : '○'} ${t}</span>`;
@@ -2064,8 +2204,8 @@ function zoneDe(x, z) { let best = null, bd = Infinity; for (const zn of ZONES) 
 function majZone(dt) {
   const z = zoneDe(J.pos.x, J.pos.z);
   if (z !== MONDE.zone) { MONDE.zone = z; zoneT = .5; }
-  if (zoneT > 0) { zoneT -= dt; if (zoneT <= 0 && z && z !== zoneAff) { zoneAff = z; banniere(z.nom, z.sous); } }
-  if (!MONDE.combat && !MONDE.fin && musiqueOn) jouerMusique(z && z.id === 'studio' && !P.frags.boss ? 'donjon' : 'monde');
+  if (zoneT > 0) { zoneT -= dt; if (zoneT <= 0 && z && z !== zoneAff && !P.defi) { zoneAff = z; banniere(z.nom, z.sous); } }
+  if (!MONDE.combat && !MONDE.fin && musiqueOn && !P.defi) jouerMusique(z && z.id === 'studio' && !P.frags.boss ? 'donjon' : 'monde');
 }
 let inviteTxt = '';
 function majInvite() {
@@ -2077,6 +2217,18 @@ function majInvite() {
   el.style.left = `${(vTmp.x + 1) / 2 * innerWidth}px`; el.style.top = `${(1 - vTmp.y) / 2 * innerHeight}px`;
   const txt = typeof cibleInteraction.texte === 'function' ? cibleInteraction.texte() : cibleInteraction.texte;
   if (txt !== inviteTxt) { inviteTxt = txt; el.innerHTML = `${MOBILE ? '⚔' : '<kbd>E</kbd>'} ${txt}`; $('#tAtxt').textContent = 'PARLER'; }
+}
+// Où aller maintenant : sert à la flèche dorée au bord de la carte
+function cibleObjectif() {
+  if (!P || P.defi || P.libre) return null;
+  if (!P.mamie) return MAMIE_POS;
+  if (FRAGS_SOL.length) return FRAGS_SOL[0];
+  if (nbFrags() === 3) return JUKEBOX;
+  const l = [];
+  if (!P.frags.foret) { const e = ENNEMIS.filter(x => x.vivant && x.zone === 'foret').sort((a, b) => dist(a.pos, J.pos) - dist(b.pos, J.pos))[0]; l.push(e ? e.pos : AUTEL); }
+  if (!P.frags.plage) l.push(ZONE.plage);
+  if (!l.length) l.push(BOSS || (dansArene(J.pos) ? ARENE : PORTE));
+  return l.sort((a, b) => dist(a, J.pos) - dist(b, J.pos))[0];
 }
 function dessinerCarte(t) {
   gc.clearRect(0, 0, 240, 240);
@@ -2090,7 +2242,16 @@ function dessinerCarte(t) {
   if (P && !P.coffre) point(COFFRE.x, COFFRE.z, '#c98a3a', 4);
   if (BOSS) point(BOSS.x, BOSS.z, '#ff2a3d', 7);
   for (const e of ENNEMIS) if (e.vivant && dist(e.pos, J.pos) < 30) { const [ex, ey] = versCarte(e.pos.x, e.pos.z); gc.fillStyle = '#ff2a3d'; gc.fillRect(ex - 2, ey - 2, 4, 4); }
-  const [jx, jy] = versCarte(J.pos.x, J.pos.z);
+  if (P && !P.defi) {
+    for (const b of BORNES) if (P.bornes.includes(b.id)) point(b.x, b.z, '#fff', P.borne === b.id ? 5 : 3);
+    VINYLES.forEach((v, i) => { if (!P.vinyles.includes(i) && dist(v, J.pos) < 17) { const [x, y] = versCarte(v.x, v.z); gc.strokeStyle = '#ffd166'; gc.lineWidth = 3; gc.globalAlpha = 1 - (t * .9 % 1); gc.beginPath(); gc.arc(x, y, 4 + (t * .9 % 1) * 13, 0, TAU); gc.stroke(); gc.globalAlpha = 1; } });
+  }
+  const [jx, jy] = versCarte(J.pos.x, J.pos.z), but = cibleObjectif();
+  if (but && dist(but, J.pos) > 5) {
+    const [bx, by] = versCarte(but.x, but.z), a = Math.atan2(by - jy, bx - jx), k = 21 + Math.sin(t * 5) * 3;
+    gc.save(); gc.translate(jx + Math.cos(a) * k, jy + Math.sin(a) * k); gc.rotate(a);
+    gc.fillStyle = '#ffd166'; gc.strokeStyle = '#000'; gc.lineWidth = 3; gc.beginPath(); gc.moveTo(12, 0); gc.lineTo(-6, 9); gc.lineTo(-6, -9); gc.closePath(); gc.stroke(); gc.fill(); gc.restore();
+  }
   gc.translate(jx, jy); gc.rotate(Math.atan2(Math.cos(J.dir), Math.sin(J.dir)));
   gc.fillStyle = '#fff'; gc.strokeStyle = '#000'; gc.lineWidth = 2.5;
   gc.beginPath(); gc.moveTo(11, 0); gc.lineTo(-7, 7); gc.lineTo(-3, 0); gc.lineTo(-7, -7); gc.closePath(); gc.stroke(); gc.fill();
@@ -2112,6 +2273,7 @@ function nettoyerMonde() {
   CINE.etapes = null;
 }
 function ecranTitre() {
+  if (P && mode === 'pause') sauver();
   nettoyerMonde();
   mode = 'titre'; P = null;
   $('#hud').hidden = true; $('#tactile').hidden = true; $('#invite').hidden = true;
@@ -2125,6 +2287,8 @@ function ecranTitre() {
   DECOR.socles.forEach(s => { s.material.color.setHex(0xffd166); s.material.emissive.setHex(0xffa21a); });
   const sauvee = chargerPartie();
   $('#bContinuer').hidden = !sauvee;
+  $('#bDefi').textContent = recordDefi() ? `DÉFI · VAGUE ${recordDefi()}` : 'DÉFI';
+  majLame();
   if (sauvee) $('#bContinuer').textContent = `↻ CONTINUER (${(sauvee.frags.foret ? 1 : 0) + (sauvee.frags.plage ? 1 : 0) + (sauvee.frags.boss ? 1 : 0)} / 3 fragments)`;
   const rec = lireRecord();
   $('#recTitre').textContent = rec ? `RECORD : ${fmtTemps(rec.temps)} · ${rec.notes} NOTES` : '';
@@ -2135,7 +2299,8 @@ function ecranTitre() {
 function demarrer(intro) {
   nettoyerMonde(); cacherEcrans(); initSon();
   J.max = P.coeursMax; J.coeurs = J.max; J.notesCoeur = notesTotal() % 10;
-  J.pos.set(0, sol(0, 7), 7); J.dir = Math.PI; J.vel.set(0, 0, 0); J.recul.set(0, 0); J.vy = 0; J.inv = 0; J.atk = 0; J.dash = 0;
+  allerBorne(); J.dir = Math.PI; J.vel.set(0, 0, 0); J.recul.set(0, 0); J.vy = 0; J.inv = P.borne ? 2 : 0; J.atk = 0; J.dash = 0; J.combo = 0; MONDE.gel = 0;
+  majLame();
   JACK.root.visible = true;
   NOTES.forEach((n, i) => { n.pris = P.notes.includes(i); });
   DECOR.monticule.ouvert = P.frags.plage;
@@ -2143,9 +2308,10 @@ function demarrer(intro) {
   DECOR.coffre.couv.rotation.x = P.coffre ? -1.9 : 0;
   DECOR.grille.position.y = P.porte ? -4.3 : 0;
   allumerSocles();
-  peuplerMonde();
-  MONDE.satCible = satPour(nbFrags()); MONDE.satPnj = 0; MONDE.satVitesse = .35;
-  SAT.monde = MONDE.satCible; SAT.pnj = 0; appliquerTeintes();
+  if (!P.defi) peuplerMonde();
+  MONDE.jukeboxOn = !!P.libre;
+  MONDE.satCible = P.libre ? 1 : satPour(nbFrags()); MONDE.satPnj = P.libre ? 1 : 0; MONDE.satVitesse = .35;
+  SAT.monde = MONDE.satCible; SAT.pnj = MONDE.satPnj; appliquerTeintes();
   majCouches();
   $('#hud').hidden = false;
   if (MOBILE) $('#tactile').hidden = false;
@@ -2159,24 +2325,39 @@ function demarrer(intro) {
 }
 function pause() {
   if (mode !== 'jeu') return;
-  mode = 'pause'; musiqueOn = false;
-  $('#pauseInfo').textContent = `${nbFrags()} / 3 fragments · ${notesTotal()} notes · ${fmtTemps(P.temps)}`;
+  mode = 'pause'; musiqueOn = false; sauver();
+  $('#pauseInfo').textContent = P.defi ? `Défi · vague ${P.defi.vague}` : `${diff().nom} · ${nbFrags()} / 3 fragments · ${P.vinyles.length} / 8 vinyles · ${fmtTemps(P.temps)}`;
   montrer('#ePause'); $('#bReprendre').focus({ preventScroll: true });
 }
 function reprendre() { cacherEcrans(); mode = 'jeu'; musiqueOn = true; TOUCHES.clear(); }
 function mourir() {
   mode = 'mort'; P.chutes++; sauver(); musiqueOn = false; SFX.perdu();
   particules(J.pos.x, J.pos.y + 1, J.pos.z, 30, { couleur: 0xff2a3d, vitesse: 4, haut: 5, vie: 1 });
-  JACK.root.visible = false;
+  JACK.root.visible = false; vibre([80, 60, 160]);
+  if (P.defi) {
+    const v = Math.max(0, P.defi.vague - 1), rec = recordDefi(), neuf = v > rec;
+    if (neuf) try { localStorage.setItem(CLE_DEFI, v); } catch (e) { /* rien */ }
+    $('#tMort').textContent = neuf ? 'Nouveau record !' : 'Fin du défi';
+    $('#mortTxt').textContent = `${v} vague${v > 1 ? 's' : ''} tenue${v > 1 ? 's' : ''}, ${P.monstres} monstres vaincus.${neuf ? '' : ` Ton record : ${rec}.`}`;
+  } else {
+    const b = BORNES.find(x => x.id === P.borne);
+    $('#tMort').textContent = 'Le silence t’a rattrapé…';
+    $('#mortTxt').textContent = b ? `Tu repars de la platine : ${b.nom}. Tes fragments et tes vinyles sont toujours là.` : 'Mamie Bobine t’a ramené à la clairière. Tes fragments sont toujours là.';
+  }
   setTimeout(() => { if (mode === 'mort') { montrer('#eMort'); $('#bReessayer').focus({ preventScroll: true }); } }, 1100);
 }
 function reessayer() {
+  if (P.defi) { lancerDefi(); return; }
   cacherEcrans();
+  const resteForet = FRAGS_SOL.some(f => f.id === 'foret') ? 0 : ENNEMIS.filter(e => e.vivant && e.zone === 'foret').length;
   if (BOSS) { scene.remove(BOSS.m.g); BOSS = null; }
   MONDE.combat = false; $('#boss').hidden = true;
   for (const p of TIRS) scene.remove(p.mesh); TIRS.length = 0;
   peuplerMonde();
-  J.coeurs = J.max; J.inv = 2; J.pos.set(0, sol(0, 7), 7); J.vel.set(0, 0, 0); J.recul.set(0, 0); J.vy = 0; J.dir = Math.PI;
+  // les monstres de la forêt déjà vaincus le restent
+  let f = 0;
+  for (let i = ENNEMIS.length - 1; i >= 0; i--) if (ENNEMIS[i].zone === 'foret' && ++f > resteForet) { scene.remove(ENNEMIS[i].m.g); ENNEMIS.splice(i, 1); }
+  J.coeurs = J.max; J.inv = 2; J.combo = 0; allerBorne(); J.vel.set(0, 0, 0); J.recul.set(0, 0); J.vy = 0; J.dir = Math.PI;
   JACK.root.visible = true;
   majHud(); mode = 'jeu'; musiqueOn = true; jouerMusique('monde');
 }
@@ -2185,13 +2366,24 @@ function ecranFin() {
   try { localStorage.removeItem(CLE_PARTIE); } catch (e) { /* rien */ }
   const rec = lireRecord(), nouveau = !rec || P.temps < rec.temps;
   if (nouveau) try { localStorage.setItem(CLE_RECORD, JSON.stringify({ temps: P.temps, notes: notesTotal(), date: new Date().toISOString() })); } catch (e) { /* rien */ }
-  $('#fStats').innerHTML = [[fmtTemps(P.temps), 'temps'], [`${P.notes.length} / ${NOTES.length}`, 'notes de l’île'], [P.monstres, 'monstres vaincus'], [P.chutes, P.chutes > 1 ? 'chutes' : 'chute']]
+  $('#fStats').innerHTML = [[fmtTemps(P.temps), 'temps'], [`${P.notes.length} / ${NOTES.length}`, 'notes de l’île'], [`${P.vinyles.length} / 8`, 'vinyles d’or'], [diff().nom, 'niveau'], [P.monstres, 'monstres vaincus'], [P.chutes, P.chutes > 1 ? 'chutes' : 'chute']]
     .map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('');
   $('#fBadge').hidden = !nouveau;
   $('#hud').hidden = true; $('#tactile').hidden = true;
-  montrer('#eFin'); $('#bRejouer').focus({ preventScroll: true });
+  montrer('#eFin'); $('#bLibre').focus({ preventScroll: true });
 }
-$('#bNouvelle').addEventListener('click', () => { initSon(); P = nouvellePartie(); sauver(); demarrer(true); });
+$('#diffs').innerHTML = DIFFS.map((d, i) => `<button class="btn${i === 1 ? ' on' : ''}" type="button" data-diff="${i}">${d.nom}<small>${d.txt}</small></button>`).join('');
+function choisirDiff() {
+  initSon(); montrer('#eDiff');
+  $('#diffInfo').textContent = chargerPartie() ? 'Attention : ça remplace ta partie en cours.' : '';
+  $('[data-diff="1"]').focus({ preventScroll: true });
+}
+$('#diffs').addEventListener('click', e => { const b = e.target.closest('[data-diff]'); if (!b) return; P = nouvellePartie(+b.dataset.diff); sauver(); demarrer(true); });
+$('#bDiffNon').addEventListener('click', ecranTitre);
+$('#bDefi').addEventListener('click', () => { initSon(); lancerDefi(); });
+$('#bLibre').addEventListener('click', () => { P.libre = true; sauver(); demarrer(false); banniere('Vinylia', 'L’île est libre'); });
+addEventListener('pagehide', () => { if (P && ['jeu', 'pause', 'dialogue'].includes(mode)) sauver(); });
+$('#bNouvelle').addEventListener('click', choisirDiff);
 $('#bContinuer').addEventListener('click', () => { initSon(); P = chargerPartie() || nouvellePartie(); demarrer(false); });
 $('#bAide').addEventListener('click', () => { retourAide = '#eTitre'; montrer('#eAide'); });
 $('#bAide2').addEventListener('click', () => { retourAide = '#ePause'; montrer('#eAide'); });
@@ -2201,7 +2393,7 @@ $('#bReprendre').addEventListener('click', reprendre);
 for (const b of ['#bSon', '#bSon2']) $(b).addEventListener('click', () => { initSon(); A.son = !A.son; majSon(); });
 for (const b of ['#bMenu1', '#bMenu2', '#bMenu3']) $(b).addEventListener('click', ecranTitre);
 $('#bReessayer').addEventListener('click', reessayer);
-$('#bRejouer').addEventListener('click', () => { P = nouvellePartie(); sauver(); demarrer(true); });
+$('#bRejouer').addEventListener('click', choisirDiff);
 
 /* ---------------- Caméra ---------------- */
 const CAM = { vise: new THREE.Vector3(0, 1, 0), recul: 1 };
@@ -2230,8 +2422,10 @@ function animerJack(dt, t) {
   if (!J.sol && mode === 'jeu') { hipG = -.8; hipD = .35; genG = 1.2; genD = .5; epG = -2.3; coudeG = -.2; penche = .05; }
   if (J.dash > 0) { penche = .6; hipG = hipD = -1; genG = genD = 1.6; epG = .9; epDx = .9; }
   if (J.atk > 0) {
-    const p = 1 - J.atk / ATK_T, e = smoothstep(.08, .7, p);
-    epDz = -1.35; epDy = lerp(-1.15, 2.35, e); epDx = 0; coudeD = -.12; lameX = 0; bustY = lerp(.55, -.6, e);
+    const p = 1 - J.atk / J.atkT, e = smoothstep(.08, .7, p);
+    if (J.combo === 2) { m.trainee.scale.set(1, -1, 1); } else m.trainee.scale.setScalar(J.combo === 3 ? 1.3 : 1);
+    if (J.combo === 3) m.root.rotation.y = J.dir + smoothstep(.05, .85, p) * TAU;
+    epDz = -1.35; epDy = J.combo === 2 ? lerp(2.35, -1.15, e) : J.combo === 3 ? .6 : lerp(-1.15, 2.35, e); epDx = 0; coudeD = -.12; lameX = 0; bustY = J.combo === 3 ? 0 : J.combo === 2 ? lerp(-.6, .55, e) : lerp(.55, -.6, e);
     m.trainee.material.opacity = p > .15 && p < .95 ? (1 - p) * .9 : 0;
     m.trainee.rotation.z = lerp(-.4, .25, e);
   } else m.trainee.material.opacity = 0;
@@ -2302,8 +2496,11 @@ function etape(dt, t) {
   const [kx, kz] = lireClavier(), [px, pz] = lireManette();
   IN.x = clamp(kx + IN.joy.x + px, -1, 1); IN.z = clamp(kz + IN.joy.z + pz, -1, 1);
   tBruit -= dt; if (tBruit <= 0) { majBruitTex(); tBruit = .07; }
+  if (MONDE.gel > 0 && mode === 'jeu') { MONDE.gel -= dt; dt *= .06; } // l'impact se sent
   if (mode === 'jeu') {
     P.temps += dt;
+    if ((MONDE.tSauve += dt) > 20) { MONDE.tSauve = 0; sauver(); }
+    if (P.defi) majDefi(dt);
     majJack(dt);
     for (const e of ENNEMIS) if (e.vivant) majEnnemi(e, dt, t);
     for (let i = ENNEMIS.length - 1; i >= 0; i--) if (!ENNEMIS[i].vivant) ENNEMIS.splice(i, 1);
@@ -2317,6 +2514,7 @@ function etape(dt, t) {
     majZone(dt);
   } else if (mode === 'dialogue') majTexteDialogue(dt);
   else if (mode === 'cine') majCine(dt);
+  majTresors(dt, t);
   if (P && mode !== 'titre') { majButin(dt, t); majFragmentsSol(dt, t); }
   // caméra
   if (mode === 'titre' || mode === 'fin') {
@@ -2359,6 +2557,7 @@ async function init() {
   construireLieux();
   construireStudio();
   placerNotes();
+  placerTresors();
   initParticules();
   dessinerFondCarte();
   JACK = construireJack();
