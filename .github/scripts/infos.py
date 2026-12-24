@@ -20,6 +20,12 @@ REFUS = ["cotation", "cours action", "convertir", "prévision de prix", "price",
 fichier = pathlib.Path(sys.argv[1]) / "infos.json"
 try: infos = json.loads(fichier.read_text(encoding="utf8"))["infos"]
 except Exception: infos = {}
+# Les autres actions du chercheur : leur nom suffit
+import re
+try: noms = json.loads((fichier.parent / "scan.json").read_text(encoding="utf8"))["noms"]
+except Exception: noms = {}
+for sym, nom in noms.items():
+    if sym not in SUJETS: court = re.sub(r"\s*\(.*\)", "", nom).replace("’", "'"); SUJETS[sym] = f'"{court}" action bourse'; MOTS[sym] = [court.lower()]
 limite = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=14); ok = 0
 for sym, sujet in SUJETS.items():
     u = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": sujet + " when:14d", "hl": "fr", "gl": "FR", "ceid": "FR:fr"})
@@ -31,7 +37,7 @@ for sym, sujet in SUJETS.items():
             if src and titre.endswith(" - " + src): titre = titre[: -len(src) - 3]
             if d < limite or not lien.startswith("https://news.google.com/") or not titre: continue
             bas = titre.lower().replace("’", "'") + " "
-            if not any(m in bas for m in MOTS[sym]) or any(m in bas for m in REFUS) or not any(j in src.lower().replace("’", "'") for j in JOURNAUX): continue
+            if not any((re.search(r"(?<!\w)" + re.escape(m) + r"(?!\w)", bas) if sym in noms else m in bas) for m in MOTS[sym]) or any(m in bas for m in REFUS) or not any(j in src.lower().replace("’", "'") for j in JOURNAUX): continue
             if sym == "BTC" and "bitcoin cash" in bas: continue
             L.append({"t": titre[:180], "s": src[:40], "d": int(d.timestamp()), "l": lien})
         L = sorted(L[:15], key=lambda a: -a["d"]); vus = set(); L = [a for a in L if not (a["t"].lower() in vus or vus.add(a["t"].lower()))][:3]
