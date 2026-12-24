@@ -995,7 +995,8 @@ export class Viewer {
     const end = () => { drag = null; };
     c.addEventListener('pointerup', end);
     c.addEventListener('pointercancel', end);
-    c.addEventListener('wheel', e => { e.preventDefault(); this.zoom = Math.max(0.55, Math.min(1.3, this.zoom * (e.deltaY > 0 ? 1.08 : 0.93))); }, { passive: false });
+    c.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); // la molette seule fait défiler la page
+      this.zoom = Math.max(0.55, Math.min(1.3, this.zoom * (e.deltaY > 0 ? 1.08 : 0.93))); }, { passive: false });
   }
 
   setView(name) {

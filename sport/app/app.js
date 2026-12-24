@@ -1,6 +1,6 @@
 // JACK SPORT : l'appli (écrans, séances guidées, alimentation, suivi).
-import { Viewer } from './mannequin.js?v=29';
-import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=29';
+import { Viewer } from './mannequin.js?v=30';
+import { EXERCICES, EX, ZONES, PROGRAMMES, OBJECTIFS, ECHAUFFEMENT, progression, toursSemaine, NUTRITION, ACTIVITE, ALIMENTS_PROTEINES } from './data.js?v=30';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -504,16 +504,28 @@ function openExercise(id) {
   if (!dlg.open) dlg.showModal();
   hydrateThumbs($('#ex-txt'));
   if (!detailV) detailV = new Viewer($('#ex-canvas'), { look: S.look });
-  detailV.cadre = [0.9, 0.7];
   detailV.speed = +$('#ex-speed').value;
+  detailV.zoom = 1;
   detailV.setView('trois');
   detailV.setExercise(e, { rythme: 1.7 });
   detailV.resize();
+  cadreFiche();
   detailV.start();
   $('.sheet-txt').scrollTop = 0;
   // le coach explique tout de suite comment faire (si la voix est activée)
   if (S.voix) setTimeout(() => { if (dlg.open && sheetEx === e && !(Coach.box === $('#ex-say') && Coach.busy)) $('#ex-coach').click(); }, 450);
 }
+function cadreFiche() { // le coach entier entre les boutons du haut et la barre du bas
+  if (!detailV || !dlg.open) return;
+  const R = s => $(s).getBoundingClientRect(), c = R('#ex-canvas');
+  const h = R('.views').bottom + 6, b = Math.min(R('.speed').top, R('#ex-coach').top, $('#ex-say').hidden ? 1e9 : R('#ex-say').top) - 8, t = Math.max(80, b - h);
+  detailV.cadre = [0.92, t / c.height * 0.95];
+  detailV.decale = [0, ((c.top + c.height / 2) - (h + t / 2)) / c.height];
+}
+window.addEventListener('resize', cadreFiche);
+new MutationObserver(() => requestAnimationFrame(cadreFiche)).observe($('#ex-say'), { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true }); // la bulle ne cache pas les pieds
+// la molette au-dessus du coach fait défiler les explications
+$('.sheet-3d').addEventListener('wheel', e => { if (!e.ctrlKey) $('#ex-txt').scrollTop += e.deltaY * (e.deltaMode ? 24 : 1); }, { passive: true });
 $('#ex-close').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 $('.views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b && detailV) detailV.setView(b.dataset.view); });
