@@ -5,14 +5,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/scripts/prix.py", ".github/scripts/infos.py", ".github/workflows/prix.yml"]
+    paths: [".github/scripts/prix.py", ".github/scripts/infos.py", ".github/scripts/outils.py", ".github/workflows/prix.yml"]
 permissions:
   contents: write
 concurrency: prix
 jobs:
   prix:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Reprendre les derniers prix
@@ -26,6 +26,11 @@ jobs:
       - name: Récupérer les titres de presse
         continue-on-error: true
         run: python3 .github/scripts/infos.py /tmp/prix
+      - name: Récupérer les données des 11 outils
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null || true
+          python3 .github/scripts/outils.py /tmp/prix
       - name: Publier sur la branche prix
         run: |
           cd /tmp/prix && ls *.json

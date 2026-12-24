@@ -1,0 +1,113 @@
+"""Données des 11 outils et du Bot Trader de Jack Bours : prix d'une centaine de grandes actions (scan.json),
+résultats des entreprises (resultats.json), achats et ventes déclarés par les élus de la Chambre américaine (elus.json).
+Chaque fichier n'est remplacé que si la récupération a réussi."""
+import json, sys, time, re, io, zipfile, subprocess, tempfile, datetime as dt, urllib.request, urllib.parse, pathlib, xml.etree.ElementTree as ET
+OUT = pathlib.Path(sys.argv[1]); UA = {"User-Agent": "Mozilla/5.0 (Jack Bours, projet personnel)"}; NOW = dt.datetime.now(dt.timezone.utc)
+LIMITE = NOW.date() if NOW.hour >= 21 else NOW.date() - dt.timedelta(days=1); MAJ = NOW.isoformat(timespec="minutes")
+FR = "AC.PA Accor|AI.PA Air Liquide|AIR.PA Airbus|MT.AS ArcelorMittal|CS.PA Axa|BNP.PA BNP Paribas|EN.PA Bouygues|BVI.PA Bureau Veritas|CAP.PA Capgemini|CA.PA Carrefour|ACA.PA Crédit Agricole|BN.PA Danone|DSY.PA Dassault Systèmes|FGR.PA Eiffage|ENGI.PA Engie|EL.PA EssilorLuxottica|RMS.PA Hermès|KER.PA Kering|LR.PA Legrand|OR.PA L’Oréal|MC.PA LVMH|ML.PA Michelin|ORA.PA Orange|RI.PA Pernod Ricard|PUB.PA Publicis|RNO.PA Renault|SAF.PA Safran|SGO.PA Saint-Gobain|SAN.PA Sanofi|SU.PA Schneider Electric|GLE.PA Société Générale|STLAP.PA Stellantis|STMPA.PA STMicroelectronics|HO.PA Thales|TTE.PA TotalEnergies|URW.PA Unibail|VIE.PA Veolia|DG.PA Vinci|ERF.PA Eurofins|ALO.PA Alstom"
+EU = "ASML.AS ASML|ADYEN.AS Adyen|INGA.AS ING|SAP.DE SAP|SIE.DE Siemens|ALV.DE Allianz|DTE.DE Deutsche Telekom|BMW.DE BMW|ADS.DE Adidas|BAS.DE BASF|ITX.MC Inditex (Zara)|IBE.MC Iberdrola|SAN.MC Santander|ENEL.MI Enel|ENI.MI Eni|RACE.MI Ferrari|UCG.MI UniCredit|NOKIA.HE Nokia"
+US = "AAPL Apple|MSFT Microsoft|NVDA Nvidia|AMZN Amazon|GOOGL Alphabet (Google)|META Meta (Facebook)|TSLA Tesla|AVGO Broadcom|JPM JPMorgan|V Visa|MA Mastercard|JNJ Johnson & Johnson|LLY Eli Lilly|UNH UnitedHealth|PG Procter & Gamble|KO Coca-Cola|PEP PepsiCo|COST Costco|WMT Walmart|HD Home Depot|MCD McDonald’s|NKE Nike|SBUX Starbucks|DIS Disney|NFLX Netflix|ADBE Adobe|CRM Salesforce|ORCL Oracle|INTC Intel|AMD AMD|QCOM Qualcomm|MU Micron|CSCO Cisco|IBM IBM|XOM ExxonMobil|CVX Chevron|BA Boeing|CAT Caterpillar|GE GE Aerospace|MMM 3M|F Ford|GM General Motors|UBER Uber|ABNB Airbnb|PYPL PayPal|SHOP Shopify|SPOT Spotify|COIN Coinbase|PLTR Palantir|PFE Pfizer|MRK Merck|T AT&T|BAC Bank of America|GS Goldman Sachs"
+noms = {}; pays = {}
+for bloc, p in ((FR, "France"), (EU, "Europe"), (US, "États-Unis")):
+    for l in bloc.split("|"): s, n = l.split(" ", 1); noms[s] = n; pays[s] = p
+
+def lire(u, essais=3, delai=30):
+    for k in range(essais):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=delai).read()
+        except Exception as e:
+            if k == essais - 1: print("échec", u[:110], e, flush=True); return None
+            time.sleep(4 * (k + 1))
+
+def ecrit(nom, d): (OUT / nom).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf8"); print("écrit", nom, (OUT / nom).stat().st_size // 1024, "ko", flush=True)
+
+def prix(sym, debut):
+    p1 = int(dt.datetime.combine(debut, dt.time(), dt.timezone.utc).timestamp())
+    b = lire(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?period1={p1}&period2={int(time.time())}&interval=1d&events=div%2Csplit")
+    try:
+        d = json.loads(b)["chart"]["result"][0]; dec = d["meta"].get("gmtoffset", 0); o = {}
+        for t, x in zip(d["timestamp"], d["indicators"]["adjclose"][0]["adjclose"]):
+            j = dt.datetime.fromtimestamp(t + dec, dt.timezone.utc).date()
+            if x and x > 0 and j <= LIMITE and j.weekday() < 5: o[j] = x
+        return d["meta"].get("currency"), o
+    except Exception as e: print(sym, "illisible", e, flush=True); return None, {}
+
+def scan():
+    debut = dt.date(2021, 7, 1); fx = prix("EURUSD=X", debut)[1]; P = {}; dev = {}
+    for s in noms:
+        c, o = prix(s, debut); time.sleep(.5)
+        if c in ("EUR", "USD") and len(o) > 300: P[s] = o; dev[s] = c
+        else: print("écarté", s, c, len(o), flush=True)
+    if len(P) < .8 * len(noms) or len(fx) < 300: print("scan incomplet", len(P)); return
+    jours = sorted({j for o in P.values() for j in o}); jours = [j for j in jours if sum(j in o for o in P.values()) > len(P) * .2]
+    def ligne(o):
+        r = []; der = None
+        for j in jours: der = o.get(j, der); r.append(None if der is None else float(f"{der:.5g}"))
+        return r
+    ecrit("scan.json", {"maj": MAJ, "debut": debut.isoformat(), "jours": [(j - debut).days for j in jours], "noms": {s: noms[s] for s in P}, "pays": {s: pays[s] for s in P}, "devise": dev, "change": ligne(fx), "prix": {s: ligne(o) for s, o in P.items()}})
+
+def resultats():
+    champs = ["TotalRevenue", "NetIncome", "DilutedEPS"]; R = {}
+    types = ",".join(a + c for a in ("quarterly", "annual") for c in champs); p1 = int(time.time()) - 6 * 366 * 86400
+    for s in noms:
+        b = lire(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{urllib.parse.quote(s)}?symbol={urllib.parse.quote(s)}&type={types}&period1={p1}&period2={int(time.time())}", 2); time.sleep(.5)
+        try: L = json.loads(b)["timeseries"]["result"]
+        except Exception: continue
+        r = {}
+        for bloc in L:
+            t = bloc["meta"]["type"][0]
+            for v in bloc.get(t) or []:
+                if not v: continue
+                k = "an" if t.startswith("annual") else "tri"; c = {"TotalRevenue": "ventes", "NetIncome": "benef", "DilutedEPS": "bpa"}[t.replace("annual", "").replace("quarterly", "")]
+                r.setdefault(k, {}).setdefault(v["asOfDate"], {})[c] = v["reportedValue"]["raw"]; r["devise"] = v.get("currencyCode")
+        o = {k: [dict(d=d, **x) for d, x in sorted(r.get(k, {}).items()) if "ventes" in x or "benef" in x][-6:] for k in ("tri", "an")}
+        if o["an"] or o["tri"]: R[s] = {"devise": r.get("devise"), **o}
+    print("résultats", len(R)); 
+    if len(R) >= 40: ecrit("resultats.json", {"maj": MAJ, "noms": {s: noms[s] for s in R}, "resultats": R})
+
+LIGNE = re.compile(r"^\s*(?:(SP|JT|DC)\s+)?(.*?)\s+(S \(partial\)|P|S|E)\s+(\d\d/\d\d/\d{4})\s+(\d\d/\d\d/\d{4})\s+(\$\S.*?)\s*$")
+STOP = re.compile(r"^\s*(F\s+S\s*:|S\s+O\s*:|D\s*:|L\s*:|C\s*:|FILING|SUBHOLDING|DESCRIPTION|\* For|ID\s+Owner|Type\s|I CERTIFY)")
+jour = lambda s: dt.datetime.strptime(s, "%m/%d/%Y").date().isoformat()
+def declaration(txt):
+    rows = []; cur = None; suite = False
+    for l in txt.replace("\x00", "").splitlines():
+        m = LIGNE.match(l)
+        if m:
+            cur = {"actif": m[2], "sens": {"P": "achat", "E": "échange"}.get(m[3], "vente"), "date": jour(m[4]), "montant": m[6]}; rows.append(cur); suite = True; continue
+        if not suite or cur is None: continue
+        s = l.strip()
+        if not s or STOP.match(l): suite = bool(not s and "[" not in cur["actif"]); continue
+        parts = re.split(r"\s{2,}", s)
+        if re.fullmatch(r"\$[\d,]+", parts[-1]) and cur["montant"].endswith("-"): cur["montant"] += " " + parts.pop()
+        cur["actif"] += " " + " ".join(parts)
+    for r in rows:
+        a = " ".join(r["actif"].split()); t = re.findall(r"\(([A-Z][A-Z0-9.\-/]{0,9})\)", a); g = re.findall(r"\[([A-Z]{2})\]", a)
+        r["sym"] = t[-1] if t else None; r["genre"] = g[-1] if g else None
+        r["actif"] = re.sub(r"\s*(\[[A-Z]{2}\]|\([A-Z][A-Z0-9.\-/]{0,9}\))", "", a).strip(" -")[:70]
+        n = [int(x.replace(",", "")) for x in re.findall(r"\$([\d,]+)", r.pop("montant"))]; r["de"] = n[0] if n else None; r["a"] = n[1] if len(n) > 1 else None
+    return rows
+def elus():
+    F = []
+    for an in {NOW.year, (NOW - dt.timedelta(days=60)).year}:
+        b = lire(f"https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{an}FD.zip")
+        if not b: continue
+        z = zipfile.ZipFile(io.BytesIO(b)); x = ET.fromstring(z.read([n for n in z.namelist() if n.lower().endswith(".xml")][0]))
+        for m in x.iter("Member"):
+            f = {c.tag: (c.text or "").strip() for c in m}
+            if f.get("FilingType") == "P" and f.get("FilingDate"): F.append((jour(f["FilingDate"]), f["DocID"], f.get("Year") or an, f"{f.get('First', '')} {f.get('Last', '')}".strip(), f.get("StateDst", "")))
+    F.sort(reverse=True); limite = (NOW - dt.timedelta(days=75)).date().isoformat(); L = [f for f in F if f[0] >= limite][:90]; pel = [f for f in F if f[3].lower().endswith("pelosi") and f not in L][:6]; O = []; vides = 0
+    for depot, doc, an, nom, etat in L + pel:
+        u = f"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{an}/{doc}.pdf"; b = lire(u, 2); time.sleep(.4)
+        if not b: continue
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+            t.write(b); t.flush(); txt = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, timeout=60).stdout.decode("utf8", "replace")
+        r = declaration(txt); vides += not r
+        for y in r:
+            if y["genre"] in ("ST", "OP", "EF", None) or y["sym"]: O.append({**y, "elu": nom, "etat": etat, "depot": depot, "u": u})
+    print("élus :", len(L), "déclarations,", len(O), "opérations,", vides, "illisibles (scannées)")
+    if O: O.sort(key=lambda o: (o["depot"], o["date"]), reverse=True); ecrit("elus.json", {"maj": MAJ, "operations": O[:400]})
+
+ko = []
+for f in (scan, resultats, elus):
+    try: f()
+    except Exception as e: ko.append(f.__name__); print("ERREUR", f.__name__, repr(e), flush=True)
+if ko: sys.exit("À revoir : " + ", ".join(ko))
