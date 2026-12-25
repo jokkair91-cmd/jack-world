@@ -314,7 +314,7 @@
       </a>`; }).join("")}</div>
       <a class="carte bot-carte at-trader" href="#/trader"><span class="bot-carte-tete"><b>Bot Trader</b><small>112 actions, et les 11 outils enchaînés tout seul</small></span><span>Chaque soir il cherche, prépare, vérifie, achète et vend. Tu vois chaque étape.</span></a>
       <section class="carte"><h2>Les 11 outils, pour le faire toi-même</h2>${window.JB_ATELIER.carteOutils()}</section>
-      <a class="carte bot-carte at-trader" href="#/analyste"><span class="bot-carte-tete"><b>L’analyste</b><small>Le bulletin de chaque fin de semaine</small></span><span>Feu vert, orange ou rouge pour 112 actions, le bon et le mauvais de chacune, et le nombre de parts pour ta somme.</span></a>
+      <a class="carte bot-carte at-trader" href="#/analyste"><span class="bot-carte-tete"><b>L’analyste</b><small>Ton conseiller pour ce que tu as déjà</small></span><span>Racheter, garder ou vendre, et combien remettre. Avec le bulletin de la semaine sur 112 actions.</span></a>
       <a class="carte bot-carte at-trader" href="#/labo"><span class="bot-carte-tete"><b>Le labo</b><small>Fabrique ton propre bot</small></span><span>Choisis les marchés, change les règles et regarde tout de suite ce que ça donne. Tu peux garder tes bots et les mettre à l’essai.</span></a>
       <section class="carte"><h2>Comment lire ces chiffres</h2>
         <p>« Garder », c’est tout acheter le premier jour et ne plus rien faire. C’est l’adversaire à battre : si un bot rapporte moins, il n’a d’intérêt que s’il chute beaucoup moins fort et que ça compte pour toi.</p>
@@ -429,8 +429,8 @@
   let redim; addEventListener("resize", () => { clearTimeout(redim); redim = setTimeout(() => { const v = document.querySelector(".vue-bot"); if (v && v._traces && v.querySelector("#b-passe")) v._traces(); }, 150); });
 
   let tour = 0;
-  window.JB_VUE_BOT = async function (vue, o, id, sous) {
-    outils = o; window.JB_LABO.quitte(); window.JB_ANALYSTE.quitte(); if (id === "labo" || id === "analyste") { clearInterval(minuteur); tour++; window.JB_ATELIER.quitte(); return (id === "labo" ? window.JB_LABO : window.JB_ANALYSTE).vue(vue, o, sous); } if (id === "trader" || id === "outils") { clearInterval(minuteur); tour++; return window.JB_ATELIER.vue(vue, o, id, sous); } window.JB_ATELIER.quitte(); clearInterval(minuteur); nbOrdres = 6; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); if (!BOTS[id]) id = null;
+  window.JB_VUE_BOT = async function (vue, o, id, sous, extra) {
+    outils = o; window.JB_LABO.quitte(); window.JB_ANALYSTE.quitte(); if (id === "labo" || id === "analyste") { clearInterval(minuteur); tour++; window.JB_ATELIER.quitte(); return (id === "labo" ? window.JB_LABO : window.JB_ANALYSTE).vue(vue, o, sous, extra); } if (id === "trader" || id === "outils") { clearInterval(minuteur); tour++; return window.JB_ATELIER.vue(vue, o, id, sous); } window.JB_ATELIER.quitte(); clearInterval(minuteur); nbOrdres = 6; const moi = ++tour, ici = () => moi === tour && vue.classList.contains("vue-bot"); if (!BOTS[id]) id = null;
     const dessine = () => {
       if (!ici() || (document.activeElement && document.activeElement.tagName === "INPUT" && vue.contains(document.activeElement))) return;
       const y = scrollY, d = vue.querySelector("details"), ouvert = d && d.open; id ? dessineBot(vue, id) : dessineEnsemble(vue); if (ouvert && vue.querySelector("details")) vue.querySelector("details").open = true; scrollTo(0, y);
