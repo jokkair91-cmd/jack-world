@@ -30,7 +30,7 @@
   let annT; const annoncer = (t, d = 900) => { const a = $('annonce'); a.textContent = t; a.classList.remove('go'); void a.offsetWidth; a.classList.add('go'); clearTimeout(annT); annT = setTimeout(() => a.textContent = '', d); };
   const evt = (n, x) => { if (n === 'compte') { annoncer(x || 'Partez !', x ? 950 : 800); note(x ? 440 : 880, x ? 0.18 : 0.5, 'square', 0.12); return; } SONS[n]?.(); if (n === 'tour') annoncer(x === TOURS ? 'Dernier tour !' : 'Tour ' + x, 1300); if (n === 'fin') { annoncer(course.moi.rang === 1 ? 'Victoire !' : `${course.moi.rang}e place`, 2200); const k = course; setTimeout(() => k === course && resultats(), 2400); } };
   const lancer = () => { audio(); quitter(); const cid = coupe ? CIRCUITS[coupe.n].id : sauv.circuit; if (!CIRCUITS.find(c => c.id === cid).scene && !window.ARRET) { $('charge').hidden = false; setTimeout(() => { construire(CIRCUITS.find(c => c.id === cid)); $('charge').hidden = true; lancer(); }, 60); return; } const id = coupe ? CIRCUITS[coupe.n].id : sauv.circuit; course = new Course(CIRCUITS.find(c => c.id === id), PIL(), sauv.niveau, evt); fond = null; montrer('hud'); document.body.classList.toggle('tact', tactile); $('tactile').hidden = !tactile; course.animer(0, cam); };
-  const demarrer = () => { coupe = sauv.circuit === 'coupe' ? { n: 0, pts: {} } : null; lancer(); };
+  const demarrer = () => { couche(); coupe = sauv.circuit === 'coupe' ? { n: 0, pts: {} } : null; lancer(); };
   const POINTS = [10, 8, 6, 4, 2, 1];
   const resultats = () => {
     const k = course.moi, id = course.C.id, ord = [...course.karts].sort((a, b) => a.rang - b.rang), r = sauv.rec[id], mt = Math.min(...k.tours), neuf = !r || k.fin < r.course;
@@ -89,7 +89,11 @@
     fond.g.putImageData(fond.im, 0, 0); for (const o of [...course.karts].sort((a, b) => a.moi - b.moi)) { const [x, y] = fond.f(o.x, o.z); fond.g.beginPath(); fond.g.arc(x, y, o.moi ? 17 : 11, 0, 7); fond.g.fillStyle = o.moi ? '#d93a1e' : '#1b2430'; fond.g.fill(); fond.g.lineWidth = 4; fond.g.strokeStyle = '#fff'; fond.g.stroke(); }
   };
   const PAS = 1 / 60; let der = 0, acc = 0, lent = 0, nim = 0;
+  let ecr = ''; const verifier = () => { const k = innerWidth + 'x' + innerHeight; if (k !== ecr) { ecr = k; taille(); scrollTo(0, 0); } };
+  // au lancement d'un jeu : plein écran et paysage verrouillé, là où le téléphone le permet
+  const couche = async () => { if (!matchMedia('(pointer:coarse)').matches || !document.fullscreenEnabled) return; try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation.lock('landscape'); } catch { } };
   const image = (dt) => {
+    verifier();
     if (ecran === 'salle') { const s = window.SALLE.image(dt); if (s) R.render(s, cam); return; }
     lire(dt); let sc;
     if (ecran === 'hud' && course) {
@@ -106,6 +110,6 @@
   const boucle = n => { requestAnimationFrame(boucle); const dt = Math.min(0.1, (n - der) / 1000 || 0); der = n; if (window.ARRET) return; image(dt); if ((ecran === 'hud' && !pause) || (ecran === 'salle' && window.SALLE.enJeu())) { nim++; if (dt > 0.026) lent++; if (nim > 120) { if (lent > 60) { if (dpr > 1) { dpr = Math.max(1, dpr * 0.8); taille(); } else if (R.shadowMap.enabled) { R.shadowMap.enabled = false; const sc = course ? course.sc : window.SALLE.scene(); sc.userData.lumiere.castShadow = false; sc.traverse(o => o.material && (o.material.needsUpdate = true)); } else if (dpr > 0.7) { dpr = 0.7; taille(); } } nim = lent = 0; } } };
   const VIG = { portraits: Object.fromEntries(VOITURES.map(v => [v.id, `img/${v.id}.png`])) };
   construire(CIRCUITS[0]); addEventListener('resize', taille); iconeSon(); accueil(); requestAnimationFrame(boucle);
-  window.APP = { R, cam, sauv, garder, note, audio, accueil, montrer, iconeSon, tps, ext: () => ac && { ac, maitre } };
+  window.APP = { couche, R, cam, sauv, garder, note, audio, accueil, montrer, iconeSon, tps, ext: () => ac && { ac, maitre } };
   window.JJ = { R, cam, image, lancer, versChoix, resultats, get course() { return course; }, sauv, cmd };
 }

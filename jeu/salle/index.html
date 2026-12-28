@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Jack Jeux</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#8fd6ee"><meta name="description" content="Jack Jeux : course, combat, football et aventure en 3D, gratuit, au clavier, à la manette ou au doigt.">
 <meta name="claude:search" content="Jack Jeux est une salle d'arcade 3D en français avec quatre jeux : course de voitures, combat un contre un avec des guerriers animaux, football à cinq contre cinq, et aventure en monde ouvert avec épée, sceaux et boss. Se joue au clavier, à la manette ou au doigt. Jeu de voiture, jeu de baston, jeu de foot, action-aventure.">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#1b2430;--gris:#566173;--pap:#fffdf8;--trait:#e3ddd0;--acc:#d93a1e;--titre:"Lilita One",Impact,sans-serif}
@@ -137,7 +137,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #s-chrono{font-size:44px;text-align:center;line-height:.95}
 .combo{position:absolute;top:34%;font-size:30px}
 .score{position:absolute;left:14px;top:14px;display:flex;align-items:stretch;border-radius:12px;overflow:hidden;font-size:22px;text-shadow:none;color:var(--ink);background:var(--pap)}.score span{padding:9px 13px;display:flex;align-items:center;gap:8px}.score .n{background:var(--ink);color:#fff;font-size:26px}.score i{width:14px;height:22px;border-radius:3px;border:1px solid rgba(0,0,0,.3)}.score .m{font:700 15px Figtree,sans-serif;color:var(--gris)}
-#s-puis{position:absolute;left:50%;bottom:26px;width:min(240px,40cqw);height:16px;margin-left:max(-120px,-20cqw);border:2px solid #fff;border-radius:9px;background:rgba(12,18,28,.55);overflow:hidden}#s-puis i{display:block;height:100%;background:var(--acc);transform-origin:0 0}
+#s-puis{position:absolute;left:50%;bottom:calc(min(180px,24cqw)*.64 + 20px);width:min(240px,40cqw);height:16px;margin-left:max(-120px,-20cqw);border:2px solid #fff;border-radius:9px;background:rgba(12,18,28,.55);overflow:hidden}#s-puis i{display:block;height:100%;background:var(--acc);transform-origin:0 0}
+#f-radar{position:absolute;left:50%;bottom:12px;width:min(180px,24cqw);transform:translateX(-50%)}
 #s-coeurs{position:absolute;left:14px;top:14px;display:flex;flex-wrap:wrap;gap:4px;max-width:50%}#s-coeurs svg{width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 #s-obj{position:absolute;left:16px;top:52px;font:700 16px/1.3 Figtree,sans-serif;max-width:56%}
 #s-end{position:absolute;left:16px;top:80px;width:120px;height:7px;border-radius:5px;background:rgba(12,18,28,.5);overflow:hidden}#s-end i{display:block;height:100%;background:#fff;transform-origin:0 0}
@@ -150,7 +151,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #s-a{right:20px;bottom:26px;width:94px!important;height:94px!important;font-size:19px!important}#s-b{right:122px;bottom:20px}#s-c{right:26px;bottom:130px}#s-d{right:116px;bottom:108px}
 #s-joy{position:absolute;left:0;bottom:0;top:30%;width:46%;pointer-events:auto;touch-action:none}#s-joy i{position:absolute;left:26px;bottom:34px;width:132px;height:132px;border-radius:50%;background:rgba(20,30,45,.35);border:2px solid rgba(255,255,255,.7)}#s-joy b{position:absolute;left:36px;top:36px;width:56px;height:56px;border-radius:50%;background:#fff}
 #s-vue{position:absolute;right:0;top:0;bottom:0;width:54%;pointer-events:auto;touch-action:none}
-.stact #s-boss{bottom:auto;top:110px}.stact #s-act{display:none}.stact #s-dia{bottom:14px}.stact #s-puis{bottom:auto;top:78px}
+.stact #s-boss{bottom:auto;top:110px}.stact #s-act{display:none}.stact #s-dia{bottom:14px}
 @container (max-width:700px) and (orientation:portrait){.vies{right:14px;top:70px;grid-template-columns:1fr 48px 1fr;gap:8px}.vies b{font-size:17px}#s-chrono{font-size:34px}.score{font-size:16px;right:122px;overflow:hidden}.score span{padding:8px 8px}.score .n{font-size:20px}.score .no{display:none}#s-obj{max-width:62%}#s-carte{top:72px}.combo{top:30%}}
 @container (max-height:480px){.vies b{font-size:17px}.barre{height:15px}#s-carte{top:66px;width:82px;height:82px}#s-joy i{left:20px;bottom:20px;width:116px;height:116px}#s-joy b{left:28px;top:28px}#s-a{bottom:18px}#s-b{bottom:14px}#s-c{bottom:118px}#s-d{bottom:98px}#s-tac button{width:70px;height:70px}#s-a{width:86px!important;height:86px!important}.g3 .op span{font-size:13px;padding:2px 4px 4px}.g3 .op img{aspect-ratio:300/130}}
 </style>
