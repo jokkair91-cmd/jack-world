@@ -1,0 +1,26 @@
+{
+  "name": "Jack Jeux",
+  "short_name": "Jack Jeux",
+  "description": "Course, combat, football et aventure en 3D, dans ton navigateur.",
+  "lang": "fr",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#8fd6ee",
+  "theme_color": "#8fd6ee",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
