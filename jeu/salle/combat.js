@@ -69,9 +69,29 @@ function arene() {
   const lan = new THREE.MeshStandardMaterial({ color: lin('#c23a24'), emissive: lin('#ff7a2a'), emissiveIntensity: 1.1, roughness: 0.6 }); sc.userData.lan = []; for (const x of [-7.4, -2.2, 2.2, 7.4]) { const y = Math.abs(x) < 3 ? 4.05 : 3.4, z = Math.abs(x) < 3 ? -7.5 : -7.1; const m = poserMesh(sc, new THREE.SphereGeometry(0.34, 18, 14), lan, x, y, z); m.scale.y = 1.2; cy(0.14, 0.14, 0.08, bm, x, y + 0.42, z); cy(0.14, 0.14, 0.08, bm, x, y - 0.42, z); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: lueur(), color: '#ff8a3a', blending: THREE.AdditiveBlending, transparent: true, opacity: 0.5, depthWrite: false })); s.position.set(x, y, z + 0.4); s.scale.setScalar(2.4); sc.add(s); sc.userData.lan.push(s); if (Math.abs(x) > 3) { cy(0.07, 0.09, 4.2, bm, x + Math.sign(x) * 0.7, 2.1, z); bo(1, 0.08, 0.08, bm, x + Math.sign(x) * 0.3, 4.0, z); } }
   return ARENE = sc;
 }
+// arènes peintes (images JACK STREET) : le décor est une toile, les combattants restent en 3D
+const ARENES = [
+  { id: 'toits', l: '#9fb6ff', k: 0.85, h: ['#6f86c8', '#2a2440'] },
+  { id: 'quais', l: '#ffb07a', k: 1.0, h: ['#d688b8', '#5a3a3a'] },
+  { id: 'rokugan', l: '#fff1dc', k: 1.15, h: ['#b8d2ff', '#8a7a6a'] },
+  { id: 'faille', l: '#c3a8ff', k: 0.9, h: ['#8a6aff', '#2a3a6a'] },
+];
+let AREP = null;
+function areneP() {
+  if (AREP) return AREP; const { sc } = decorBase('dojo', 9, 30, 330), L = sc.userData.lumiere, base = L.intensity;
+  sc.userData.ciel.visible = false; sc.fog = null; sc.userData.lan = [];
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(40, 22).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.42 })); sol.position.z = -3; sol.receiveShadow = true; sc.add(sol);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 0.55); sc.add(hemi);
+  const ld = new THREE.TextureLoader(), tx = {}, ia = 1920 / 1080;
+  const prendre = id => tx[id] || (tx[id] = ld.load(`arenes/${id}.webp`, t => { t.encoding = THREE.sRGBEncoding; t.needsUpdate = true; }));
+  sc.userData.choisir = i => { const a = ARENES[i % ARENES.length]; sc.background = prendre(a.id); L.color.copy(lin(a.l)); L.intensity = base * a.k; hemi.color.copy(lin(a.h[0])); hemi.groundColor.copy(lin(a.h[1])); };
+  sc.userData.cadrer = (cam, cx = 0) => { const t = sc.background; if (!t || !t.isTexture) return; const a = cam.aspect; let rx = a < ia ? a / ia : 1, ry = a < ia ? 1 : ia / a; rx *= 0.9; ry *= 0.9; t.repeat.set(rx, ry); t.offset.set((1 - rx) / 2 + Math.max(-1, Math.min(1, cx / 3.6)) * (1 - rx) * 0.3, (1 - ry) * 0.3); };
+  sc.onBeforeRender = (r, s2, cam) => sc.userData.cadrer(cam, sc.userData.cx || 0);
+  ARENES.forEach(a => prendre(a.id)); sc.userData.choisir(0); return AREP = sc;
+}
 class Combat {
   constructor(a, b, niv, app, o = {}) {
-    this.app = app; this.sc = arene(); this.grp = new THREE.Group(); this.sc.add(this.grp); this.niv = { facile: 0, normal: 1, difficile: 2 }[niv]; this.fx = new Effets(this.grp); this.manche = 1; this.sec = 0; this.lent = 0; this.o = o; this.ondes = [];
+    this.app = app; this.sc = areneP(); this.sc.userData.choisir(Math.floor(Math.random() * ARENES.length)); this.grp = new THREE.Group(); this.sc.add(this.grp); this.niv = { facile: 0, normal: 1, difficile: 2 }[niv]; this.fx = new Effets(this.grp); this.manche = 1; this.sec = 0; this.lent = 0; this.o = o; this.ondes = [];
     this.f = [a, b].map((id, i) => { const c = COMBATTANTS.find(x => x.id === id), pal = i && a === b ? PAL[id].map((x, k) => k >= 3 && k <= 5 ? '#' + lin(x).offsetHSL(0.45, 0, 0).convertLinearToSRGB().getHexString() : x) : PAL[id], p = new Perso(id, pal), tr = new Trainee(this.grp, c.col); this.grp.add(p.g); return { c, p, tr, ia: i === 1, gagne: 0, cur: GARDE.slice(), F: i }; });
     this.commencer();
   }
@@ -141,6 +161,6 @@ class Combat {
     }
     for (const o of this.ondes) { o.m.position.set(o.x, o.type === 'onde' ? 1.1 : 0.05, 0); if (o.type === 'onde') o.m.scale.setScalar(1 + Math.sin(T * 30) * 0.08); else o.m.position.y = Math.abs(Math.sin(o.t * 14)) * 0.3; } this.fx.maj(dt); this.sc.userData.lan.forEach((s, i) => s.material.opacity = 0.42 + 0.1 * Math.sin(T * 7 + i * 2) + 0.05 * Math.sin(T * 17 + i));
     const [A, B] = this.f, mx = (A.x + B.x) / 2, ec = Math.abs(A.x - B.x), por = cam.aspect < 1, D = Math.max(por ? 6.4 : 4.7, (ec + (por ? 1.6 : 3.4)) / (2 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect)), my = Math.max(A.y, B.y) * 0.35; this.sec = Math.max(0, this.sec - dt); const s = this.sec * 0.22; this.cx = (this.cx ?? mx) + (mx - (this.cx ?? mx)) * Math.min(1, dt * 6); this.cd = (this.cd ?? D) + (D - (this.cd ?? D)) * Math.min(1, dt * 4); const intro = Math.max(0, -this.t - 0.6) / 1.6, z = this.fin > 1.3 && this.vainqueur ? Math.min(1, (this.fin - 1.3) * 1.5) : 0;
-    cam.position.set(borne(this.cx, -3.6, 3.6) + intro * 2.4 + (Math.random() - 0.5) * s, 1.45 + my + intro * 0.7 + (Math.random() - 0.5) * s, this.cd * (1 - z * 0.3) + intro * 1.5); cam.lookAt(borne(this.cx, -3.6, 3.6) + (z ? (this.vainqueur.x - this.cx) * z * 0.8 : 0), 1.12 + my, 0); if (cam.fov !== 38) { cam.fov = 38; cam.updateProjectionMatrix(); } this.sc.userData.ciel.position.copy(cam.position); this.sc.userData.soleil(this.cx, 0, 0);
+    cam.position.set(borne(this.cx, -3.6, 3.6) + intro * 2.4 + (Math.random() - 0.5) * s, 1.45 + my + intro * 0.7 + (Math.random() - 0.5) * s, this.cd * (1 - z * 0.3) + intro * 1.5); cam.lookAt(borne(this.cx, -3.6, 3.6) + (z ? (this.vainqueur.x - this.cx) * z * 0.8 : 0), 1.12 + my, 0); if (cam.fov !== 38) { cam.fov = 38; cam.updateProjectionMatrix(); } this.sc.userData.ciel.position.copy(cam.position); this.sc.userData.cx = this.cx; this.sc.userData.soleil(this.cx, 0, 0);
   }
 }
