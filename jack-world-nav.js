@@ -30,7 +30,7 @@
     ['jeu','JACK JEUX','jeu/index.html','jeu/salle/logo/embleme.webp'],
     ['sport','JACK SPORT','sport/index.html','sport/app/logo/embleme.webp'],
     ['street','JACK STREET','street/index.html','street/logo/embleme.webp'],
-    ['prompt','Jack Prompt','prompt/index.html','prompt/logo/renard-1.webp'],
+    ['prompt','Jack Prompt','prompt/index.html','prompt/logo/embleme.webp'],
   ];
   const ici = destinations.find(([id]) => id === current) || destinations[0];
   const host = document.createElement('div');
