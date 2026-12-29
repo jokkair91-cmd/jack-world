@@ -168,7 +168,7 @@
   }
 
   /* ---------- navigation ---------- */
-  const DESK = (location.pathname.includes("/bours/app/") ? "../../desk/index.html" : "https://jokkair91-cmd.github.io/jack-world/desk/index.html");
+  const DESK = (location.pathname.includes("/bours/app/") ? "../../desk/app/index.html" : "https://jokkair91-cmd.github.io/jack-world/desk/app/index.html");
   const NAV = [["accueil", "🏠", "Accueil"], ["apprendre", "📚", "Apprendre"], ["cartes", "🃏", "Réviser"], ["simulateur", "📈", "Simulateur"], ["jackworld", "🌍", "Jack World"], ["glossaire", "🔎", "Glossaire"], ["reglages", "⚙️", "Réglages"]];
   function majNav(v) {
     const h = location.hash;

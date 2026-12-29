@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/scripts/prix.py", ".github/scripts/infos.py", ".github/scripts/outils.py", ".github/scripts/bulletin.js", "desk/regles.js", ".github/workflows/prix.yml"]
+    paths: [".github/scripts/prix.py", ".github/scripts/infos.py", ".github/scripts/outils.py", ".github/scripts/bulletin.js", "desk/app/regles.js", ".github/workflows/prix.yml"]
 permissions:
   contents: write
 concurrency: prix

@@ -14,7 +14,7 @@
     'street/': ['13', 'Les toits de Kanzora'], 'prompt/': ['14', 'L’encre bleue']
   };
   const cle = Object.keys(pistes).find(k => relative.startsWith(k));
-  if (!cle) return;
+  if (!cle || /\/app\//.test(relative)) return;
   const [num, titre] = pistes[cle];
   const CLE = 'jackworld.musique';
   let coupee = false;

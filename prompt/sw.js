@@ -1,28 +1,7 @@
-// JACK PROMPT : garde l'appli en mémoire pour qu'elle s'ouvre aussi sans connexion. Réseau d'abord.
-const CACHE = 'jackworld-prompt-2026-12-29-c';
-const DEPART = ['index.html', 'manifest.webmanifest', 'app.js', 'logo/texte.webp', 'logo/titre.webp', 'logo/renard-buste.webp'];
-
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(DEPART)).catch(() => {}));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith('jackworld-prompt-') && key !== CACHE).map(key => caches.delete(key))
-  )));
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', event => {
-  const req = event.request;
-  const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin) return;
-  event.respondWith(fetch(req).then(response => {
-    if (response.ok && (response.type === 'basic' || response.type === 'cors')) {
-      const copie = response.clone();
-      caches.open(CACHE).then(cache => cache.put(req, copie));
-    }
-    return response;
-  }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? caches.match(DEPART[0]) : undefined))));
-});
+// L'appli a déménagé dans app/. Cet ancien service worker se retire pour laisser place au site.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const keys = await caches.keys(); await Promise.all(keys.filter(k => k.startsWith('jackworld-desk') || k.startsWith('jackworld-prompt')).map(k => caches.delete(k)));
+  await self.registration.unregister();
+  for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url);
+})()));
