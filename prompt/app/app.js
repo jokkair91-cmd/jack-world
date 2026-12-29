@@ -82,7 +82,7 @@ let avantEx = null; $('exemple').onclick = () => { const c = E.idee[E.type] || '
 $('sortie').oninput = e => { retouche = e.target.value; sortir(); }; $('refaire').onclick = () => { retouche = null; sortir(); };
 const copie = async (t, ok = 'Copié. Tu peux le coller.') => { try { await navigator.clipboard.writeText(t); dit(ok); return true; } catch { const z = document.createElement('textarea'); z.value = t; z.style.cssText = 'position:fixed;opacity:0'; document.body.append(z); z.select(); let r = false; try { r = document.execCommand('copy'); } catch { } z.remove(); dit(r ? ok : 'Copie refusée ici : sélectionne le texte et copie-le à la main.'); return r; } };
 const retour = (b, t) => { const a = b.textContent; b.textContent = t; setTimeout(() => b.textContent = a, 1500); };
-$('copier').onclick = async e => { if (await copie($('sortie').value)) retour($('copier').querySelector('span'), 'Copié'); };
+$('copier').onclick = async e => { if (await copie($('sortie').value)) { retour($('copier').querySelector('span'), 'Copié'); if ($('auto').checked) setTimeout(effacerIdee, 1200); } };
 $('garder').onclick = () => { const t = $('sortie').value; if (E.G.some(g => g.t === t)) return dit('Ce prompt est déjà enregistré.'); E.G.unshift({ id: Date.now().toString(36), type: E.type, titre: (E.idee[E.type] || 'Sans titre').trim().slice(0, 70), t, d: new Date().toLocaleDateString('fr-FR') }); garde(); dit('Enregistré dans Mes prompts.'); };
 // onglets
 const aller = o => { document.querySelectorAll('#onglets button').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.o === o && b.setAttribute('aria-current', 'page'))); for (const s of ['creer', 'univers', 'gardes']) $(s).hidden = s !== o; $('accroche').hidden = o !== 'creer'; if (o === 'univers') dUnivers(); if (o === 'gardes') dGardes(); if (o === 'creer') dessiner(); scrollTo(0, 0); };
@@ -112,4 +112,26 @@ $('claude-stop').onclick = () => stop?.abort(); const noter = () => { poses?.for
 $('claude-q').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.parentNode.querySelectorAll('.p').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', on); noter(); }; $('claude-q').oninput = noter;
 if (!Object.values(E.idee).some(Boolean) && !E.G.length) { E.idee.image = TYPES.image.ex; E.univers = { image: 'street', manga: 'street', video: 'street' }; E.rep.image = { style: ['Manga noir et blanc'], format: ['Paysage 16:9'], cadre: ['Plan large'], lum: ['Nuit'], amb: ['Calme'], livre: ['Une image'] }; }
 dessiner();
+
+// Effacer : vide l'idée et « ce que tu ne veux pas » ; option pour le faire tout seul après la copie
+function effacerIdee() { for (const id of ['idee', 'eviter']) { const c = $(id); c.value = ''; c.dispatchEvent(new Event('input')); } }
+$('effacer').onclick = () => { effacerIdee(); $('idee').focus(); };
+try { $('auto').checked = localStorage.getItem('jackprompt.auto') === '1'; } catch (e) {}
+$('auto').onchange = e => { try { localStorage.setItem('jackprompt.auto', e.target.checked ? '1' : '0'); } catch (x) {} };
+// Dicter : la voix est écrite dans « Ton idée » (reconnaissance vocale du navigateur, en français)
+(() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, b = $('dicter'), info = $('dictee');
+  if (!SR) { b.onclick = () => { info.textContent = "La dictée n'est pas disponible dans ce navigateur. Sur téléphone, utilise le micro du clavier."; }; return; }
+  let r = null, base = '';
+  const stop = () => { if (r) r.stop(); };
+  b.onclick = () => {
+    if (r) return stop();
+    r = new SR(); r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true;
+    const c = $('idee'); base = c.value && !/\s$/.test(c.value) ? c.value + ' ' : c.value;
+    r.onresult = e => { let fin = '', enCours = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else enCours += t; } if (fin) base += fin.trim() + ' '; c.value = base + enCours; c.dispatchEvent(new Event('input')); };
+    r.onerror = e => { info.textContent = e.error === 'not-allowed' ? 'Autorise le micro pour dicter.' : "La dictée s'est arrêtée."; };
+    r.onend = () => { r = null; b.classList.remove('on'); b.querySelector('span').textContent = 'Dicter'; if (info.textContent === 'Parle, je t’écoute…') info.textContent = ''; };
+    try { r.start(); b.classList.add('on'); b.querySelector('span').textContent = 'Arrêter'; info.textContent = 'Parle, je t’écoute…'; } catch (e) { r = null; }
+  };
+})();
 }
