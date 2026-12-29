@@ -1,8 +1,8 @@
 // Jack Desk : garde l'appli en mémoire pour qu'elle s'installe et s'ouvre aussi sans connexion.
 // Réseau d'abord : en ligne, on reçoit toujours la dernière version (pas d'« ancienne version » coincée) ;
 // hors ligne, on reprend la dernière copie gardée. Les fichiers d'autres sites (polices, radios) ne sont pas gardés.
-const CACHE = 'jackworld-desk-app-2026-12-25-versement';
-const DEPART = ['index.html', 'manifest.webmanifest', 'icon-192.png'];
+const CACHE = 'jackworld-desk-app-2026-12-29-logo';
+const DEPART = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'logo/texte.webp'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(DEPART)).catch(() => {}));

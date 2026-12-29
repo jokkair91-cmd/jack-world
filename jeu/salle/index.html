@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <style>
 #accueil{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(16px,3.5cqw,44px)}
 #accueil h1{font-size:clamp(46px,9cqw,96px);color:#fff;text-shadow:0 4px 0 rgba(20,50,70,.6),0 0 18px rgba(20,60,90,.55)}
-.tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.tete nav{display:flex;gap:8px}.tete a{color:var(--ink);text-decoration:none;display:flex;align-items:center}
+.mot{line-height:0}.mot img{height:clamp(44px,13cqh,92px);width:auto;filter:drop-shadow(0 4px 8px #0006)}.tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.tete nav{display:flex;gap:8px}.tete a{color:var(--ink);text-decoration:none;display:flex;align-items:center}
 #jeux{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1240px;width:100%;margin:0 auto}
 .jeu{background:var(--pap);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column;box-shadow:0 10px 0 rgba(20,50,70,.22)}
 .jeu img{width:100%;flex:1;height:clamp(110px,30cqh,300px);object-fit:cover;display:block;background:#8fd6ee}
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @container (max-height:480px){#jeux{grid-template-columns:repeat(4,1fr)}#accueil{padding:12px 20px;gap:8px}#accueil h1{font-size:38px}.jeu p{display:none}.jeu img{height:34cqh}.jeu div{padding:8px 14px 12px}.jeu h2{font-size:22px}.jeu span{margin-top:6px}#jeux .gros{padding:9px 18px;min-height:44px;font-size:19px}}
 </style>
 <main id="accueil" class="ecran">
-  <div class="tete"><h1>Jack Jeux</h1><nav><a class="doux" href="../app/index.html">La Cassette Perdue</a><a class="doux" href="../../index.html">Jack World</a></nav></div>
+  <div class="tete"><h1 class="mot"><img src="logo/texte.webp" alt="Jack Jeux"></h1><nav><a class="doux" href="../app/index.html">La Cassette Perdue</a><a class="doux" href="../../index.html">Jack World</a></nav></div>
   <div id="jeux">
     <button class="jeu" id="carte-course"><img src="img/course.jpg" alt=""><div><h2>Course</h2><p id="rec-accueil">Six voitures, trois circuits, une coupe.</p><span class="gros">Jouer</span></div></button>
     <button class="jeu" id="carte-combat"><img src="img/combat.jpg" alt=""><div><h2>Combat</h2><p>Six guerriers de Jack Street, un contre un.</p><span class="gros">Jouer</span></div></button>

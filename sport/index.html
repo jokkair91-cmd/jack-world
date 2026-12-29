@@ -7,7 +7,6 @@
 <meta name="description" content="JACK SPORT : ton coach en 3D qui te guide à la voix. Exercices pour la maison et la salle, programmes minceur, prise de masse, tonifier, et conseils alimentaires. Gratuit, sans compte.">
 <title>JACK SPORT · ton coach en 3D</title>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="app/jack-sport.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#040912;--card:#0b1626;--line:#1d3350;--ink:#eef4fb;--muted:#93a4ba;--green:#7cff00;--blue:#00c8ff}
@@ -21,7 +20,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',system-ui,sa
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px;width:100%;position:relative}
 .top{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
 .logo{display:flex;align-items:center;gap:16px;margin-bottom:22px}
-.logo img{width:84px;height:84px;filter:drop-shadow(0 0 22px #00c8ff66)}
+.logo img{width:min(380px,80vw);height:auto;filter:drop-shadow(0 0 22px #00c8ff66)}
 .word b{display:block;font-size:54px;line-height:.9;font-style:italic;font-weight:900;letter-spacing:-.03em}
 .word span{display:block;font-size:22px;letter-spacing:.5em;font-weight:600;margin-top:4px}
 .letsgo{display:inline-block;background:var(--green);color:#04120a;font-weight:900;font-style:italic;font-size:26px;padding:4px 22px 4px 16px;clip-path:polygon(3% 8%,100% 0,96% 50%,100% 100%,0 92%,4% 50%);transform:skewX(-8deg)}
@@ -59,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <section class="hero">
   <div class="wrap top">
     <div>
-      <div class="logo"><img src="app/jack-sport.svg" alt=""><div class="word"><b>JACK</b><span>SPORT</span></div></div>
+      <div class="logo"><img class="mot" src="app/logo/texte.webp" alt="JACK SPORT"></div>
       <p class="eyebrow">JACK WORLD · JACK SPORT · TON COACH</p>
       <span class="letsgo">LET'S GO</span>
       <h1>Ton coach sportif,<br><em>en 3D.</em></h1>

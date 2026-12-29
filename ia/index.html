@@ -6,18 +6,18 @@
 <meta name="theme-color" content="#111418">
 <meta name="description" content="AI JACK : ton IA gratuite, sans compte, qui marche sans Internet. Discuter, coder, écrire, directement dans ton navigateur.">
 <title>AI JACK · l'IA gratuite de Jack World</title>
-<link rel="icon" href="app/jack-ia.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#111418;--card:#181d23;--line:#2c343d;--ink:#e8edf2;--muted:#8a97a5;--green:#19c98a;--blue:#2e8cf0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 'Segoe UI',system-ui,sans-serif;min-height:100vh}
-.hero{position:relative;min-height:78vh;display:flex;align-items:center;background:linear-gradient(180deg,#0b0e12aa,#0b0e12ee 85%,var(--bg)),url("app/immersion.jpg") center/cover no-repeat}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;background:linear-gradient(180deg,#0b0e1288,#0b0e12b8 70%,var(--bg)),url("decor.webp") center/cover no-repeat}
 .wrap{max-width:980px;margin:0 auto;padding:0 24px;width:100%}
 .bot{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:64px;height:44px;border:4px solid var(--green);border-radius:16px;margin-bottom:22px}
 .bot:before{content:"";position:absolute;width:4px;height:10px;bottom:100%;left:calc(50% - 2px);background:var(--green)}
 .bot i{width:8px;height:15px;border-radius:6px;background:var(--blue)}
+.mot{display:block;width:min(300px,70vw);height:auto;margin-bottom:22px}.guide{position:absolute;right:max(16px,calc(50% - 560px));bottom:0;height:min(500px,66vh);width:auto;filter:drop-shadow(0 12px 20px #000a)}@media(max-width:1060px){.guide{display:none}}
 .eyebrow{font-size:12px;letter-spacing:.2em;color:var(--green);font-weight:700;margin-bottom:10px}
 h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.04em;font-weight:800}
 .lead{color:#c9d3dc;max-width:560px;font-size:18px;margin:18px 0 28px}
@@ -41,12 +41,12 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <body>
 <section class="hero">
   <div class="wrap">
-    <span class="bot" aria-hidden="true"><i></i><i></i></span>
-    <p class="eyebrow">JACK WORLD · AI JACK</p>
+    <img class="mot" src="app/logo/texte.webp" alt="AI JACK">
     <h1>Ton IA à toi.<br>Gratuite. Sans Internet.</h1>
     <p class="lead">Discute, écris, corrige tes textes et fais-toi aider pour coder. Le cerveau de Jack tourne directement dans ton navigateur : rien à installer, pas de compte, pas d'abonnement.</p>
     <a class="btn" href="app/index.html">Ouvrir AI JACK <span aria-hidden="true">→</span></a>
   </div>
+  <img class="guide" src="app/logo/elephant-1.webp" alt="">
 </section>
 
 <main class="wrap">

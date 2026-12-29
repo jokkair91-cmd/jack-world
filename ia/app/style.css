@@ -271,3 +271,6 @@ dialog::backdrop { background: #0008; }
 @media (prefers-reduced-motion: reduce) {
   *, *:before { animation: none !important; }
 }
+
+/* L’éléphant accueille sur l’écran vide */
+.welcome .guide { height: min(230px, 28vh); width: auto; margin-bottom: 12px; filter: drop-shadow(0 8px 14px #000a); }

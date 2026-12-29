@@ -2,8 +2,8 @@
 // Réseau d'abord : en ligne, on reçoit toujours la dernière version ; hors ligne, la dernière copie gardée.
 // On garde aussi le moteur WebLLM (cdn.jsdelivr.net). Le cerveau de Jack (le modèle, environ 1 Go)
 // est gardé par WebLLM lui-même dans le navigateur, pas ici.
-const CACHE = 'jackworld-ia-app-2026-12-16-fiab';
-const DEPART = ['index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
+const CACHE = 'jackworld-ia-app-2026-12-29-logo';
+const DEPART = ['index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'logo/elephant-1.webp'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(DEPART)).catch(() => {}));

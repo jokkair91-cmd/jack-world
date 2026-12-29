@@ -46,7 +46,7 @@ h3{font-size:1.35rem}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07070a 0%,#07070a 30%,#07070a00 55%),linear-gradient(0deg,#07070a 0%,transparent 28%)}
 .hero-copy{max-width:620px}
 .hero h1{font-size:clamp(2.8rem,6.6vw,5.6rem);margin:.4em 0 .35em;text-shadow:0 4px 30px #000}
-.hero-nd{width:min(260px,60vw);height:auto;margin-bottom:1rem;filter:drop-shadow(0 0 24px #e3203a66)}
+.hero-nd{width:min(400px,80vw);height:auto;margin-bottom:1rem;filter:drop-shadow(0 0 24px #e3203a66)}
 .lead{font-size:1.1rem;color:#d4d4da;max-width:560px}
 
 /* Bandeau */
@@ -88,3 +88,5 @@ footer small{grid-column:1/-1;color:#76767f;font-size:.75rem;border-top:1px soli
   .brand img{height:40px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ribbon div{animation:none}*{transition:none!important}}
+
+.qui-logo img[src*="sillage-1"]{width:auto;max-width:100%;height:min(560px,70vh);margin:0 auto;object-fit:contain}

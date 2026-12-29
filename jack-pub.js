@@ -16,7 +16,7 @@
   // [id, nom, phrase, site, logo] — chaque pub mène au SITE ; c'est le site qui ouvre l'appli.
   // Pour ajouter un projet (Jack Bourse, Jack Finance…) : une ligne ici + son dossier dans « actuel », et le bandeau suit tout seul.
   const sites = [
-    ['nd', 'NEW DUC', 'Des idées aux nouveaux possibles.', 'newduc/index.html', 'newduc/assets/nd/nd-sillage.png'],
+    ['nd', 'NEW DUC', 'Des idées aux nouveaux possibles.', 'newduc/index.html', 'newduc/assets/logo/embleme.webp'],
     ['studio', 'JACK22 STUDIO', 'Crée ton univers sonore.', 'studio/index.html', 'newduc/assets/nd/j22-logo-jack.png'],
     ['dj', 'J-DJ', 'Tes platines. Ton mix.', 'j-dj/index.html', 'newduc/assets/nd/jdj-bot.png'],
     ['radio', 'JACK RADIO', 'La fréquence du bloc.', 'radio/index.html', 'radio/radio-192.png'],
@@ -24,11 +24,11 @@
     ['fusion', 'JACK FUSION', 'Monte. Mixe. Fusionne.', 'fusion/index.html', 'fusion/apple-touch-icon.png'],
     ['finance', 'JACK FINANCE', 'Ton argent, enfin clair.', 'finance/index.html', 'finance/favicon.svg'],
     ['bours', 'JACK BOURS', 'Apprends la Bourse sans risquer un centime.', 'bours/index.html', 'bours/app/images/icone.svg'],
-    ['desk', 'JACK DESK', 'Des bots de trading en argent fictif.', 'desk/index.html', 'desk/favicon.svg'],
+    ['desk', 'JACK DESK', 'Des bots de trading en argent fictif.', 'desk/index.html', 'desk/logo/embleme.webp'],
     ['batiment', 'JACK BÂTIMENT', 'Grimpe l\'échelle du chantier.', 'batiment/index.html', 'batiment/app/images/castor.svg'],
-    ['ia', 'AI JACK', 'Une IA pour discuter, coder et écrire.', 'ia/index.html', 'ia/app/jack-ia.svg'],
-    ['jeu', 'JACK JEU', 'Une aventure en 3D à Vinylia.', 'jeu/index.html', 'jeu/favicon.svg'],
-    ['sport', 'JACK SPORT', 'Ton coach sportif en 3D.', 'sport/index.html', 'sport/app/jack-sport.svg'],
+    ['ia', 'AI JACK', 'Une IA pour discuter, coder et écrire.', 'ia/index.html', 'ia/app/logo/embleme.webp'],
+    ['jeu', 'JACK JEUX', 'Course, combat, foot et aventure en 3D.', 'jeu/index.html', 'jeu/salle/logo/embleme.webp'],
+    ['sport', 'JACK SPORT', 'Ton coach sportif en 3D.', 'sport/index.html', 'sport/app/logo/embleme.webp'],
   ].filter(([id]) => id !== actuel);
 
   const n = sites.length;

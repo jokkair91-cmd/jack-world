@@ -1,8 +1,8 @@
 // JACK SPORT : garde l'appli en mémoire pour qu'elle s'ouvre aussi sans connexion.
 // Réseau d'abord : en ligne on reçoit la dernière version ; hors ligne, la dernière copie gardée.
 // On garde aussi le moteur 3D (Three.js sur cdn.jsdelivr.net).
-const CACHE = 'jackworld-sport-app-2026-12-24-fiche';
-const DEPART = ['index.html', 'style.css', 'app.js', 'data.js', 'mannequin.js', 'jack-sport.svg', 'manifest.webmanifest'];
+const CACHE = 'jackworld-sport-app-2026-12-29-logo';
+const DEPART = ['index.html', 'style.css', 'app.js', 'data.js', 'mannequin.js', 'logo/texte.webp', 'manifest.webmanifest'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(DEPART)).catch(() => {}));

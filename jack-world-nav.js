@@ -14,8 +14,8 @@
   if (preserve) return;
   // Pour ajouter un projet (Jack Bourse…) : une ligne [id, nom, site, logo], + son dossier dans « current » et « preserve »
   const destinations = [
-    ['home','Accueil Jack World','index.html','jack-world-logo.svg'],
-    ['nd','NEW DUC','newduc/index.html','newduc/assets/nd/nd-sillage.png'],
+    ['home','Accueil Jack World','index.html','accueil/world/embleme.webp'],
+    ['nd','NEW DUC','newduc/index.html','newduc/assets/logo/embleme.webp'],
     ['studio','JACK22 Studio','studio/index.html','studio/assets/logo/embleme.webp'],
     ['dj','J-DJ','j-dj/index.html','j-dj/assets/logo/embleme.webp'],
     ['radio','Jack Radio','radio/index.html','radio/scenes/logo-icone.webp'],
@@ -23,12 +23,12 @@
     ['fusion','Jack Fusion','fusion/index.html','fusion/assets/logo/embleme.webp'],
     ['finance','Jack Finance','finance/index.html','finance/app/images/logo/embleme.webp'],
     ['bours','Jack Bours','bours/index.html','bours/app/images/logo/embleme.webp'],
-    ['desk','Jack Desk','desk/index.html','desk/favicon.svg'],
+    ['desk','Jack Desk','desk/index.html','desk/logo/embleme.webp'],
     ['batiment','Jack Bâtiment','batiment/index.html','batiment/app/images/logo/embleme.webp'],
-    ['ia','AI JACK','ia/index.html','ia/app/jack-ia.svg'],
-    ['jeu','JACK JEU','jeu/index.html','jeu/favicon.svg'],
-    ['sport','JACK SPORT','sport/index.html','sport/app/jack-sport.svg'],
-    ['street','JACK STREET','street/index.html','street/favicon.svg'],
+    ['ia','AI JACK','ia/index.html','ia/app/logo/embleme.webp'],
+    ['jeu','JACK JEUX','jeu/index.html','jeu/salle/logo/embleme.webp'],
+    ['sport','JACK SPORT','sport/index.html','sport/app/logo/embleme.webp'],
+    ['street','JACK STREET','street/index.html','street/logo/embleme.webp'],
   ];
   const ici = destinations.find(([id]) => id === current) || destinations[0];
   const host = document.createElement('div');

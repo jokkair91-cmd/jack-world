@@ -12,13 +12,14 @@
 <link rel="preload" href="fonts/monoton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tuner.css">
+<style>.marque img.mot{height:42px;width:auto}h1.mot img{display:block;width:min(560px,86vw);height:auto;margin:0 auto}.hero .lapine{display:none}@media(min-width:1180px){.hero{position:relative}.hero .lapine{display:block;position:absolute;right:max(20px,calc(50% - 600px));bottom:0;height:min(520px,72vh);width:auto;filter:drop-shadow(0 0 22px #000)}}</style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div class="decor" aria-hidden="true"><img data-decor="accueil" class="actif" src="scenes/accueil.webp" alt=""><img data-decor="paris" src="scenes/paris.webp" alt="" loading="lazy"><img data-decor="ny" src="scenes/ny.webp" alt="" loading="lazy"><img data-decor="uk" src="scenes/uk.webp" alt="" loading="lazy"><img data-decor="martinique" src="scenes/martinique.webp" alt="" loading="lazy"><img data-decor="cote-divoire" src="scenes/cote-divoire.webp" alt="" loading="lazy"><img data-decor="maroc" src="scenes/maroc.webp" alt="" loading="lazy"><img data-decor="espagne" src="scenes/espagne.webp" alt="" loading="lazy"><img data-decor="allemagne" src="scenes/allemagne.webp" alt="" loading="lazy"></div>
 <header class="entete">
   <div class="wrap">
-    <a class="marque" href="index.html" aria-label="Jack Radio, accueil"><img src="scenes/logo-icone.webp" alt="" width="40" height="40"><span>JACK RADIO</span></a>
+    <a class="marque" href="index.html" aria-label="Jack Radio, accueil"><img class="mot" src="logo/texte.webp" alt=""></a>
     <nav aria-label="Navigation principale"><a href="#principe">Le principe</a><a href="#st-paris">Les stations</a><a href="#fonctions">Les fonctions</a><a href="#questions">Questions</a></nav>
     <a class="bouton petit" href="studio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Écouter</a>
   </div>
@@ -27,8 +28,9 @@
 <main id="contenu" tabindex="-1">
   <section class="hero" data-freq="87.9" data-decor="accueil" data-nom="JACK RADIO" aria-labelledby="titre">
     <div class="wrap">
+      <img class="lapine" src="logo/lapine-1.webp" alt="">
       <img class="logo-icone" src="scenes/logo-icone.webp" alt="" width="640" height="640">
-      <h1 id="titre">JACK <span>RADIO</span></h1>
+      <h1 id="titre" class="mot"><img src="logo/texte.webp" alt="JACK RADIO"></h1>
       <p class="slogan">La fréquence du bloc.</p>
       <p class="chapo">46 radios rap, R&amp;B, shatta, dancehall, afro et reggaeton, en direct de huit destinations. Tourne la roulette, la radio arrive au centre dans le décor de sa ville, et tu écoutes ici.</p>
       <div class="actions"><a class="bouton" href="studio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Écouter Jack Radio</a><a class="bouton creux" href="#st-paris">Parcourir les stations</a></div>

@@ -17,7 +17,7 @@ textarea,input[type=text]{width:100%;border:2px solid var(--trait);border-radius
 </style></head><body>
 <style>
 header{color:#fff;max-width:1240px;margin:0 auto;padding:22px max(16px,3vw) 18px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
-header h1{font-size:clamp(32px,5vw,50px)}header nav{display:flex;gap:6px;flex-wrap:wrap}header nav button,header nav a{border:0;background:none;color:#fff;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;text-decoration:none;display:flex;align-items:center}header nav button[aria-current=page]{background:#fff;color:#2a3fe0}header :focus-visible{outline-color:#fff}
+header{position:relative}header h1{display:flex;align-items:flex-end;gap:12px;line-height:0}.mot{height:clamp(40px,5.4vw,58px);width:auto;align-self:center}.renard{height:clamp(84px,11vw,124px);width:auto;margin-bottom:-18px}header nav{display:flex;gap:6px;flex-wrap:wrap}header nav button,header nav a{border:0;background:none;color:#fff;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;text-decoration:none;display:flex;align-items:center}header nav button[aria-current=page]{background:#fff;color:#2a3fe0}header :focus-visible{outline-color:#fff}
 main{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw) 60px}
 .feuille{background:var(--feuille);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
 #creer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}#gauche{display:grid;gap:22px}#droite{position:sticky;top:14px;display:grid;gap:12px}
@@ -33,7 +33,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw) 60px}
 .vide{padding:26px 0;color:var(--gris)}label.gr{font-weight:700}label.gr>*{font-weight:400}
 @media(max-width:860px){#creer{grid-template-columns:minmax(0,1fr)}#droite{position:static}header{padding-top:16px}#types{grid-template-columns:repeat(3,1fr)}#types .p{padding:6px 4px;font-size:15px}#sortie{min-height:320px}}
 </style>
-<header><h1>Jack Prompt</h1><nav id="onglets"><button data-o="creer" aria-current="page">Créer</button><button data-o="univers">Mes univers</button><button data-o="gardes">Mes prompts</button><a href="../index.html">Jack World</a></nav></header>
+<header><h1><img src="logo/renard-1.webp" alt="" class="renard"><img src="logo/texte.webp" alt="Jack Prompt" class="mot"></h1><nav id="onglets"><button data-o="creer" aria-current="page">Créer</button><button data-o="univers">Mes univers</button><button data-o="gardes">Mes prompts</button><a href="../index.html">Jack World</a></nav></header>
 <main>
 <section id="creer">
   <div class="feuille" id="gauche">

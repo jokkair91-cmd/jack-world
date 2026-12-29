@@ -12,9 +12,9 @@
 @font-face{font-family:"Inter";src:url("fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");font-weight:100 900}
 
 :root,.site-radio{
-  --citron:#ff4fd8;          /* vert citron acide de RADIO */
+  --citron:#a6e22e;          /* vert citron acide de RADIO */
   --citron-ink:#121a00;
-  --nacre:linear-gradient(100deg,#b896ff 0%,#7ff2d2 40%,#ff9fe0 75%,#b896ff 100%); /* JACK irisé */
+  --nacre:linear-gradient(100deg,#b896ff 0%,#7ff2d2 40%,#d2f58a 75%,#b896ff 100%); /* JACK irisé */
   --lilas:#c7b2ff;
   --encre:#08080b;
   --verre:#0c0c12b8;
@@ -25,8 +25,8 @@
   --ui:"Manrope",system-ui,sans-serif;
   --retro-font:var(--titre);
   --site-font:var(--ui);
-  --c1:#ff4fd8;--c2:#a9f5e1;--c3:#c7b2ff;--c4:#ffc6ef;--c5:#ff4fd8;
-  --retro-degrade:linear-gradient(90deg,#ff4fd8,#a9f5e1 45%,#c7b2ff);
+  --c1:#a6e22e;--c2:#a9f5e1;--c3:#c7b2ff;--c4:#dff7ad;--c5:#a6e22e;
+  --retro-degrade:linear-gradient(90deg,#a6e22e,#a9f5e1 45%,#c7b2ff);
 }
 html.site-radio body{font-family:var(--ui);color:var(--texte);background:var(--encre);-webkit-font-smoothing:antialiased}
 .site-radio :is(button,input,select,textarea){font-family:var(--ui)}
@@ -36,21 +36,21 @@ html.site-radio body{font-family:var(--ui);color:var(--texte);background:var(--e
 .site-radio .brand,.site-radio footer .brand,.site-radio .footer-brand{
   font:800 21px/1 var(--titre)!important;letter-spacing:-.03em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.32em}
 .site-radio .brand{background:var(--nacre);-webkit-background-clip:text;background-clip:text;color:transparent!important;background-size:200% 100%}
-.site-radio .brand span{background:none;-webkit-text-fill-color:var(--citron);color:var(--citron)!important;text-shadow:0 0 18px #ff4fd855;font-weight:500;letter-spacing:.02em}
+.site-radio .brand span{background:none;-webkit-text-fill-color:var(--citron);color:var(--citron)!important;text-shadow:0 0 18px #a6e22e55;font-weight:500;letter-spacing:.02em}
 .site-radio .topbar .brand .brand-mark{content:url("scenes/logo-icone.webp");height:32px;width:32px;margin-right:6px;filter:drop-shadow(0 0 10px #b896ff55)}
 .site-radio .topbar>p{font:600 11px/1 var(--ui)!important;letter-spacing:.16em;color:var(--doux)!important;background:none!important;-webkit-text-fill-color:currentColor}
 .site-radio .sound-toggle{border-radius:999px;background:var(--citron);border-color:var(--citron);color:var(--citron-ink);font:700 12px/1 var(--ui)!important;letter-spacing:.04em;padding:10px 16px}
 .site-radio .sound-toggle.playing{background:transparent;color:var(--citron)}
 
 /* ---------- Accueil (club) ---------- */
-.site-radio .jack-welcome>img:not(.club-crowd){content:url("scenes/logo-icone.webp");width:min(230px,52vw)!important;height:auto!important;max-height:none!important;object-fit:contain;filter:drop-shadow(0 18px 40px #000c) drop-shadow(0 0 30px #ff4fd830)}
+.site-radio .jack-welcome>img:not(.club-crowd){content:url("scenes/logo-icone.webp");width:min(230px,52vw)!important;height:auto!important;max-height:none!important;object-fit:contain;filter:drop-shadow(0 18px 40px #000c) drop-shadow(0 0 30px #a6e22e30)}
 .site-radio .welcome-logo{position:relative;z-index:3;margin:4px 0 34px;text-align:center;font:800 clamp(34px,5.2vw,64px)/.95 var(--titre);letter-spacing:-.04em;text-transform:uppercase}
 .site-radio .welcome-logo b{background:var(--nacre);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nacre 9s ease-in-out infinite alternate}
-.site-radio .welcome-logo span{display:block;font-weight:400;font-size:.56em;letter-spacing:.34em;margin-top:.12em;padding-left:.34em;color:var(--citron);text-shadow:0 0 26px #ff4fd866}
+.site-radio .welcome-logo span{display:block;font-weight:400;font-size:.56em;letter-spacing:.34em;margin-top:.12em;padding-left:.34em;color:var(--citron);text-shadow:0 0 26px #a6e22e66}
 @keyframes nacre{to{background-position:100% 0}}
 @media (prefers-reduced-motion:reduce){.site-radio .welcome-logo b{animation:none}}
 .site-radio .welcome-caption p{font:600 12px/1.4 var(--ui)!important;letter-spacing:.22em;color:var(--doux)!important;background:none!important;-webkit-text-fill-color:currentColor}
-.site-radio #enterRadio{background:var(--citron);color:var(--citron-ink);font:700 15px/1 var(--ui);border-radius:999px;padding:14px 24px;box-shadow:0 10px 30px #ff4fd833}
+.site-radio #enterRadio{background:var(--citron);color:var(--citron-ink);font:700 15px/1 var(--ui);border-radius:999px;padding:14px 24px;box-shadow:0 10px 30px #a6e22e33}
 .site-radio .club-motion{font:600 12px/1 var(--ui)}
 
 /* ---------- Titres ---------- */
@@ -67,7 +67,7 @@ html.site-radio body{font-family:var(--ui);color:var(--texte);background:var(--e
 .site-radio .country-tabs{gap:6px;margin:26px 0 16px}
 .site-radio .country-tabs button{border-radius:999px;border:1px solid var(--trait);background:var(--verre);backdrop-filter:blur(8px);color:var(--texte);font:600 13px/1 var(--ui)!important;letter-spacing:.01em;padding:9px 15px;text-transform:none}
 .site-radio .country-tabs button:hover{background:#ffffff14;border-color:#ffffff40;color:var(--texte)}
-.site-radio .country-tabs button.active{background:var(--citron)!important;border-color:var(--citron)!important;color:var(--citron-ink)!important;box-shadow:0 0 22px #ff4fd840!important}
+.site-radio .country-tabs button.active{background:var(--citron)!important;border-color:var(--citron)!important;color:var(--citron-ink)!important;box-shadow:0 0 22px #a6e22e40!important}
 .site-radio .discovery-tools :is(input,select,button),.site-radio .wheel-section :is(select,.fav-btn,.share-btn){border-radius:12px;font:500 14px/1.2 var(--ui)!important;background:var(--verre);border-color:var(--trait);color:var(--texte)}
 .site-radio .discovery-tools label{font:600 12px/1 var(--ui);color:var(--doux)}
 .site-radio .discovery-tools p,.site-radio .style-hint{color:var(--doux)!important;font-size:13px}
@@ -96,7 +96,7 @@ html.site-radio body{font-family:var(--ui);color:var(--texte);background:var(--e
 .site-radio .player-dock{background:#09090ce6;backdrop-filter:blur(14px);border-top:1px solid var(--trait)}
 .site-radio .player-dock strong{font:700 14px/1.1 var(--titre)!important;letter-spacing:-.02em}
 .site-radio .player-dock small{color:var(--doux)!important}
-.site-radio #dockLogo{background:#ff4fd81f;color:var(--citron);border-radius:12px}
+.site-radio #dockLogo{background:#a6e22e1f;color:var(--citron);border-radius:12px}
 
 /* ---------- Pied de page ---------- */
 .site-radio footer{border-top:1px solid var(--trait)}
@@ -138,11 +138,11 @@ html.site-radio body{font-family:var(--ui);color:var(--texte);background:var(--e
    ========================================================================== */
 @font-face{font-family:"Monoton";src:url("fonts/monoton-latin-400-normal.woff2") format("woff2");font-display:swap}
 :root,.site-radio{
-  --citron:#ff4fd8; --citron-ink:#111; --lilas:#a66bff;
-  --nacre:linear-gradient(#ff4fd8,#ff4fd8);
+  --citron:#a6e22e; --citron-ink:#111; --lilas:#a66bff;
+  --nacre:linear-gradient(#a6e22e,#a6e22e);
   --titre:"Manrope",system-ui,sans-serif;
-  --neon:0 0 6px #ff4fd899,0 0 18px #ff4fd866,0 0 36px #ff4fd833;
-  --retro-degrade:linear-gradient(90deg,#ff4fd8,#a66bff);
+  --neon:0 0 6px #a6e22e99,0 0 18px #a6e22e66,0 0 36px #a6e22e33;
+  --retro-degrade:linear-gradient(90deg,#a6e22e,#a66bff);
 }
 html.site-radio body{background:#0a0a12}
 .site-radio .brand,.site-radio footer .brand{font:400 22px/1 "Monoton",var(--titre)!important;letter-spacing:.04em;gap:.35em}
@@ -151,23 +151,23 @@ html.site-radio body{background:#0a0a12}
 .site-radio .welcome-logo{font:400 clamp(38px,6vw,76px)/1 "Monoton",var(--titre);letter-spacing:.04em}
 .site-radio .welcome-logo b{background:none;color:var(--citron);-webkit-text-fill-color:var(--citron);text-shadow:var(--neon);animation:neon-souffle 4s ease-in-out infinite}
 .site-radio .welcome-logo span{font-size:.62em;letter-spacing:.12em;color:var(--lilas);text-shadow:0 0 8px #a66bff99,0 0 24px #a66bff55}
-@keyframes neon-souffle{50%{text-shadow:0 0 4px #ff4fd888,0 0 12px #ff4fd844}}
+@keyframes neon-souffle{50%{text-shadow:0 0 4px #a6e22e88,0 0 12px #a6e22e44}}
 @media (prefers-reduced-motion:reduce){.site-radio .welcome-logo b{animation:none}}
 .site-radio :is(.stage h1,.station-heading h2){font-weight:800!important;letter-spacing:-.02em!important}
 .site-radio .wheel-card h3,.site-radio .selected-station h3,.site-radio .player-dock strong{font-weight:800!important;letter-spacing:-.01em}
-.site-radio #enterRadio{box-shadow:0 0 22px #ff4fd855}
-.site-radio .country-tabs button.active{box-shadow:0 0 18px #ff4fd866!important}
+.site-radio #enterRadio{box-shadow:0 0 22px #a6e22e55}
+.site-radio .country-tabs button.active{box-shadow:0 0 18px #a6e22e66!important}
 .site-radio .selected-station p{color:var(--lilas)!important}
 
 /* Rose et violet (13/12) : JACK en néon rose, RADIO en violet, accents roses */
-:root,.site-radio{--citron:#ff4fd8;--citron-ink:#1a0016;--lilas:#a66bff;--nacre:linear-gradient(#ff4fd8,#ff4fd8);
-  --neon:0 0 6px #ff4fd899,0 0 18px #ff4fd866,0 0 36px #ff4fd833;--retro-degrade:linear-gradient(90deg,#ff4fd8,#ff4fd8)}
-@keyframes neon-souffle{50%{text-shadow:0 0 4px #ff4fd888,0 0 12px #ff4fd844}}
+:root,.site-radio{--citron:#a6e22e;--citron-ink:#1a0016;--lilas:#a66bff;--nacre:linear-gradient(#a6e22e,#a6e22e);
+  --neon:0 0 6px #a6e22e99,0 0 18px #a6e22e66,0 0 36px #a6e22e33;--retro-degrade:linear-gradient(90deg,#a6e22e,#a6e22e)}
+@keyframes neon-souffle{50%{text-shadow:0 0 4px #a6e22e88,0 0 12px #a6e22e44}}
 .site-radio .brand span,.site-radio footer .brand span{-webkit-text-fill-color:var(--lilas);color:var(--lilas)!important;text-shadow:0 0 8px #a66bff99,0 0 22px #a66bff55}
 .site-radio .welcome-logo span{color:var(--lilas);text-shadow:0 0 8px #a66bff99,0 0 24px #a66bff55}
-.site-radio #enterRadio{box-shadow:0 0 22px #ff4fd855}
-.site-radio .country-tabs button.active{box-shadow:0 0 18px #ff4fd866!important}
-.site-radio .club-motion{background:#1a0f24!important;color:var(--citron)!important;border:1px solid #ff4fd866!important;box-shadow:none!important}
+.site-radio #enterRadio{box-shadow:0 0 22px #a6e22e55}
+.site-radio .country-tabs button.active{box-shadow:0 0 18px #a6e22e66!important}
+.site-radio .club-motion{background:#1a0f24!important;color:var(--citron)!important;border:1px solid #a6e22e66!important;box-shadow:none!important}
 .site-radio .player-dock input{accent-color:var(--citron)}
 
 /* Couleurs à leur place (13/12) : rose = actions (boutons, onglet actif, lecture) et JACK du logo ;
@@ -195,7 +195,7 @@ html.site-radio header nav a:hover{color:#fff!important}
    ========================================================= */
 @font-face{font-family:"Bungee";src:url("fonts/bungee-latin-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Bungee";src:url("fonts/bungee-latin-ext-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
-.site-radio{--ambiance:#ff4fd8}
+.site-radio{--ambiance:#a6e22e}
 /* Noms stylisés : blanc avec un halo néon */
 .site-radio .wheel-card h3,.site-radio .selected-station h3,.site-radio #stationName,.site-radio .player-dock strong{
   font-family:"Bungee","Manrope",sans-serif!important;font-weight:400!important;letter-spacing:.01em!important;color:#fff!important;
@@ -237,7 +237,7 @@ body.playing .eq-direct{display:flex}
 @media (prefers-reduced-motion:reduce){.projecteurs,.eq-direct i,body.playing .wheel-card.is-active,body.playing .wheel-card.is-active .wheel-badge,body.playing .wheel-section .jack-backdrop,.projecteurs b{animation:none!important}}
 .site-radio .wheel-section::after{z-index:-2}
 /* Le vert citron d'avant disparaît : la ligne d'aide passe en gris doux, l'accent d'origine devient rose */
-.site-radio{--green:#ff4fd8}
+.site-radio{--green:#a6e22e}
 .site-radio .genre-hint,.site-radio .wheel-section .controls+p{color:#a29fb8!important}
 
 /* =========================================================
