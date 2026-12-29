@@ -7,21 +7,15 @@ const PAL = {
   idriss: ['#3f8a3d','#b7cf7c','#2d6a33','#6b2f5c','#2f2440','#d9a93a','#3a2a24','#c9a34e','#1a1614','#f4eee2','#c76a6a','#e6dcc0','#6a2a2a','#1f5f6a'],
   marcel: ['#6d4527','#a67c52','#4a2d18','#3b4a5e','#33302e','#a8752e','#3c2719','#8d949c','#17110e','#f2ead8','#8a4a42','#e9c98a','#5a1c1c','#a8752e'],
   ines:   ['#b5aa9c','#d6cfc4','#a89c8e','#7a2f56','#2c2733','#e3b548','#3b2a26','#c0a050','#1c1614','#f4eee2','#d99a9c','#efe6d2','#6a2a2a','#e3b548'],
-  oscar:  ['#2c2f3a','#e0b25a','#1c1e26','#5a6680','#3a4054','#c9cfdc','#4a3a2a','#a9b0bc','#111216','#eef0f4','#7a6a60','#e8d6a8','#3a2420','#c9cfdc'],
-  gaspard:['#cfc6b6','#ece4d4','#5a5248','#6b7590','#4a5068','#d4b25a','#4a3a2a','#c9b27a','#16151a','#f4f0e8','#8a7a70','#e6c46a','#3a2a24','#d4b25a'],
-  awa:    ['#e4e2e6','#f4f2f4','#cfd0da','#4c5a86','#38406a','#aeb8d8','#5a4030','#b0a890','#16151a','#f6f6f8','#e0a8b0','#efe6d2','#6a2a2a','#aeb8d8'],
-  faucon: ['#6e7ea6','#e6e2da','#4a5680','#55607e','#3a405a','#e8e4da','#3a3040','#b8bcc8','#121318','#f2f2f4','#8a6a6a','#efe2c0','#5a2a2a','#e8e4da'],
   rodeur: ['#4d5a3c','#7c7b56','#33301f','#3a2c20','#3a2c20','#3a2c20','#4a3322','#77736a','#15130e','#ddd4bc','#6a3a34','#cfc09a','#4a1614','#7a2a1a'],
   colosse:['#5d5a55','#74706a','#3a3835','#4a4744','#4a4744','#4a4744','#3b332c','#6b6660','#1a1917','#ddd4bc','#5a4a44','#3f3a36','#2a1a18','#39c8f0'],
 };
 // [rugosité, métal, fourrure] par matière
 const MATI = [[0.82,0,1],[0.82,0,1],[0.86,0,1],[0.9,0,0],[0.92,0,0],[0.78,0,0],[0.58,0,0],[0.34,0.85,0],[0.4,0,0],[0.5,0,0],[0.62,0,0],[0.42,0,0],[0.4,0,0],[0.75,0,0]];
-// corps prêtés en attendant leurs vrais modèles 3D
-const CORPS_DE = { oscar: 'bako', gaspard: 'marcel', awa: 'moussa', faucon: 'idriss' };
 const CORPS = {}, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 async function chargerCorps(noms) {
   await Promise.all(noms.filter(n => !CORPS[n]).map(async n => {
-    const tx = atob((await (await fetch(`persos/${CORPS_DE[n] || n}.json`)).json())[0]), oc = new Uint8Array(tx.length); for (let i = 0; i < tx.length; i++) oc[i] = tx.charCodeAt(i); const b = oc.buffer, dv = new DataView(b), lh = dv.getUint32(0, true), hd = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, lh))), o = 4 + lh, { nv, ni, lo, hi } = hd;
+    const tx = atob((await (await fetch(`persos/${n}.json`)).json())[0]), oc = new Uint8Array(tx.length); for (let i = 0; i < tx.length; i++) oc[i] = tx.charCodeAt(i); const b = oc.buffer, dv = new DataView(b), lh = dv.getUint32(0, true), hd = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, lh))), o = 4 + lh, { nv, ni, lo, hi } = hd;
     const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), id = new Uint8Array(nv), ao = new Float32Array(nv), si = new Uint16Array(nv * 4), sw = new Float32Array(nv * 4);
     for (let i = 0; i < nv; i++) { const q = o + i * 16; for (let k = 0; k < 3; k++) { pos[i * 3 + k] = lo[k] + dv.getUint16(q + k * 2, true) / 65535 * (hi[k] - lo[k]); nor[i * 3 + k] = dv.getInt8(q + 6 + k) / 127; } ao[i] = dv.getUint8(q + 9) / 255; id[i] = dv.getUint8(q + 10); si[i * 4] = dv.getUint8(q + 11); si[i * 4 + 1] = dv.getUint8(q + 12); const w = dv.getUint8(q + 13) / 255; sw[i * 4] = w; sw[i * 4 + 1] = 1 - w; }
     const io = o + nv * 16, idx = nv < 65536 ? new Uint16Array(b.slice(io, io + ni * 2)) : new Uint32Array(b.slice(io, io + ni * 4));
