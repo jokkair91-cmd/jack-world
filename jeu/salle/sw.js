@@ -1,6 +1,6 @@
 // JACK JEUX : garde les jeux en mémoire pour qu'ils s'installent et s'ouvrent aussi sans connexion.
 // Réseau d'abord : en ligne, on reçoit toujours la dernière version ; hors ligne, on reprend la dernière copie gardée.
-const CACHE = 'jackworld-jeux-2026-12-29-combat10';
+const CACHE = 'jackworld-jeux-2026-12-30-persos';
 const DEPART = ['index.html', 'manifest.webmanifest', 'three.min.js', 'modeles.js', 'circuits.js', 'course.js', 'corps.js', 'monde.js', 'combat.js', 'foot.js', 'aventure.js', 'app.js', 'salles.js'];
 
 self.addEventListener('install', event => {

@@ -83,6 +83,13 @@ class Course {
         else if (k.glisse) { jet('#f2f2f2', 0.45); const L = Math.max(0.6, k.v * dt * 1.15); M.compose(new THREE.Vector3(px, y + 0.02, pz), Q.setFromEuler(E.set(-pente, k.m, -dev, 'YXZ')), new THREE.Vector3(1, 1, L)); this.tr.setMatrixAt(this.ti++ % this.nt, M); this.tr.instanceMatrix.needsUpdate = true; }
       }
     }
+    // Animation légère des spectateurs : balancement et bras levés, sans boucle coûteuse.
+    this.sc.userData.spectateurs?.forEach((g, i) => {
+      const t = T + (g.userData.phase || i);
+      g.rotation.z = Math.sin(t * 2) * 0.035;
+      g.position.y = g.userData.base + Math.abs(Math.sin(t * 3)) * 0.03;
+      if (g.userData.bras) g.userData.bras.rotation.z = Math.sin(t * 3) * 0.15;
+    });
     const pa = this.pts.geometry.attributes.position; for (let j = 0; j < this.np; j++) { const p = this.part[j]; if (!p) continue; p.vie -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.vie <= 0) { pa.setXYZ(j, 0, -999, 0); this.part[j] = null; } else pa.setXYZ(j, p.x, p.y, p.z); } pa.needsUpdate = true; this.pts.geometry.attributes.color.needsUpdate = true;
     // caméra
     const k = this.moi, por = cam.aspect < 1; this.camA += ecart(k.m - this.camA) * Math.min(1, dt * (k.fin ? 1 : 6)); this.secousse = Math.max(0, this.secousse - dt);

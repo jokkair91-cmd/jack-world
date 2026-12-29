@@ -117,6 +117,14 @@ function fabriquerVoiture(p) {
     M.phares = kit([-1, 1].map(s => ['s', '#fff', s * 0.56, haut(2.08) - 0.03, 2.08, 0.2, 0.035, 0.12, 0.36, s * 0.4, s * -0.16])); M.feux = kit([-1, 1].flatMap(s => [['b', '#fff', s * 0.52, q - 0.21, -2.35, 0.5, 0.075, 0.05, 0, s * 0.1]])); M.stops = kit([-1, 1].map(s => ['b', '#fff', s * 0.52, q - 0.21, -2.385, 0.46, 0.05, 0.02, 0, s * 0.1]));
   }
   aj(M.det, MATS.detail); aj(M.miroirs, M.matC); aj(M.phares, MATS.phare, false); aj(M.feux, MATS.feu, false); const stop = aj(M.stops, MATS.stop, false); stop.visible = false; g.add(co);
+  // Pilote visible derrière le pare-brise : silhouette légère, avec casque et
+  // petites oreilles différentes selon la voiture, sans ajouter de corps JSON.
+  const pilote = new THREE.Group(), pcol = { panthera: '#b84b28', taureau: '#d4a83f', mistral: '#2a6f97', eclipse: '#ba4a52', kaiju: '#4f8a3c', rallye: '#d7e0e8' }[p.id] || '#c58b5d';
+  const troncP = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.42, 7), new THREE.MeshStandardMaterial({ color: lin(pcol), roughness: 0.7 })); troncP.position.set(0, 1.02, 0.52); pilote.add(troncP);
+  const teteP = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshStandardMaterial({ color: lin('#c58b5d') })); teteP.position.set(0, 1.32, 0.52); pilote.add(teteP);
+  const casque = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 5, 0, 6.283, 0, 1.8), new THREE.MeshStandardMaterial({ color: lin(p.col), metalness: 0.25, roughness: 0.4 })); casque.position.set(0, 1.37, 0.52); pilote.add(casque);
+  for (const x of [-0.1, 0.1]) { const oreille = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.12, 5), new THREE.MeshStandardMaterial({ color: lin(pcol) })); oreille.position.set(x, 1.46, 0.52); pilote.add(oreille); }
+  co.add(pilote);
   const roues = [[-0.79, 0.375, 1.38], [0.79, 0.375, 1.38], [-0.8, 0.375, -1.35], [0.8, 0.375, -1.35]].map(a => { const piv = new THREE.Group(), r = new THREE.Group(); r.scale.set(0.95, 0.83, 0.83); const n = new THREE.Mesh(pneuGeo, MATS.gomme); n.castShadow = true; r.add(n, new THREE.Mesh(janteGeo, MATS.jante)); piv.position.set(...a); piv.add(r); g.add(piv); return { piv, r }; });
   return { g, corps: co, stop, roues };
 }

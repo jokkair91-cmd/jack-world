@@ -37,7 +37,11 @@ float h3(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y
 float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }\n` + s.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
 float poilN = n3(vB * vec3(210., 60., 210.)) * .6 + n3(vB * vec3(90., 30., 90.)) * .4; float tis = n3(vB * 420.) * .5 + n3(vB * 26.) * .5;
-diffuseColor.rgb *= mix(.74 + tis * .52, .55 + poilN * .9, vM.z);`)
+diffuseColor.rgb *= mix(.74 + tis * .52, .55 + poilN * .9, vM.z);
+// Trois paliers de lumière pour un rendu encrage/manga plus lisible sur mobile.
+float toonLight = dot(normalize(vNormal), normalize(vec3(-0.45, 0.8, 0.35)));
+float toonBand = toonLight > 0.62 ? 1.08 : (toonLight > 0.08 ? 0.86 : 0.62);
+diffuseColor.rgb *= toonBand;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vM.x + (n3(vB * 60.) - .5) * .25, .05, 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vM.y;')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 { float a = vM.z > .5 ? poilN : n3(vB * 150.) * (1. - vM.y * .8); vec3 dx = dFdx(vViewPosition), dy = dFdy(vViewPosition); float hx = dFdx(a), hy = dFdy(a); vec3 qa = cross(dy, normal), qb = cross(normal, dx); float dt = dot(dx, qa); vec3 g = sign(dt) * (hx * qa + hy * qb); normal = normalize(abs(dt) * normal + g * (vM.z > .5 ? .0045 : .0016)); }`)
@@ -59,19 +63,82 @@ const doux = t => t * t * (3 - 2 * t);
 const PC = [-1, 0, 1, 2, 3, 2, 5, 6, 2, 8, 9, 0, 11, 12, 0, 14, 15, 0, 17], _e = new THREE.Euler(0, 0, 0, 'YXZ'), _id = new THREE.Quaternion(), _m = new THREE.Matrix4();
 const base3 = (d, pole, q) => { const h = V().crossVectors(d, pole).normalize(), z = V().crossVectors(h, d).normalize(); return q.setFromRotationMatrix(_m.makeBasis(h, d, z)); };
 
+// Accessoires légers, attachés aux os existants. Aucun nouveau corps ni fichier
+// .json n'est créé : ces éléments sont uniquement des géométries d'habillage.
+const ACCMAT = {};
+const accMat = (c, metal = 0) => ACCMAT[c + metal] || (ACCMAT[c + metal] = new THREE.MeshStandardMaterial({ color: lin(c), roughness: metal ? 0.28 : 0.7, metalness: metal, flatShading: true }));
+const accBox = (g, s, c, p, r = [0, 0, 0], metal = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...s), accMat(c, metal)); m.position.set(...p); m.rotation.set(...r); g.add(m); return m; };
+const accCyl = (g, r, h, c, p, rot = [0, 0, 0], metal = 0, seg = 8) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), accMat(c, metal)); m.position.set(...p); m.rotation.set(...rot); g.add(m); return m; };
+function accessoires(p, nom, profil = {}) {
+  if (!['joueur', 'rodeur', 'colosse'].includes(nom)) return null; // accessoires des combattants retirés : trop grossiers, à refaire
+  const detail = typeof JACK === 'undefined' ? 1 : JACK.detail, flottants = [], tresses = [], sourcils = [];
+  const tete = new THREE.Group(), torse = new THREE.Group(), dos = new THREE.Group(); p.os[4].add(tete); p.os[2].add(torse); p.os[2].add(dos);
+  const yeux = p.C.yeux || [];
+  // Sourcils graphiques : un accent simple qui reste lisible sur petit écran.
+  for (const y of yeux) sourcils.push(accBox(tete, [Math.max(0.06, y.r * 0.75), 0.045, 0.025], '#21151a', [y.c[0], y.c[1] + y.r * 0.72, y.c[2] + y.r * 0.82], [0, 0, y.c[0] > 0 ? -0.18 : 0.18]));
+  if (nom === 'joueur') {
+    const teintes = { lions: '#c9971c', pantheres: '#a3182c', souris: '#12703f', cameleons: '#5b2a86', castors: '#1c4fa0', lapins: '#b01c2e', dragons: '#c53b28', etoiles: '#146b9c', loutres: '#087f8c', forgerons: '#6f2835', tigres: '#ed8b22', ibis: '#b33b34', grues: '#2a6f97', renards: '#b84b28', buffles: '#4d5a48', hiboux: '#3e356b', requins: '#245b78', geckos: '#4f8a3c', masques: '#ba4a52', herons: '#4e6d8b', loups: '#46515f' };
+    const maillot = profil.gardien ? '#23262d' : (teintes[profil.equipe] || '#2b89b4'); accBox(torse, [0.46, 0.42, 0.06], maillot, [0, -0.07, 0.2]);
+    const oreilles = ['tigres', 'pantheres', 'renards', 'lions', 'hiboux'].includes(profil.equipe) ? '#c58b5d' : '#d5bda9';
+    for (const x of [-0.16, 0.16]) { const oreille = new THREE.Mesh(new THREE.SphereGeometry(0.08, detail ? 8 : 5, detail ? 6 : 4), accMat(oreilles)); oreille.scale.set(0.8, 1.25, 0.45); oreille.position.set(x, 0.19, 0); tete.add(oreille); }
+    const num = toile(96, 96, g => { g.clearRect(0, 0, 96, 96); g.fillStyle = '#fff'; g.font = 'bold 72px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(profil.numero || 10), 48, 50); });
+    const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.18), new THREE.MeshBasicMaterial({ map: num, transparent: true, depthWrite: false })); badge.position.set(0, -0.08, -0.24); torse.add(badge);
+    // Petits crampons noirs attachés aux os des jambes : lisibles sans alourdir le modèle.
+    for (const i of [13, 16]) if (p.os[i]) accBox(p.os[i], [0.16, 0.08, 0.24], '#111216', [0, -0.08, 0.08], [0.05, 0, 0]);
+    if (profil.gardien) { for (const x of [-0.22, 0.22]) { const gant = new THREE.Mesh(new THREE.SphereGeometry(0.1, detail ? 8 : 5, detail ? 6 : 4), accMat('#f5e6bf')); gant.position.set(x, -0.25, 0.05); torse.add(gant); } }
+  } else if (nom === 'moussa') {
+    const bande = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 6, 14), accMat('#2b89b4')); bande.rotation.x = Math.PI / 2; bande.position.set(0, 0.08, 0.02); tete.add(bande);
+    for (const x of [-0.18, 0.18]) { const pan = accBox(tete, [0.12, 0.035, 0.3], '#2b89b4', [x, -0.03, -0.1], [0.2 * Math.sign(x), 0, 0.1 * Math.sign(x)]); flottants.push(pan); }
+    const foulard = accBox(torse, [0.28, 0.06, 0.12], '#c43d2f', [0, 0.02, 0.22], [0.1, 0, 0]); flottants.push(foulard);
+  } else if (nom === 'bako') {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.29, detail ? 10 : 6, detail ? 7 : 5), accMat('#09090d')); cap.scale.set(1, 1.12, 0.9); cap.position.set(0, 0.05, -0.02); tete.add(cap);
+    accCyl(tete, 0.22, 0.06, '#161923', [0, -0.17, 0], [Math.PI / 2, 0, 0]);
+    const fourreau = accBox(dos, [0.055, 0.62, 0.055], '#11131a', [0.18, 0.05, -0.28], [0.15, 0.35, -0.45], 1); accCyl(dos, 0.035, 0.22, '#d6b457', [0.18, 0.37, -0.28], [0, 0, 0], 1); flottants.push(fourreau);
+  } else if (nom === 'malik') {
+    const couronne = accCyl(tete, 0.22, 0.055, '#d4a83f', [0, 0.25, 0], [Math.PI / 2, 0, 0], 1, 10); for (const x of [-0.12, 0, 0.12]) accCyl(tete, 0.035, 0.13, '#f3d16a', [x, 0.34, 0], [0, 0, 0], 1, 6);
+    const cape = accBox(torse, [0.58, 0.62, 0.025], '#d43b45', [0, -0.12, -0.28], [0.05, 0, 0]); flottants.push(cape);
+    for (const x of [-0.28, 0.28]) { const ep = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), accMat('#e2b94d', 1)); ep.scale.set(1.3, 0.5, 0.8); ep.position.set(x, 0.05, 0); torse.add(ep); }
+  } else if (nom === 'ines') {
+    const bande = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 6, 14), accMat('#d94b55')); bande.rotation.x = Math.PI / 2; bande.position.set(0, 0.12, 0.03); tete.add(bande);
+    for (const x of [-0.16, 0.16]) { const t = accCyl(tete, 0.035, 0.3, '#ad6c55', [x, -0.15, -0.02], [0.1 * Math.sign(x), 0, 0], 0, 6); tresses.push(t); }
+    const lance = accCyl(dos, 0.025, 1.15, '#8e633d', [0.23, 0.1, -0.25], [0.15, 0, 0.28], 0, 7); accCyl(dos, 0.07, 0.18, '#d2aa57', [0.23, 0.69, -0.25], [0, 0, 0], 1, 6); flottants.push(lance);
+  } else if (nom === 'idriss') {
+    const cm = accMat('#5d5878'); cm.side = THREE.DoubleSide; const cap = new THREE.Mesh(new THREE.SphereGeometry(0.31, detail ? 14 : 8, detail ? 8 : 5, Math.PI / 2 + 1.05, Math.PI * 2 - 2.1, 0, Math.PI * 0.62), cm); cap.scale.set(1.08, 1.12, 1.05); cap.position.set(0, 0.06, -0.04); tete.add(cap);
+    const sac = accBox(torse, [0.2, 0.24, 0.08], '#6b4c37', [-0.27, -0.08, 0.14], [0.1, 0, -0.2]); flottants.push(sac);
+    for (let i = 0; i < (detail ? 4 : 2); i++) { const perle = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), accMat('#d6b457', 1)); perle.position.set(0.27, -0.18 + i * 0.09, 0.18); torse.add(perle); }
+  } else if (nom === 'marcel') {
+    accBox(torse, [0.58, 0.5, 0.08], '#505b68', [0, -0.08, 0.18], [0, 0, 0], 1);
+    const col = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.07, 6, 12), accMat('#d9d4c7')); col.rotation.x = Math.PI / 2; col.position.set(0, 0.2, 0); torse.add(col);
+    const fleur = new THREE.Mesh(new THREE.CircleGeometry(0.09, 6), accMat('#fffaf0')); fleur.position.set(0, 0.02, 0.25); torse.add(fleur);
+    const manche = accCyl(dos, 0.055, 0.42, '#5b3b27', [0.28, -0.02, -0.2], [0, 0, Math.PI / 2], 0, 8); const teteMar = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), accMat('#aeb7c0', 1)); teteMar.position.set(0.5, -0.02, -0.2); dos.add(teteMar); flottants.push(manche);
+  } else if (nom === 'rodeur') {
+    const lueur = new THREE.MeshBasicMaterial({ color: '#ff315d', toneMapped: false }); for (const x of [-0.09, 0.09]) { const oeil = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), lueur); oeil.position.set(x, 0.02, 0.22); tete.add(oeil); }
+    const encre = accBox(torse, [0.16, 0.34, 0.018], '#24102d', [0.12, -0.04, 0.2], [0.2, 0, 0.2]); flottants.push(encre);
+  } else if (nom === 'colosse') {
+    const fissure = new THREE.MeshBasicMaterial({ color: '#39c8f0', toneMapped: false }); for (const [x, y, z, rz] of [[-0.18, 0.05, 0.23, -0.4], [0.05, -0.08, 0.24, 0.25], [0.2, 0.12, 0.23, 0.55]]) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.3, 0.012), fissure); f.position.set(x, y, z); f.rotation.z = rz; torse.add(f); }
+  }
+  return { flottants, tresses, sourcils, tete, torse, dos };
+}
+
 class Perso {
-  constructor(nom, pal = PAL[nom], echelle = 1) {
+  constructor(nom, pal = PAL[nom], echelle = 1, profil = {}) {
     const C = CORPS[nom], cle = pal.join(); this.C = C; this.nom = nom; let g = C.geos[cle];
     if (!g) { g = C.geos[cle] = new THREE.BufferGeometry(); const n = C.nv, col = new Float32Array(n * 3), am = new Float32Array(n * 3), pc = pal.map(lin); for (let i = 0; i < n; i++) { const c = pc[C.id[i]], a = 0.25 + 0.75 * C.ao[i], m = MATI[C.id[i]]; col[i * 3] = c.r * a; col[i * 3 + 1] = c.g * a; col[i * 3 + 2] = c.b * a; am.set(nom === 'joueur' || nom === 'colosse' ? [nom === 'joueur' && C.id[i] < 1 ? 0.55 : m[0], nom === 'colosse' ? 0 : m[1], nom === 'joueur' && C.id[i] === 2 ? 1 : 0] : m, i * 3); }
       g.setAttribute('position', new THREE.BufferAttribute(C.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(C.nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aM', new THREE.BufferAttribute(am, 3)); g.setAttribute('skinIndex', new THREE.BufferAttribute(C.si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(C.sw, 4)); g.setIndex(new THREE.BufferAttribute(C.idx, 1)); }
     this.g = new THREE.Group(); this.J = C.J.map(j => V(...j)); this.os = C.J.map(j => { const b = new THREE.Bone(); b.position.set(...j); this.g.add(b); return b; });
     const inv = C.J.map(j => new THREE.Matrix4().makeTranslation(-j[0], -j[1], -j[2])), ms = this.ms = new THREE.SkinnedMesh(g, matCorps()); this.g.add(ms); ms.bind(new THREE.Skeleton(this.os, inv), new THREE.Matrix4()); ms.castShadow = ms.receiveShadow = true; ms.frustumCulled = false; { const ct = this.ct = new THREE.SkinnedMesh(g, matContour()); ct.bind(ms.skeleton, new THREE.Matrix4()); ct.frustumCulled = false; this.g.add(ct); }
-    for (const y of C.yeux) { const o = new THREE.Mesh(oeilGeo, new THREE.MeshPhysicalMaterial({ map: iris(y.iris), roughness: 0.1, clearcoat: 1, emissive: lin(y.iris), emissiveIntensity: y.lueur ? 1.6 : 0.05 })); o.position.set(...y.c).sub(this.J[4]); o.scale.setScalar(y.r); o.rotation.y = y.a; this.os[4].add(o); const lid = new THREE.Mesh(paupiere, new THREE.MeshStandardMaterial({ color: lin(pal[nom === 'joueur' ? 0 : 8]), roughness: 0.75 })); lid.rotation.set(nom === 'ines' || nom === 'moussa' || nom === 'joueur' ? -0.25 : 0.06, 0, Math.sign(y.c[0]) * (nom === 'joueur' || nom === 'ines' ? 0 : -0.26), 'ZXY'); o.add(lid); }
+    this.yeux = []; for (const y of C.yeux) { const o = new THREE.Mesh(oeilGeo, new THREE.MeshPhysicalMaterial({ map: iris(y.iris), roughness: 0.1, clearcoat: 1, emissive: lin(y.iris), emissiveIntensity: y.lueur ? 1.6 : 0.05 })); o.position.set(...y.c).sub(this.J[4]); o.scale.setScalar(y.r); o.userData.baseScale = y.r; o.rotation.y = y.a; this.os[4].add(o); this.yeux.push(o); const lid = new THREE.Mesh(paupiere, new THREE.MeshStandardMaterial({ color: lin(pal[nom === 'joueur' ? 0 : 8]), roughness: 0.75 })); lid.rotation.set(nom === 'ines' || nom === 'moussa' || nom === 'joueur' ? -0.25 : 0.06, 0, Math.sign(y.c[0]) * (nom === 'joueur' || nom === 'ines' ? 0 : -0.26), 'ZXY'); o.add(lid); }
     this.g.scale.setScalar(echelle); this.e = echelle; const J = this.J, d = (a, b) => J[a].distanceTo(J[b]); this.lb = [d(5, 6), d(6, 7)]; this.lj = [d(11, 12), d(12, 13)]; this.Lb = this.lb[0] + this.lb[1]; this.Lj = this.lj[0] + this.lj[1]; this.cheville = J[13].y;
     this.rb = {}; for (const [a, b, pole] of [[5, 6, [0, 0, -1]], [6, 7, [0, 0, -1]], [8, 9, [0, 0, -1]], [9, 10, [0, 0, -1]], [11, 12, [0, 0, 1]], [12, 13, [0, 0, 1]], [14, 15, [0, 0, 1]], [15, 16, [0, 0, 1]]]) this.rb[a] = base3(J[b].clone().sub(J[a]).normalize(), V(...pole), new THREE.Quaternion()).invert();
-    this.pose = pose({}); this.t = Math.random() * 9;
+    this.pose = pose({}); this.t = Math.random() * 9; this.acc = accessoires(this, nom, profil);
   }
   vec(a, k, v) { return v.set(a[OFF[k]], a[OFF[k] + 1], a[OFF[k] + 2]); }
+  expression(etat = 'neutre') {
+    const presets = { attaque: [0.28, 1.04], touche: [-0.22, 0.82], victoire: [0.12, 1.08], defaite: [-0.34, 0.76], neutre: [0, 1] };
+    const [inclinaison, ouverture] = presets[etat] || presets.neutre;
+    this.acc?.sourcils.forEach((b, i) => { b.rotation.x = inclinaison; b.rotation.z = (i ? -1 : 1) * Math.abs(b.rotation.z || 0.18); });
+    this.yeux?.forEach(o => { const s = o.userData.baseScale || 1; o.scale.set(s, s * ouverture, s); });
+  }
   eul(a, k, q) { const o = OFF[k]; return q.setFromEuler(_e.set(a[o], a[o + 1], a[o + 2], 'YXZ')); }
   // applique une pose ; ondes = balancement de la queue
   poser(a, onde = 0) {
@@ -82,6 +149,7 @@ class Perso {
     for (const [i, m, e] of [[5, 'mg', 'eg'], [8, 'md', 'ed']]) { rel(2, i); const c = this.vec(a, m, V()).multiplyScalar(this.Lb).applyQuaternion(Q[2]).add(P[i]), p = this.vec(a, e, V()).applyQuaternion(Q[2]); membre(i, c, p, this.lb); Q[i + 2].copy(Q[i + 1]); }
     for (const [i, m, e, f] of [[11, 'pg', 'kg', 'fg'], [14, 'pd', 'kd', 'fd']]) { rel(0, i); const c = this.vec(a, m, V()).multiplyScalar(this.Lj); c.y += this.cheville; membre(i, c, this.vec(a, e, V()), this.lj); Q[i + 2].setFromEuler(_e.set(a[OFF[f]], a[OFF[f] + 1], 0, 'YXZ')); }
     rel(0, 17); Q[17].setFromEuler(_e.set(Math.sin(onde * 0.7) * 0.12, Math.sin(onde) * 0.28, 0)).premultiply(Q[0]); rel(17, 18); Q[18].setFromEuler(_e.set(Math.sin(onde * 0.7 - 0.8) * 0.2, Math.sin(onde - 0.9) * 0.45, 0)).premultiply(Q[17]);
+    if (this.acc) { this.acc.flottants.forEach((g, i) => { g.rotation.x += Math.sin(onde * 1.8 + i) * 0.008; g.rotation.z += Math.sin(onde * 1.3 + i * 0.7) * 0.012; }); this.acc.tresses.forEach((g, i) => { g.rotation.z = Math.sin(onde * 1.7 + i) * 0.08; }); }
   }
   // position monde d'un os
   ou(i, v = V()) { return this.g.localToWorld(v.copy(this.os[i].position)); }
