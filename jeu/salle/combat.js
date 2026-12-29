@@ -38,6 +38,10 @@ const COMBATTANTS = [
   { id: 'idriss', nom: 'Idriss', de: 'Le caméléon. Attrape de loin', sp: 'Langue fouet', v: 3.7, f: 0.95, col: '#ff6ad0', st: [3, 3, 4, 3] },
   { id: 'marcel', nom: 'Marcel', de: 'Le castor. Bras droit du roi, un mur', sp: 'Coup de séisme', v: 2.8, f: 1.22, col: '#ffcf6a', st: [2, 5, 1, 5] },
   { id: 'ines', nom: 'Inès', de: 'La lapine. Des jambes redoutables', sp: 'Fusée', v: 4.4, f: 0.94, col: '#c08aff', st: [4, 3, 5, 2] },
+  { id: 'oscar', nom: 'Oscar', de: 'Le canard. Le coup unique, sabre au fourreau', sp: 'Coup unique', v: 3.4, f: 1.14, col: '#c9cfdc', st: [3, 5, 2, 4] },
+  { id: 'gaspard', nom: 'Gaspard', de: 'Le hibou. Sage, cercles de lumière', sp: 'Cercle de lumière', v: 3.0, f: 1.1, col: '#e6c46a', st: [2, 4, 3, 5] },
+  { id: 'awa', nom: 'Awa', de: 'La loutre. Trident et tourbillon', sp: 'Tourbillon', v: 4.3, f: 0.96, col: '#aeb8d8', st: [4, 3, 5, 3] },
+  { id: 'faucon', nom: 'Le faucon', de: 'Le rapace aux deux sabres. Rapide et précis', sp: 'Plongeon', v: 4.5, f: 0.94, col: '#e8e4da', st: [5, 3, 4, 2] },
 ];
 const SPEC = {
   malik: { d: 0.95, k: [[0, P.charge], [0.32, P.charge], [0.42, P.lance], [0.68, P.lance], [0.95, GARDE]], tir: 0.42 },
@@ -47,6 +51,7 @@ const SPEC = {
   marcel: { d: 1.0, k: [[0, P.frappeA], [0.32, P.frappeA], [0.42, P.frappe], [0.7, P.frappe], [1.0, GARDE]], h: [0.38, 0.5, 1.6, 0, 1.9, 15, 4.5, 0.6, 1], seisme: 0.42, m: 10 },
   ines: { d: 0.95, k: [[0, P.upA], [0.14, P.upA], [0.24, P.pied], [0.6, P.airK], [0.95, GARDE]], h: [0.18, 0.5, 1.45, 0, 2.6, 16, 3.5, 0.6, 1], monte: [0.18, 9.2], el: [0.16, 0.5, 3.6], m: 16 },
 };
+Object.assign(SPEC, { oscar: SPEC.bako, gaspard: SPEC.marcel, awa: SPEC.moussa, faucon: SPEC.idriss });
 let ARENE = null;
 function arene() {
   if (ARENE) return ARENE; const { sc, R } = decorBase('dojo', 9, 30, 330), M = matiere();
@@ -95,7 +100,7 @@ class Combat {
     this.f = [a, b].map((id, i) => { const c = COMBATTANTS.find(x => x.id === id), pal = i && a === b ? PAL[id].map((x, k) => k >= 3 && k <= 5 ? '#' + lin(x).offsetHSL(0.45, 0, 0).convertLinearToSRGB().getHexString() : x) : PAL[id], p = new Perso(id, pal), tr = new Trainee(this.grp, c.col); this.grp.add(p.g); return { c, p, tr, ia: i === 1, gagne: 0, cur: GARDE.slice(), F: i }; });
     this.commencer();
   }
-  commencer() { this.f.forEach((f, i) => Object.assign(f, { x: i ? 1.9 : -1.9, y: 0, vx: 0, vy: 0, dir: i ? -1 : 1, pv: 100, pvA: 100, jauge: Math.max(35, this.manche > 1 ? f.jauge : 35), etat: 'libre', t: 0, ph: 0, combo: 0, comboT: 0, coup: null, bas: false, garde: false, yaw: i ? -1 : 1, seq: [], iaT: 0.4, iaC: { x: 0, y: 0 }, spin: 0 })); this.t = -2.2; this.chrono = 60; this.fin = 0; this.ondes.forEach(o => this.grp.remove(o.m)); this.ondes = []; this.app.annoncer(this.manche === 3 ? 'Manche décisive' : 'Manche ' + this.manche, 1200); this.dit = 0; }
+  commencer() { this.f.forEach((f, i) => Object.assign(f, { x: i ? 1.9 : -1.9, y: 0, vx: 0, vy: 0, dir: i ? -1 : 1, pv: this.o.survie && i === 0 ? Math.max(1, this.o.surviePv || 100) : 100, pvA: 100, jauge: Math.max(35, this.manche > 1 ? f.jauge : 35), etat: 'libre', t: 0, ph: 0, combo: 0, comboT: 0, coup: null, bas: false, garde: false, yaw: i ? -1 : 1, seq: [], iaT: 0.4, iaC: { x: 0, y: 0 }, spin: 0 })); this.t = -2.2; this.chrono = 60; this.fin = 0; this.ondes.forEach(o => this.grp.remove(o.m)); this.ondes = []; this.app.annoncer(this.manche === 3 ? 'Manche décisive' : 'Manche ' + this.manche, 1200); this.dit = 0; }
   fermer() { this.sc.remove(this.grp); this.f.forEach(f => f.p.ms.skeleton.dispose()); }
   lancerCoup(f, n) { const s = n === 'sp' ? SPEC[f.c.id] : COUPS[n]; f.etat = 'coup'; f.nc = n; f.coup = s; f.t = 0; f.touches = 0; f.derT = -9; f.suite = null; if (n === 'sp') { f.jauge -= 35; this.app.son('charge'); this.app.annoncer(f.c.sp, 700, 1); this.fx.jet(1, f.x, 1.1, 0.2, f.c.col, 26, 2.4, 0.5, 0); } else this.app.son('air'); }
   blesser(f, cible, h, x, y) {
@@ -111,7 +116,7 @@ class Combat {
     const n = this.niv, d = Math.abs(a.x - f.x), c = f.iaC; f.iaT -= dt; const menace = (a.etat === 'coup' && a.t < 0.3 && d < 2.1) || this.ondes.some(o => o.de === a && Math.abs(o.x - f.x) < 2.2);
     if (menace && !f.vu) { f.vu = 1; if (Math.random() < [0.18, 0.45, 0.72][n]) { c.garde = 0.35 + Math.random() * 0.2; c.y = a.nc === 'bk' || a.nc === 'bp' ? -1 : 0; if (Math.random() < 0.2 * n && f.y === 0) { c.y = 1; c.garde = 0; } } } if (!menace) f.vu = 0; c.garde = Math.max(0, (c.garde || 0) - dt);
     const r = { x: c.garde ? -f.dir : c.x, y: c.y, garde: c.garde > 0 }; if (f.iaT > 0) return r; f.iaT = [0.42, 0.26, 0.15][n] * (0.6 + Math.random() * 0.9); const q = Math.random(); c.y = 0;
-    if (f.jauge >= 35 && q < [0.06, 0.14, 0.24][n] && (['malik', 'idriss'].includes(f.c.id) ? d > 1.6 && d < 5 : f.c.id === 'bako' ? d < 4 : d < 1.7)) r.c = 1;
+    if (f.jauge >= 35 && q < [0.06, 0.14, 0.24][n] && (['malik', 'idriss', 'faucon'].includes(f.c.id) ? d > 1.6 && d < 5 : ['bako', 'oscar'].includes(f.c.id) ? d < 4 : d < 1.7)) r.c = 1;
     else if (d < 1.35) { if (q < 0.42) r.a = 1; else if (q < 0.6) r.b = 1; else if (q < 0.74) { c.y = -1; r.y = -1; r[q < 0.67 ? 'b' : 'a'] = 1; } else if (q < 0.9) { c.x = -f.dir; } else c.x = 0; }
     else if (d < 1.9) { if (q < 0.4) r.b = 1; else c.x = q < 0.8 ? f.dir : -f.dir; } else { c.x = q < 0.82 ? f.dir : 0; if (q > 0.9 && d < 4) c.y = 1; } if (a.etat === 'ko') { c.x = 0; r.a = r.b = r.c = 0; } return r;
   }
