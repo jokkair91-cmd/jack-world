@@ -1,6 +1,6 @@
 # JACK STREET – Bible de la série
 
-Dec 21, 2026 · @J0kkair 91
+21 déc. 2026 · @J0kkair 91
 
 Une ville médiévale d’animaux rongée par des monstres, une drogue tirée de ces monstres, et des camps qui se battent tous entre eux pendant qu’une menace plus grande monte en dessous.
 

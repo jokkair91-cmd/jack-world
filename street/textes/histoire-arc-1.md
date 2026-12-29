@@ -1,6 +1,6 @@
 # JACK STREET – L’histoire complète (Arc 1)
 
-Dec 21, 2026 · @J0kkair 91
+21 déc. 2026 · @J0kkair 91
 
 Ce document est la référence unique pour dessiner l’arc 1 : les règles à suivre, l’apparence fixe de chaque personnage, les lieux, puis la saison 1, arc 1, découpé en 4 chapitres racontés scène par scène.
 
