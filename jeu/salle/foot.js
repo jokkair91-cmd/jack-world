@@ -2,7 +2,23 @@
 const EQUIPES = [
   { id: 'lions', nom: 'Lions', a: '#c9971c', b: '#1d1c1c', c: '#1d1c1c', st: [3, 5, 3] }, { id: 'pantheres', nom: 'Panthères', a: '#17181d', b: '#17181d', c: '#a3182c', st: [5, 3, 3] }, { id: 'souris', nom: 'Souris', a: '#12703f', b: '#f0f0ec', c: '#12703f', st: [5, 2, 5] },
   { id: 'cameleons', nom: 'Caméléons', a: '#5b2a86', b: '#e8e4da', c: '#5b2a86', st: [3, 3, 5] }, { id: 'castors', nom: 'Castors', a: '#1c4fa0', b: '#e8e4da', c: '#1c4fa0', st: [2, 5, 4] }, { id: 'lapins', nom: 'Lapins', a: '#e9e6df', b: '#b01c2e', c: '#e9e6df', st: [4, 4, 3] },
+  { id: 'dragons', nom: 'Dragons de Kanzora', a: '#c53b28', b: '#f1d27a', c: '#231b1a', st: [4, 4, 3] },
+  { id: 'etoiles', nom: 'Étoiles du Sahel', a: '#146b9c', b: '#f3c64d', c: '#12304b', st: [4, 3, 4] },
+  { id: 'loutres', nom: 'Loutres du Fleuve', a: '#087f8c', b: '#f0d36a', c: '#102d3a', st: [4, 3, 5] },
+  { id: 'forgerons', nom: 'Forgerons de Dargan', a: '#6f2835', b: '#d8a34a', c: '#21181a', st: [3, 5, 3] },
+  { id: 'tigres', nom: 'Tigres de Kanzora', a: '#ed8b22', b: '#24252a', c: '#24252a', st: [5, 4, 2] },
+  { id: 'ibis', nom: 'Ibis de la Place d’Armes', a: '#e7e1d2', b: '#b33b34', c: '#283b5b', st: [4, 3, 4] },
+  { id: 'grues', nom: 'Grues du Lac Miroir', a: '#f3f1e8', b: '#2a6f97', c: '#17324d', st: [3, 4, 4] },
+  { id: 'renards', nom: 'Renards de Nambara', a: '#b84b28', b: '#f4c95d', c: '#43241d', st: [5, 3, 3] },
+  { id: 'buffles', nom: 'Buffles du Rempart', a: '#4d5a48', b: '#d5c08b', c: '#1d251e', st: [2, 5, 4] },
+  { id: 'hiboux', nom: 'Hiboux de la Veille', a: '#3e356b', b: '#b8a7e8', c: '#16152b', st: [3, 4, 5] },
+  { id: 'requins', nom: 'Requins des Quais', a: '#245b78', b: '#d8e6e8', c: '#12232c', st: [4, 4, 4] },
+  { id: 'geckos', nom: 'Geckos de Koba', a: '#4f8a3c', b: '#e3bd45', c: '#1c3017', st: [5, 2, 5] },
+  { id: 'masques', nom: 'Masques de Nioh', a: '#242127', b: '#ba4a52', c: '#d7bb7a', st: [3, 5, 2] },
+  { id: 'herons', nom: 'Hérons de l’Estuaire', a: '#d9e7ed', b: '#4e6d8b', c: '#263747', st: [4, 3, 4] },
+  { id: 'loups', nom: 'Loups de Kanzora', a: '#46515f', b: '#d7e0e8', c: '#1e2732', st: [4, 5, 2] },
 ];
+EQUIPES.forEach(e => { e.etoiles = Math.max(1, Math.min(5, Math.round((e.st[0] + e.st[1] + e.st[2]) / 3))); });
 const TX = 30, TZ = 18, BUT = 3.1, BH = 2.35, FORM = [[-0.95, 0], [-0.55, -0.38], [-0.55, 0.38], [-0.08, -0.3], [0.05, 0.34]];
 const F = {
   tirA: pose({ h: [0, -0.06, 0], hr: [0.1, -0.25, 0], cr: [0.0, 0.5, 0], pd: [-0.1, 0.42, -0.65], fd: [1, 0], pg: [0.1, 0, 0.1], mg: [0.6, -0.2, 0.5], md: [-0.4, -0.5, -0.5] }), tir: pose({ h: [0, -0.05, 0.08], hr: [-0.15, 0.3, 0], cr: [0.35, -0.5, 0], pd: [-0.02, 0.5, 0.85], fd: [-0.2, 0], pg: [0.1, 0, 0.0], fg: [0.3, 0], mg: [0.6, -0.4, -0.4], md: [-0.3, -0.3, 0.7] }),
@@ -35,7 +51,7 @@ const texBallon = () => tex('ballon', () => toile(1024, 512, (g, W, H) => { cons
 
 class Foot {
   constructor(a, b, niv, app, o = {}) {
-    this.app = app; this.o = o; this.sc = stade(); this.grp = new THREE.Group(); this.sc.add(this.grp); this.niv = { facile: 0, normal: 1, difficile: 2 }[niv]; this.fx = new Effets(this.grp, 160); this.eq = [a, b].map(i => EQUIPES.find(e => e.id === i)); this.score = [0, 0]; this.temps = 0; this.duree = 180; this.J = [];
+    this.app = app; this.o = o; this.sc = stade(); this.grp = new THREE.Group(); this.sc.add(this.grp); this.niv = { facile: 0, normal: 1, difficile: 2 }[niv]; this.fx = new Effets(this.grp, 160); this.eq = [a, b].map(i => EQUIPES.find(e => e.id === i)); this.score = [0, 0]; this.temps = 0; this.duree = 180; this.J = []; this.buteurs = {};
     const peaux = ['#9a6644', '#c08e68', '#5c3a26', '#d0a27e', '#7a4d33'], chev = ['#17110d', '#2a1a10', '#4a2f1a', '#0d0c0c', '#6b4a28']; const prox = this.eq[0].a, d = new THREE.Color(this.eq[0].a), d2 = new THREE.Color(this.eq[1].a), pareil = Math.hypot(d.r - d2.r, d.g - d2.g, d.b - d2.b) < 0.35;
     for (let e = 0; e < 2; e++) FORM.forEach(([fx, fz], i) => { const q = this.eq[e], s = (i * 2 + e * 3) % 5, col = i === 0 ? (e ? '#d06a1c' : '#2aa3a8') : e && pareil ? (d.r + d.g + d.b > 1.4 ? '#23262d' : '#e9e6df') : q.a, pal = [peaux[s], peaux[s], chev[(s + i) % 5], col, i === 0 ? '#1a1b1f' : q.b, i === 0 ? col : q.c, ['#e8e8e6', '#1a1b1e', '#c8401c'][i % 3], '#fff', '#1a1614', '#fff', '#8a4a42', '#fff', '#522', '#fff'], p = new Perso('joueur', pal, 0.97 + (i * 37 % 10) * 0.008); this.grp.add(p.g); this.J.push({ p, e, i, fx, fz, gk: i === 0, x: 0, z: 0, vx: 0, vz: 0, a: 0, ph: Math.random(), act: null, t: 0, cur: pose({}), st: q.st, dec: 0 }); });
     this.b = { x: 0, y: 0.2, z: 0, vx: 0, vy: 0, vz: 0, por: null, m: new THREE.Mesh(new THREE.SphereGeometry(0.2, 28, 20), matS({ map: texBallon(), roughness: 0.4 })) }; this.b.m.castShadow = true; this.grp.add(this.b.m); this.fl = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.4, 4).rotateX(Math.PI), new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false })); this.an = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.62, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false })); this.grp.add(this.fl, this.an); this.charge = 0; this.engager(0); app.annoncer('Coup d\'envoi', 1200); app.son('sifflet');
@@ -81,7 +97,8 @@ class Foot {
     }
     this.fxR = (this.fxR || 0) + Math.hypot(b.x - X0, b.z - Z0) / 0.2;
   }
-  marquer(e) { this.score[e]++; this.but = 0.01; const j = this.b.dern; this.mar = j && j.e === e ? j : this.J.find(k => k.e === e && k.i === 4); this.enc = 1 - e; this.foule = 3.4; this.app.annoncer('But !', 2200); this.app.son('but'); if (this.pro) this.temps = this.duree; }
+  marquer(e) { this.score[e]++; this.but = 0.01; const j = this.b.dern; this.mar = j && j.e === e ? j : this.J.find(k => k.e === e && k.i === 4); if (e === 0) { const nom = `Joueur ${((this.mar?.i || 0) + 1)}`; this.buteurs[nom] = (this.buteurs[nom] || 0) + 1; } this.enc = 1 - e; this.foule = 3.4; this.app.annoncer('But !', 2200); this.app.son('but'); if (this.pro) this.temps = this.duree; }
+  meilleurButeur() { const e = Object.entries(this.buteurs).sort((a, b) => b[1] - a[1])[0]; return e ? `${e[0]} (${e[1]} but${e[1] > 1 ? 's' : ''})` : 'Aucun but'; }
   fini() { if (this.clos) return; this.clos = 1; this.app.son('sifflet'); this.app.annoncer('Terminé', 1500); setTimeout(() => this.app.finFoot(this), 1700); }
   animer(dt, cam) {
     const b = this.b, T = performance.now() / 1000;
