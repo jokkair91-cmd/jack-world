@@ -296,31 +296,64 @@
       ${manque.length ? `<form id="b-tous" class="bot-form"><label class="champ">Capital fictif pour chaque bot<input id="b-captous" type="number" min="50" max="10000000" step="1" inputmode="numeric" value="1000"></label><button class="btn principal">${manque.length === 4 ? "Démarrer les 4 essais" : manque.length > 1 ? `Démarrer les ${manque.length} essais qui manquent` : `Démarrer l’essai du ${manque[0].B.nom}`}</button></form>` : ""}
     </section>`;
   }
+  /* Les quatre bots ensemble : 10 000 € fictifs partagés en quatre au début de la période, rejoués sur les vrais prix */
+  let periode = 30; const PERIODES = [[7, "1S", "une semaine"], [30, "1M", "un mois"], [365, "1A", "un an"]], DEPART = 10000;
+  function parBot(r, t0, t1) { // valeur du bot et de « garder », 1 au jour t0
+    const v = [], g = [], b = Math.max(r.a0, avant(r.x, t0)) - r.a0; for (let t = t0; t <= t1; t += J) { const i = Math.max(r.a0, avant(r.x, t)) - r.a0; v.push(r.passe.courbe[i] / r.passe.courbe[b]); g.push(r.gp[i] / r.gp[b]); } return { v, g };
+  }
+  function ensemble(prets) {
+    const t1 = Math.max(...prets.map(r => r.T[r.i])), t0 = t1 - periode * J, S = prets.map(r => parBot(r, t0, t1)), somme = k => S[0].v.map((_, i) => S.reduce((s, x) => s + DEPART / S.length * x[k][i], 0));
+    return { t0, t1, S, vieux: prets.filter(r => t1 - r.T[r.i] > 6 * J), v: somme("v"), g: somme("g") };
+  }
+  const euros = (v, d = 0) => nb(v, d) + "\u00a0€";
+  function aire(cv, s, s2, t0, t1) {
+    const c = toile(cv); if (!c) return; const { g, w, h, k } = c, L = 66, B = 26, v = s.concat(s2); let hi = Math.max(...v), lo = Math.min(...v); const brut = Math.max(hi - lo, hi * .004) / 4, e = 10 ** Math.floor(Math.log10(brut)), pas = [1, 2, 2.5, 5, 10].find(x => x * e >= brut) * e; hi = Math.ceil(hi / pas) * pas; lo = Math.floor(lo / pas) * pas; if (hi === lo) hi += pas;
+    const X0 = i => L + i / Math.max(1, s.length - 1) * (w - L - 8), Y = x => 10 + (hi - x) / (hi - lo) * (h - B - 14);
+    g.strokeStyle = k("--bord"); g.fillStyle = k("--doux"); g.textAlign = "right"; for (let x = lo; x <= hi + pas / 9; x += pas) { const y = Math.round(Y(x)) + .5; g.beginPath(); g.moveTo(L, y); g.lineTo(w, y); g.stroke(); g.fillText(euros(x), L - 10, y); }
+    g.textAlign = "left"; g.fillText(jourLong(t0), L, h - 8); g.textAlign = "right"; g.fillText(jourLong(t1), w - 2, h - 8);
+    const d = g.createLinearGradient(0, Y(Math.max(...s)), 0, h - B); d.addColorStop(0, k("--jaune")); d.addColorStop(1, k("--jaune") + "18"); g.globalAlpha = .45; g.fillStyle = d; g.beginPath(); g.moveTo(X0(0), h - B - 4); s.forEach((x, i) => g.lineTo(X0(i), Y(x))); g.lineTo(X0(s.length - 1), h - B - 4); g.fill(); g.globalAlpha = 1;
+    c.trace(s2, k("--doux"), 1.5, [5, 4], X0, Y); g.lineJoin = "round"; c.trace(s, k("--jaune"), 3, [], X0, Y); g.fillStyle = k("--texte"); g.beginPath(); g.arc(X0(s.length - 1), Y(s.at(-1)), 5.5, 0, 7); g.fill();
+  }
+  function mini(cv, s) {
+    const c = toile(cv); if (!c) return; const { g, w, h, k } = c, hi = Math.max(...s), lo = Math.min(...s), plat = hi - lo < 1e-6, X0 = i => i / Math.max(1, s.length - 1) * w, Y = x => plat ? h / 2 : 5 + (hi - x) / (hi - lo) * (h - 16), col = k(plat || Math.abs(s.at(-1) - 1) < 5e-4 ? "--doux" : s.at(-1) > 1 ? "--vert" : "--rouge");
+    const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, col); d.addColorStop(1, col + "00"); g.globalAlpha = .4; g.fillStyle = d; g.beginPath(); g.moveTo(0, h); s.forEach((x, i) => g.lineTo(X0(i), Y(x))); g.lineTo(w, h); g.fill(); g.globalAlpha = 1; g.lineJoin = "round"; c.trace(s, col, 2.6, [], X0, Y);
+  }
+  const ICONES = { crypto: '<circle cx="12" cy="12" r="9"/><path d="M9.500 7.500v9M9.500 7.500h3.300a2.200 2.200 0 0 1 0 4.500H9.500h3.800a2.250 2.250 0 0 1 0 4.500H9.500M11 5.800v1.700M11 16.500v1.700"/>', etf: '<path d="m12 3 9 4.700-9 4.700-9-4.700zM3 12.300l9 4.700 9-4.700M3 16.800l9 4.700 9-4.700"/>', matieres: '<path d="m9 5h6l1.700 5H7.300zM4 13.500h5.500L11 19H2.500zM14.500 13.500H20l1.500 5.500H13z"/>', actions: '<path d="M5 20v-6M10 20V9M15 20v-8M20 20V4"/>' };
   function dessineEnsemble(vue) {
     const ids = Object.keys(BOTS), R = ids.map(id => X[id] && bilanBot(id)), prets = R.filter(Boolean), mieux = prets.filter(r => r.cond[0][1]), moins = prets.filter(r => !r.cond[0][1]);
-    const phrase = prets.length < ids.length ? "Je compare les bots, les prix arrivent…" : !mieux.length ? "Sur le passé, aucun bot n’a fait mieux que tout acheter et ne plus y toucher." : !moins.length ? "Sur le passé, les quatre bots ont fait mieux que tout acheter et ne plus y toucher." :
-      `Sur le passé, ${liste(mieux.map(r => "le " + r.B.nom))} ${mieux.length > 1 ? "ont" : "a"} fait mieux que garder. Pour ${liste(moins.map(r => "le " + r.B.nom))}, tout acheter et ne plus y toucher rapportait plus.`;
+    const tout = prets.length === ids.length, z = tout ? ensemble(prets) : null, gain = z ? z.v.at(-1) / DEPART - 1 : 0, gainG = z ? z.g.at(-1) / DEPART - 1 : 0, nomP = PERIODES.find(p => p[0] === periode)[2], net = x => Math.abs(x) < 5e-4 ? 0 : x;
+    const avis = !tout ? "Je regarde les prix, j’arrive." : !mieux.length ? "Sur le passé, aucun bot n’a rapporté plus que tout acheter et garder. Regarde aussi leurs pires chutes : c’est là qu’ils servent." : !moins.length ? "Sur le passé, les quatre bots ont rapporté plus que tout acheter et garder. Regarde aussi leurs pires chutes." : `Sur le passé, ${mieux.length > 1 ? liste(mieux.map(r => "le " + r.B.nom)) + " ont" : "seul le " + mieux[0].B.nom + " a"} rapporté plus que tout acheter et garder. Compare aussi les pires chutes.`;
     vue.innerHTML = `
-      ${onglets("")}<h1>Les bots</h1>
-      ${outils.jack(`${phrase}<br><span class="doux">Vrais prix, argent fictif. Chaque bot a son marché, ses règles et son propre essai.</span>`, "", "explique")}
+      <div class="tb-titre"><h1>Tableau de bord</h1><span class="tb-puce"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="13" cy="7" rx="7" ry="3"/><path d="M6 7v4c0 1.700 3.100 3 7 3s7-1.300 7-3V7M4 13.500V17c0 1.700 3.100 3 7 3 3 0 5.500-.800 6.500-2"/></svg>Argent fictif</span></div>
+      <div class="tb-haut">
+        <section class="carte tb-porte" aria-labelledby="tb-p"><div class="tb-ligne"><h2 id="tb-p">Portefeuille simulé</h2><div class="segm" role="group" aria-label="Période">${PERIODES.map(p => `<button type="button" data-p="${p[0]}" class="${p[0] === periode ? "on" : ""}" aria-pressed="${p[0] === periode}" aria-label="Sur ${p[2]}">${p[1]}</button>`).join("")}</div></div>
+          ${z ? `<div class="tb-valeur"><b>${euros(z.v.at(-1))}</b><span class="tag-gain ${cl(net(gain))}">${pc(gain, 2)}</span></div>
+          <canvas id="e-courbe" class="tb-courbe" role="img" aria-label="Les quatre bots sur ${nomP} : ${pc(gain, 2)}. Tout garder : ${pc(gainG, 2)}."></canvas>
+          <p class="bot-leg"><span><i class="bo"></i>Les 4 bots</span><span><i class="bt"></i>Tout garder, ${pc(gainG, 2)}</span></p>
+          <p class="bot-note">${euros(DEPART)} partagés en quatre il y a ${nomP}, rejoués sur les vrais prix, frais compris. Le change du dollar n’est pas compté.${z.vieux.length ? ` ${z.vieux.map(r => r.B.court + " : derniers prix du " + jourLong(r.T[r.i])).join(", ")}, compté sans changement depuis.` : ""}</p>` : `<p class="doux tb-attente">Les prix arrivent…</p>`}
+        </section>
+        <section class="tb-lynx"><div><h2>Le conseil du lynx</h2><p>${avis}</p><button type="button" class="tb-lien" id="tb-va">Comparer les bots <span aria-hidden="true">→</span></button></div><img src="images/lynx-${!z ? "reflechit" : gain > 0 && gain > gainG ? "content" : gain < 0 ? "reflechit" : "explique"}-buste.webp" alt=""></section>
+      </div>
+      <h2 class="tb-sous">Mes bots</h2>
+      <div class="tb-bots">${ids.map((id, k) => { const B = BOTS[id], r = R[k], g = z ? net(z.S[prets.indexOf(r)].v.at(-1) - 1) : 0; return `<a class="carte tb-bot" href="#/${id}"><span class="tb-nom"><i aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES[id]}</svg></i><b>${B.court}</b></span>
+        ${z && z.vieux.includes(r) ? `<span class="doux tb-vieux">Prix du ${jourLong(r.T[r.i])}, les nouveaux n’arrivent pas pour l’instant.</span>` : z ? `<canvas data-mini="${prets.indexOf(r)}" aria-hidden="true"></canvas><span class="tb-gain ${cl(g)}">${pc(g, 2)}</span>` : `<span class="doux">Les prix arrivent…</span>`}
+        ${r ? `<span class="tb-fait">${majuscule(r.phrase)}.</span><span class="bot-bas"><span>${r.E ? `Ton essai : <b class="${cl(r.bl.gain)}">${pc(r.bl.gain, 1)}</b>` : "Essai pas commencé"}</span></span>` : ""}</a>`; }).join("")}</div>
       ${pointDuJour(prets)}
-      <div class="bots-grille">${ids.map((id, k) => { const B = BOTS[id], r = R[k]; return `<a class="carte bot-carte" href="#/${id}">
-        <span class="bot-carte-tete"><b>${B.nom}</b><small>${majuscule(B.quoi)}</small></span>
-        ${!r ? `<span class="doux">Les prix arrivent…</span>` : `<span class="bot-fait">${majuscule(r.phrase)}.</span>
-        <span class="bot-duel"><span><small>Le bot, par an</small><b class="${cl(r.bp.an)}">${pc(r.bp.an)}</b></span><span><small>${garder(r)}, par an</small><b class="${cl(r.bg.an)}">${pc(r.bg.an)}</b></span></span>
-        <span class="bot-duel"><span><small>Pire chute du bot</small><b>${pc(r.bp.chute)}</b></span><span><small>Pire chute en gardant</small><b>${pc(r.bg.chute)}</b></span></span>
-        <span class="bot-duel"><span><small>Finir un an en gain</small><b>${sur100(futurs(r, 1, false).bot.gain)}</b></span><span><small>En gardant</small><b>${sur100(futurs(r, 1, false).garder.gain)}</b></span></span>
-        <span class="bot-bas"><span>${r.E ? `Essai : <b class="${cl(r.bl.gain)}">${pc(r.bl.gain, 1)}</b>` : "Essai pas commencé"}</span><span>${r.score} sur ${r.cond.length} validés</span></span>`}
-      </a>`; }).join("")}</div>
-      <a class="carte bot-carte at-trader" href="#/trader"><span class="bot-carte-tete"><b>Bot Trader</b><small>112 actions, et les 11 outils enchaînés tout seul</small></span><span>Chaque soir il cherche, prépare, vérifie, achète et vend. Tu vois chaque étape.</span></a>
+      ${tout ? `<section class="carte" id="comparer"><h2>Bot ou garder ?</h2><p class="bot-note">« Garder », c’est tout acheter le premier jour et ne plus rien faire. C’est l’adversaire à battre : si un bot rapporte moins, il n’a d’intérêt que s’il chute beaucoup moins fort et que ça compte pour toi.</p>
+        <div class="table-defil"><table class="bot-table tb-table"><thead><tr><th scope="col">Le bot</th><th scope="col">Par an</th><th scope="col">En gardant</th><th scope="col">Pire chute</th><th scope="col">En gardant</th><th scope="col">Finir un an en gain</th><th scope="col">En gardant</th><th scope="col">Preuves</th></tr></thead><tbody>${prets.map(r => { const f = futurs(r, 1, false); return `<tr><td><a href="#/${r.id}">${r.B.nom}</a><small>${majuscule(r.B.quoi)}</small></td><td><b class="${cl(r.bp.an)}">${pc(r.bp.an)}</b></td><td>${pc(r.bg.an)}</td><td><b>${pc(r.bp.chute)}</b></td><td>${pc(r.bg.chute)}</td><td><b>${sur100(f.bot.gain)}</b></td><td>${sur100(f.garder.gain)}</td><td>${r.score} sur ${r.cond.length}</td></tr>`; }).join("")}</tbody></table></div>
+        <p class="doux petit">Pour les cryptos, « garder » veut dire garder du Bitcoin. Périodes : cryptos depuis 2018, ETF depuis 2014, matières et actions depuis 2009. Frais compris. « Finir un an en gain » vient de 10\u00a0000 années fabriquées avec des morceaux de ce passé. Rien ne dit que la suite lui ressemblera.</p></section>` : ""}
+      <div class="tb-suite">
+        <a class="carte bot-carte at-trader" href="#/trader"><span class="bot-carte-tete"><b>Bot Trader</b><small>112 actions, et les 11 outils enchaînés tout seul</small></span><span>Chaque soir il cherche, prépare, vérifie, achète et vend. Tu vois chaque étape.</span></a>
+        <a class="carte bot-carte at-trader" href="#/analyste"><span class="bot-carte-tete"><b>L’analyste</b><small>Pour ce que tu as déjà</small></span><span>Racheter, garder ou vendre, et combien remettre. Avec le bulletin de la semaine sur 112 actions.</span></a>
+        <a class="carte bot-carte at-trader" href="#/labo"><span class="bot-carte-tete"><b>Le labo</b><small>Fabrique ton propre bot</small></span><span>Choisis les marchés, change les règles et regarde tout de suite ce que ça donne. Tu peux garder tes bots et les mettre à l’essai.</span></a>
+      </div>
       <section class="carte"><h2>Les 11 outils, pour le faire toi-même</h2>${window.JB_ATELIER.carteOutils()}</section>
-      <a class="carte bot-carte at-trader" href="#/analyste"><span class="bot-carte-tete"><b>L’analyste</b><small>Ton conseiller pour ce que tu as déjà</small></span><span>Racheter, garder ou vendre, et combien remettre. Avec le bulletin de la semaine sur 112 actions.</span></a>
-      <a class="carte bot-carte at-trader" href="#/labo"><span class="bot-carte-tete"><b>Le labo</b><small>Fabrique ton propre bot</small></span><span>Choisis les marchés, change les règles et regarde tout de suite ce que ça donne. Tu peux garder tes bots et les mettre à l’essai.</span></a>
-      <section class="carte"><h2>Comment lire ces chiffres</h2>
-        <p>« Garder », c’est tout acheter le premier jour et ne plus rien faire. C’est l’adversaire à battre : si un bot rapporte moins, il n’a d’intérêt que s’il chute beaucoup moins fort et que ça compte pour toi.</p>
-        <p class="doux petit">Périodes : cryptos depuis 2018, ETF depuis 2014, matières et actions depuis 2009. Frais compris. « Finir un an en gain » vient de 10\u00a0000 années fabriquées avec des morceaux de ce passé. Rien ne dit que la suite lui ressemblera.</p></section>
       <p class="avertissement">Argent fictif, vrais prix. Aucun bot n’est relié à un compte. Jack Desk sert à tester, ce n'est pas un conseil en investissement.</p>`;
-    vue._traces = null; if (prets.length === ids.length) { reglages.vu = Date.now(); sauveReglages(); }
+    vue._traces = () => { if (!z || !vue.querySelector("#e-courbe")) return; aire(vue.querySelector("#e-courbe"), z.v, z.g, z.t0, z.t1); vue.querySelectorAll("[data-mini]").forEach(c => mini(c, z.S[+c.dataset.mini].v)); };
+    vue._traces(); document.fonts && document.fonts.ready.then(() => vue._traces && vue._traces());
+    vue.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { periode = +b.dataset.p; const y = scrollY; dessineEnsemble(vue); scrollTo(0, y); vue.querySelector(`[data-p="${periode}"]`).focus({ preventScroll: true }); });
+    vue.querySelector("#tb-va").onclick = () => { const c = vue.querySelector("#comparer"); if (c) c.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+    if (tout) { reglages.vu = Date.now(); sauveReglages(); }
     vue.querySelectorAll("[data-va]").forEach(a => a.addEventListener("click", () => { choisi[a.getAttribute("href").split("/").pop()] = a.dataset.va; }));
     const f = vue.querySelector("#b-tous"); if (f) f.onsubmit = e => { e.preventDefault(); const c = borne(vue.querySelector("#b-captous").value); prets.filter(r => !r.E && r.x.connecte).forEach(r => { essais[r.id] = { cap: c, jour: r.T[r.i] }; }); outils.ecrire(CLE, essais); const y = scrollY; dessineEnsemble(vue); scrollTo(0, y); };
   }
@@ -426,7 +459,7 @@
       essais[id] = { cap: c, jour: T[dernier(r.x)] }; outils.ecrire(CLE, essais); refaire();
     };
   }
-  let redim; addEventListener("resize", () => { clearTimeout(redim); redim = setTimeout(() => { const v = document.querySelector(".vue-bot"); if (v && v._traces && v.querySelector("#b-passe")) v._traces(); }, 150); });
+  let redim; addEventListener("resize", () => { clearTimeout(redim); redim = setTimeout(() => { const v = document.querySelector(".vue-bot"); if (v && v._traces && v.querySelector("#b-passe, #e-courbe")) v._traces(); }, 150); });
 
   let tour = 0;
   window.JB_VUE_BOT = async function (vue, o, id, sous, extra) {
