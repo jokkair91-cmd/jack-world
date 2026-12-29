@@ -55,6 +55,7 @@ Remplacer le fichier de l'appli par la nouvelle version, sous le même nom (`stu
 
 Chaque projet a sa propre icône (onglet du navigateur et écran d'accueil du téléphone) : `favicon.svg`, `favicon-32.png` et `apple-touch-icon.png`, à la racine, dans `j-dj/`, `studio/` et `radio/`, et des PNG dans `newduc/`.
 
+- **29 déc. 2026, accueil en affiches** : `index.html` présente les 14 applis comme une plateforme de streaming (vedette, rangées d’affiches, fiche avec 4 écrans et une musique de 32 s, recherche, favoris, récents, « Défiler en grand »). Images, musiques et police dans `accueil/v2/`. L’ancien accueil est gardé dans `index.avant-affiches.html`.
 - **29 déc. 2026, nouveau style** : logos, emblèmes et mascottes faits avec ChatGPT, versions web dans `accueil/world/`, `radio/logo/`, `ia/app/logo/`, `sport/app/logo/`, `jeu/salle/logo/`, `prompt/logo/`, `desk/logo/`, `street/logo/` et `newduc/assets/logo/`. L'accueil passe du rouge à l'or et au bleu nuit (J0kkair le lion), Jack Radio du rose au vert fluo. Les anciens fichiers cités ci-dessous restent dans le dépôt.
 - Jack World : planète-vinyle (`jack-world-logo.svg`).
 - J-DJ : deux platines, cyan et orange.

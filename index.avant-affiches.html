@@ -1,0 +1,302 @@
+<!doctype html>
+<html class="site-jw" lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=0.8"><script>/*jack-mobile*/(function(){var BIG=0,m=document.querySelector('meta[name=viewport]');if(!m)return;var z=0.8,c=m.content.indexOf('viewport-fit')>-1?',viewport-fit=cover':'';function land(){return window.matchMedia?matchMedia('(orientation: landscape)').matches:innerWidth>innerHeight}function f(){var a=screen.width,b=screen.height,p=Math.min(a,b),g=Math.max(a,b);if(p>=700)return;var L=land(),o=L?g:p,w=Math.round(o/z);if(BIG&&L)w=Math.max(w,1180);m.setAttribute('content','width='+w+',initial-scale='+(o/w).toFixed(3)+c);if(BIG)tip(!L)}function tip(show){var d=document.getElementById('jack-tourne');if(!show){if(d)d.remove();return}if(d||sessionStorage.getItem('jackTourneVu'))return;var go=function(){if(document.getElementById('jack-tourne')||!document.body)return;d=document.createElement('div');d.id='jack-tourne';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,9,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';d.innerHTML='<div style="font-size:64px;line-height:1">&#128241;&#8635;</div><div>Tourne ton t\u00e9l\u00e9phone<br>en mode horizontal</div><div style="font-weight:400;font-size:14px;opacity:.75">Cette appli a besoin de place : en horizontal, tu vois tout l\u2019\u00e9cran.</div><button style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid #555;background:#1b1b22;color:#fff;font-size:15px">Continuer quand m\u00eame</button>';d.querySelector('button').onclick=function(){sessionStorage.setItem('jackTourneVu','1');d.remove()};document.body.appendChild(d)};document.body?go():document.addEventListener('DOMContentLoaded',go)}f();addEventListener('orientationchange',function(){setTimeout(f,250)});if(window.matchMedia)matchMedia('(orientation: landscape)').addEventListener('change',function(){setTimeout(f,250)})})();</script>
+<meta name="theme-color" content="#0b0a0d">
+<meta name="description" content="Jack World : musique, langues, chantier, Bourse, sport, budget, vidéo, jeu, manga et prompts. Quatorze univers gratuits, dans ton navigateur, sans compte.">
+<title>Jack World</title>
+<link rel="icon" href="favicon-32.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+:root{--fond:#0b0a0d;--carte:#17151b;--texte:#f5f3f4;--doux:#b4afb8;--or:#f0b63c;--trait:#ffffff1c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--fond);color:var(--texte);font:400 16px/1.5 Archivo,system-ui,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.cadre{max-width:1240px;margin:0 auto;padding:0 32px}
+.saut{position:absolute;left:12px;top:-60px;z-index:20;background:#fff;color:#000;padding:10px 14px;border-radius:8px;font-weight:700}
+.saut:focus{top:10px}
+h1,h2,h3,.marque{font-stretch:118%;font-weight:850;letter-spacing:-.02em;line-height:1.05}
+
+header{position:sticky;top:0;z-index:5;background:#0b0a0df2;border-bottom:1px solid var(--trait)}
+header .cadre{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.marque{display:flex;align-items:center;flex:none}.marque img{display:block;height:50px;width:auto}
+nav{display:flex;gap:4px}
+nav a{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--doux);white-space:nowrap}
+nav a:hover{color:var(--texte);background:#ffffff12}
+
+/* La bande : tous les guides debout sur la même scène */
+.tete{background:radial-gradient(46% 70% at 78% 40%,#1d3f86 0%,#0f2350 45%,transparent 100%),linear-gradient(transparent,#0c1a3a);border-bottom:1px solid var(--trait);overflow:hidden}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:end;padding-top:20px}
+.intro>div{align-self:center}.intro p{margin-top:20px}
+.chef{justify-self:center;height:370px;width:auto;margin-bottom:-26px;filter:drop-shadow(0 0 1px #ffd98a99) drop-shadow(0 14px 18px #000a)}
+h1{font-size:clamp(34px,4.6vw,60px);font-weight:900;line-height:1}
+h1 em{font-style:normal;color:var(--or)}
+.intro p{color:#d5dbe8;font-size:17px;max-width:44ch}
+.reprendre{display:inline-block;margin-top:16px;padding:11px 18px;border-radius:10px;background:var(--or);color:#1a1204;font-weight:700;text-decoration:none}
+.reprendre[hidden]{display:none}
+.bande{list-style:none;display:flex;align-items:flex-end;justify-content:space-between;height:276px;padding-top:20px;position:relative}
+.bande li{flex:1 1 0;min-width:0}
+.bande a{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.bande img{height:calc(178px * var(--t));width:auto;max-width:none;filter:drop-shadow(0 0 1px #fff6) drop-shadow(0 8px 10px #0009);transform-origin:50% 100%;transition:transform .25s}
+.bande a:hover img,.bande a:focus-visible img{transform:scale(1.07)}
+.bande span{display:block;text-align:center;font-size:12.5px;line-height:1.3;color:#c9d3ea;padding:10px 0 16px;white-space:nowrap}
+.bande b{display:block;color:#fff;font-size:14.5px}
+
+.famille{padding-top:56px}
+h2{font-size:30px}
+.famille h2{margin-bottom:18px}
+.cartes{display:grid;gap:20px}
+.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.carte{position:relative;display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--trait);border-radius:18px;overflow:hidden;transition:border-color .2s}
+.carte:hover{border-color:#ffffff66}
+.image{position:relative;height:220px;background:#1f1c24 center/cover no-repeat;overflow:hidden}
+.image .logo{position:absolute;left:18px;top:50%;width:44%;max-height:60%;object-fit:contain;transform:translateY(-50%);filter:drop-shadow(0 4px 10px #000)}
+.image:has(.logo):before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0000 70%)}
+.image .perso{position:absolute;right:16px;bottom:-6px;height:92%;max-width:50%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 14px #000a);transform-origin:50% 100%;transition:transform .25s}
+.carte:hover .perso{transform:scale(1.05)}
+.n4 .image .logo{left:14px;top:26px;width:52%;transform:none}
+.n4 .image .perso{height:80%;right:10px}
+.texte{flex:1;display:flex;flex-direction:column;padding:18px 18px 16px}
+h3{font-size:21px}
+.ouvre{text-decoration:none}
+.ouvre:after{content:"";position:absolute;inset:0;border-radius:18px} /* toute la carte ouvre l'appli */
+.ouvre:focus-visible{outline:0}.carte:has(.ouvre:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.texte p{color:var(--doux);font-size:15px;margin:8px 0 16px}
+.bas{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.bouton{display:inline-block;padding:9px 18px;border-radius:10px;background:var(--or);color:#1a1204;font-weight:700;font-size:15px;text-decoration:none}
+.carte:hover .bouton,a.bouton:hover,.reprendre:hover{background:#ffd06a}
+.site{white-space:nowrap;position:relative;z-index:1;padding:9px 6px;font-size:14px;font-weight:600;color:var(--doux)}
+.site:hover{color:#fff}
+
+.maison{margin:64px 0 56px;border-radius:18px;overflow:hidden;border:1px solid var(--trait);background:linear-gradient(90deg,#0b0a0d33,#0b0a0d00 30%,#0b0a0dcc 60%),url(accueil/f-newduc-toit.webp) 30% 60%/cover no-repeat;min-height:340px;display:flex;align-items:center;justify-content:flex-end;padding:32px 40px;position:relative}
+.maison>img{position:absolute;left:11%;bottom:-8px;height:92%;filter:drop-shadow(0 10px 16px #000c)}
+.maison h2 img{display:block;width:100%;height:auto;margin-left:-6px}
+.maison>div{width:min(340px,100%)}
+.maison p{margin:10px 0 18px;color:#e2dde3}
+footer{border-top:1px solid var(--trait);padding:24px 0 36px;color:var(--doux);font-size:14px}
+
+@media(max-width:1080px){.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.bande{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.bande li{flex:0 0 118px}.intro{gap:20px}.chef{height:320px}}
+@media(max-width:760px){
+  html{scroll-padding-top:116px}
+  .cadre{padding:0 18px}
+  header .cadre{flex-direction:column;align-items:stretch;gap:0;height:auto;padding-top:10px}
+  nav{overflow-x:auto;margin:0 -18px;padding:4px 10px 8px;scrollbar-width:none}
+  nav a{padding:10px 9px}
+  .intro{grid-template-columns:minmax(0,1fr) auto;gap:4px;padding-top:26px}
+  .chef{height:230px;margin:0 -14px -14px 0}
+  .marque img{height:44px}
+  h1{font-size:clamp(23px,6.6vw,44px)}
+  .bande{overflow-x:auto;justify-content:flex-start;gap:6px;height:274px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .bande li{flex:0 0 auto;min-width:122px;scroll-snap-align:center}
+  .famille{padding-top:38px}
+  h2{font-size:25px}.famille h2{margin-bottom:14px}
+  .cartes,.n3,.n4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .n3 .carte:first-child{grid-column:1/-1}
+  .image{height:170px}
+  .n3 .carte:first-child .image{height:210px}
+  .carte:not(.n3 .carte:first-child) .logo{left:10px;top:10px;width:62%;max-height:44px;object-position:0 0;transform:none;z-index:1}
+  .carte:not(.n3 .carte:first-child) .image:before{background:linear-gradient(#0009,#0000 55%)}
+  .carte:not(.n3 .carte:first-child) .perso,.n4 .image .perso{right:8px;height:76%;max-width:74%}
+  .texte{padding:14px 14px 12px}
+  h3{font-size:18px}
+  .texte p{font-size:14.5px;line-height:1.4;margin:6px 0 12px}
+  .bouton{padding:9px 13px}
+  .site{padding:9px 2px}
+  .maison{margin:44px 0 40px;min-height:0;padding:250px 20px 22px;background:linear-gradient(#0b0a0d00 160px,#0b0a0d 255px),url(accueil/f-newduc-toit.webp) 60% 0/auto 270px no-repeat,var(--fond);justify-content:flex-start}
+  .maison>img{left:50%;translate:-50% 0;top:14px;bottom:auto;height:232px}
+}
+@media(max-width:400px){.bas{flex-wrap:wrap}.bouton{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script data-jack-world-nav src="jack-world-nav.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header><div class="cadre">
+  <a class="marque" href="index.html" aria-label="Jack World, accueil"><img src="accueil/world/texte.webp" alt="" width="800" height="205"></a>
+  <nav aria-label="Familles d’applis"><a href="#musique">Musique</a><a href="#apprendre">Apprendre</a><a href="#quotidien">Au quotidien</a><a href="#evasion">Créer et s’évader</a></nav>
+</div></header>
+
+<main id="contenu" tabindex="-1">
+  <section class="tete">
+    <div class="cadre intro">
+      <div>
+        <h1>Tout l’univers Jack.<br><em>Un seul endroit.</em></h1>
+        <p>Mixe, apprends une langue, entraîne-toi, monte tes vidéos, gère ton budget ou pars à l’aventure. Gratuit, dans ton navigateur, sans compte.</p>
+        <a class="reprendre" id="reprendre" hidden></a>
+      </div>
+      <img class="chef" src="accueil/world/jokkair-2.webp" alt="J0kkair, le lion de Jack World, t’ouvre les bras" width="444" height="760">
+    </div>
+    <ul class="bande cadre" aria-label="Les guides">
+      <li><a data-app="JACK22 Studio" href="studio/studio/index.html" aria-label="Zoé, ouvrir JACK22 Studio"><img src="accueil/zoe.webp" alt="" style="--t:1"><span><b>Zoé</b>JACK22 Studio</span></a></li>
+      <li><a data-app="Jack Fusion" href="fusion/app/index.html" aria-label="Auguste, ouvrir Jack Fusion"><img src="accueil/auguste.webp" alt="" style="--t:0.97"><span><b>Auguste</b>Jack Fusion</span></a></li>
+      <li><a data-app="J-DJ" href="j-dj/console.html" aria-label="Raoul, ouvrir J-DJ"><img src="accueil/raoul.webp" alt="" style="--t:0.9"><span><b>Raoul</b>J-DJ</span></a></li>
+      <li><a data-app="Jack Radio" href="radio/studio.html" aria-label="Lola, ouvrir Jack Radio"><img src="radio/logo/lapine-1.webp" alt="" style="--t:1"><span><b>Lola</b>Jack Radio</span></a></li>
+      <li><a data-app="Jack Blabla" href="blabla/app/index.html" aria-label="Jack, ouvrir Jack Blabla"><img src="accueil/jack.webp" alt="" style="--t:0.96"><span><b>Jack</b>Jack Blabla</span></a></li>
+      <li><a data-app="JACK SPORT" href="sport/app/index.html" aria-label="Tes coachs, ouvrir JACK SPORT"><img src="accueil/coachs.webp" alt="" style="--t:1.02"><span><b>Tes coachs</b>JACK SPORT</span></a></li>
+      <li><a data-app="Jack Bours" href="bours/app/index.html" aria-label="Léon, ouvrir Jack Bours"><img src="accueil/leon.webp" alt="" style="--t:0.8"><span><b>Léon</b>Jack Bours</span></a></li>
+      <li><a data-app="Jack Bâtiment" href="batiment/app/index.html" aria-label="David, ouvrir Jack Bâtiment"><img src="accueil/david.webp" alt="" style="--t:0.88"><span><b>David</b>Jack Bâtiment</span></a></li>
+      <li><a data-app="Jack Finance" href="finance/app/index.html" aria-label="Paul, ouvrir Jack Finance"><img src="accueil/paul.webp" alt="" style="--t:0.84"><span><b>Paul</b>Jack Finance</span></a></li>
+      <li><a data-app="AI JACK" href="ia/app/index.html" aria-label="Edgar, ouvrir AI JACK"><img src="ia/app/logo/elephant-1.webp" alt="" style="--t:0.95"><span><b>Edgar</b>AI JACK</span></a></li>
+      <li><a data-app="JACK JEUX" href="jeu/salle/index.html" aria-label="Rico, ouvrir JACK JEUX"><img src="jeu/salle/logo/raton-1.webp" alt="" style="--t:0.92"><span><b>Rico</b>JACK JEUX</span></a></li>
+      <li><a data-app="Jack Prompt" href="prompt/index.html" aria-label="Émile, ouvrir Jack Prompt"><img src="prompt/logo/renard-1.webp" alt="" style="--t:0.94"><span><b>Émile</b>Jack Prompt</span></a></li>
+    </ul>
+  </section>
+
+  <div class="cadre">
+    <section class="famille" id="musique" aria-labelledby="t-musique">
+      <h2 id="t-musique">Musique</h2>
+      <div class="cartes n3">
+      <article class="carte " id="jdj">
+        <div class="image" style="background-image:url(accueil/f-jdj.webp)" aria-hidden="true"><img class="logo" src="j-dj/assets/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/raoul.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="J-DJ" href="j-dj/console.html">J-DJ</a></h3>
+          <p>Mixe sur deux platines avec Raoul et exporte ton mix.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="j-dj/index.html" aria-label="Le site J-DJ">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="studio">
+        <div class="image" style="background-image:url(accueil/f-studio.webp)" aria-hidden="true"><img class="logo" src="studio/assets/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/zoe.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="JACK22 Studio" href="studio/studio/index.html">JACK22 Studio</a></h3>
+          <p>Beat, voix, mixage : fais ton morceau avec Zoé.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="studio/index.html" aria-label="Le site JACK22 Studio">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="radio">
+        <div class="image" style="background-image:url(accueil/f-radio.webp)" aria-hidden="true"><img class="logo" src="radio/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="radio/logo/lapine-2.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Radio" href="radio/studio.html">Jack Radio</a></h3>
+          <p>46 radios rap, afro, shatta et reggaeton en direct avec Lola.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Écouter</span><a class="site" href="radio/index.html" aria-label="Le site Jack Radio">Le site</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="famille" id="apprendre" aria-labelledby="t-apprendre">
+      <h2 id="t-apprendre">Apprendre</h2>
+      <div class="cartes n4">
+      <article class="carte " id="blabla">
+        <div class="image" style="background-image:url(accueil/f-blabla.webp)" aria-hidden="true"><img class="logo" src="blabla/app/images/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/jack.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Blabla" href="blabla/app/index.html">Jack Blabla</a></h3>
+          <p>Six langues, du débutant au pro, avec Jack le perroquet.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="blabla/index.html" aria-label="Le site Jack Blabla">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="batiment">
+        <div class="image" style="background-image:url(accueil/f-batiment.webp)" aria-hidden="true"><img class="logo" src="batiment/app/images/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/david.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Bâtiment" href="batiment/app/index.html">Jack Bâtiment</a></h3>
+          <p>Les métiers du chantier avec David, examen et attestation.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="batiment/index.html" aria-label="Le site Jack Bâtiment">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="bours">
+        <div class="image" style="background-image:url(accueil/f-bours.webp)" aria-hidden="true"><img class="logo" src="bours/app/images/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/leon.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Bours" href="bours/app/index.html">Jack Bours</a></h3>
+          <p>58 leçons de Bourse et de crypto, et 10 000 € fictifs.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="bours/index.html" aria-label="Le site Jack Bours">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="desk">
+        <div class="image" style="background-image:url(accueil/f-desk.webp)" aria-hidden="true"><img class="logo" src="desk/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="desk/images/lynx-explique-buste.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Desk" href="desk/index.html">Jack Desk</a></h3>
+          <p>Des bots en argent fictif, un analyste et un labo, avec Victor.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="famille" id="quotidien" aria-labelledby="t-quotidien">
+      <h2 id="t-quotidien">Au quotidien</h2>
+      <div class="cartes n3">
+      <article class="carte " id="sport">
+        <div class="image" style="background-image:url(accueil/f-sport.webp)" aria-hidden="true"><img class="logo" src="sport/app/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/coachs.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="JACK SPORT" href="sport/app/index.html">JACK SPORT</a></h3>
+          <p>Tes coachs 3D te montrent chaque exercice, maison ou salle.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="sport/index.html" aria-label="Le site JACK SPORT">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="finance">
+        <div class="image" style="background-image:url(accueil/f-finance.webp)" aria-hidden="true"><img class="logo" src="finance/app/images/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/paul.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Finance" href="finance/app/index.html">Jack Finance</a></h3>
+          <p>Comptes, budget et épargne au même endroit, avec Paul.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="finance/index.html" aria-label="Le site Jack Finance">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="ia">
+        <div class="image" style="background-image:url(accueil/f-ia.webp)" aria-hidden="true"><img class="logo" src="ia/app/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="ia/app/logo/elephant-2.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="AI JACK" href="ia/app/index.html">AI JACK</a></h3>
+          <p>Edgar, ton IA gratuite, marche même sans Internet une fois téléchargée.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="ia/index.html" aria-label="Le site AI JACK">Le site</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="famille" id="evasion" aria-labelledby="t-evasion">
+      <h2 id="t-evasion">Créer et s’évader</h2>
+      <div class="cartes n4">
+      <article class="carte " id="fusion">
+        <div class="image" style="background-image:url(accueil/f-fusion.webp)" aria-hidden="true"><img class="logo" src="fusion/assets/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="accueil/auguste.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Fusion" href="fusion/app/index.html">Jack Fusion</a></h3>
+          <p>Monte tes vidéos, ton son et tes photos avec Auguste.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span><a class="site" href="fusion/index.html" aria-label="Le site Jack Fusion">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="jeu">
+        <div class="image" style="background-image:url(accueil/f-jeux.webp)" aria-hidden="true"><img class="logo" src="jeu/salle/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="jeu/salle/logo/raton-2.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="JACK JEUX" href="jeu/salle/index.html">JACK JEUX</a></h3>
+          <p>Course, combat, foot et aventures en 3D avec Rico.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Jouer</span><a class="site" href="jeu/index.html" aria-label="Le site JACK JEU">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="street">
+        <div class="image" style="background-image:url(accueil/f-street.webp)" aria-hidden="true"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="JACK STREET" href="street/manga-1.html">JACK STREET</a></h3>
+          <p>Le manga : une ville d’animaux au-dessus de la faille.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Lire</span><a class="site" href="street/index.html" aria-label="Le site JACK STREET">Le site</a></div>
+        </div>
+      </article>
+      <article class="carte " id="prompt">
+        <div class="image" style="background-image:url(accueil/f-prompt.webp)" aria-hidden="true"><img class="logo" src="prompt/logo/texte.webp" alt="" loading="lazy"><img class="perso" src="prompt/logo/renard-2.webp" alt="" loading="lazy"></div>
+        <div class="texte">
+          <h3><a class="ouvre" data-app="Jack Prompt" href="prompt/index.html">Jack Prompt</a></h3>
+          <p>Avec Émile, ton idée devient un prompt complet pour ChatGPT ou Kling.</p>
+          <div class="bas"><span class="bouton" aria-hidden="true">Ouvrir</span></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="maison" id="newduc" aria-labelledby="t-nd">
+      <img src="newduc/assets/logo/sillage-2.webp" alt="" loading="lazy"><div><h2 id="t-nd"><img src="newduc/assets/logo/texte.webp" alt="NEW DUC" loading="lazy"></h2><p>La maison mère de l’univers Jack, avec Sillage la loutre.</p><a class="bouton" href="newduc/index.html">Découvrir NEW DUC</a></div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="cadre"><p>Jack World, 2026</p><p>Les radios de Jack Radio appartiennent à leurs diffuseurs. Leur disponibilité peut varier selon le pays.</p></div></footer>
+<script>
+// « Reprendre » : la dernière appli ouverte depuis cette page, gardée sur cet appareil
+(() => {
+  const CLE = 'jackworld.derniere', liens = [...document.querySelectorAll('[data-app]')];
+  const montre = () => { try { const n = localStorage.getItem(CLE), l = n && liens.find(a => a.dataset.app === n); if (!l) return; const b = document.getElementById('reprendre'); b.href = l.getAttribute('href'); b.textContent = 'Reprendre ' + n; b.hidden = false; } catch (e) {} };
+  liens.forEach(a => a.addEventListener('click', () => { try { localStorage.setItem(CLE, a.dataset.app); } catch (e) {} }));
+  montre(); addEventListener('pageshow', montre);
+})();
+</script>
+</body>
+</html>
