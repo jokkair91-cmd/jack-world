@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @container (max-height:480px){#jeux{grid-template-columns:repeat(4,1fr)}#accueil{padding:12px 20px;gap:8px}#accueil h1{font-size:38px}.jeu p{display:none}.jeu img{height:34cqh}.jeu div{padding:8px 14px 12px}.jeu h2{font-size:22px}.jeu span{margin-top:6px}#jeux .gros{padding:9px 18px;min-height:44px;font-size:19px}}
 </style>
 <main id="accueil" class="ecran">
-  <div class="tete"><h1 class="mot"><img src="logo/texte.webp" alt="Jack Jeux"></h1><nav><a class="doux" href="../app/index.html">La Cassette Perdue</a><a class="doux" href="../../index.html">Jack World</a></nav></div>
+  <div class="tete"><h1 class="mot"><img src="logo/texte.webp" alt="Jack Jeux"></h1><nav><button class="doux" id="qualite" type="button" title="Qualité des graphismes">Qualité</button><a class="doux" href="../app/index.html">La Cassette Perdue</a><a class="doux" href="../../index.html">Jack World</a></nav></div>
   <div id="jeux">
     <button class="jeu" id="carte-course"><img src="img/course.jpg" alt=""><div><h2>Course</h2><p id="rec-accueil">Six voitures, trois circuits, une coupe.</p><span class="gros">Jouer</span></div></button>
     <button class="jeu" id="carte-combat"><img src="img/combat.jpg" alt=""><div><h2>Combat</h2><p>Six guerriers de Jack Street, un contre un.</p><span class="gros">Jouer</span></div></button>
@@ -170,5 +170,5 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <button id="p-reprendre" class="gros">Reprendre</button><div class="rang2"><button id="p-refaire" class="doux">Recommencer</button><button id="p-quitter" class="doux">Quitter</button></div></div></section>
 <section id="fin" class="boite" hidden><div><h2 id="r-titre"></h2><p id="r-temps"></p><ol id="classement"></ol><button id="r-suite" class="gros"></button><div class="rang2"><button id="r-refaire" class="doux">Recommencer</button><button id="r-quitter" class="doux">Changer</button></div></div></section>
 
-<script src="three.min.js"></script><script src="modeles.js"></script><script src="circuits.js"></script><script src="course.js"></script><script src="corps.js"></script><script src="monde.js"></script><script src="combat.js"></script><script src="foot.js"></script><script src="aventure.js"></script><script src="app.js"></script><script src="salles.js"></script><script src="../../jack-appli.js" defer></script>
+<script src="three.min.js"></script><script src="../moteur/jack-moteur.js"></script><script src="modeles.js"></script><script src="circuits.js"></script><script src="course.js"></script><script src="corps.js"></script><script src="monde.js"></script><script src="combat.js"></script><script src="foot.js"></script><script src="aventure.js"></script><script src="app.js"></script><script src="salles.js"></script><script src="../../jack-appli.js" defer></script>
 </body></html>

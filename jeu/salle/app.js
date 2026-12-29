@@ -6,12 +6,12 @@
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(sauv)); } catch { } };
   const tps = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0').replace('.', ',')}`;
   // ---- rendu
-  const R = new THREE.WebGLRenderer({ canvas: $('vue'), antialias: true, powerPreference: 'high-performance' }), cam = new THREE.PerspectiveCamera(60, 1, 0.3, 1400);
-  RENDU = R; R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.95; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-  let dpr = Math.min(devicePixelRatio || 1, 1.75);
+  const R = JACK.creerRendu($('vue')), cam = new THREE.PerspectiveCamera(60, 1, 0.3, 1400);
+  RENDU = R;
+  
   // téléphone tenu droit : la page est tournée d'un quart de tour, et le doigt avec
   let tourne = false; window.DOIGT = (x, y) => tourne ? [y, innerWidth - x] : [x, y];
-  const taille = () => { tourne = matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth; const w = tourne ? innerHeight : innerWidth, h = tourne ? innerWidth : innerHeight, st = document.body.style; document.body.classList.toggle('tourne', tourne); st.width = tourne ? w + 'px' : ''; st.height = tourne ? h + 'px' : ''; st.transform = tourne ? `translateX(${h}px) rotate(90deg)` : ''; R.setPixelRatio(dpr); R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset(); if (ecran === 'choix') { const p = w < 701 && h > w; cam.setViewOffset(w, h, p ? 0 : w * 0.25, p ? h * 0.33 : 0, w, h); } if (ecran === 'salle') window.SALLE.cadre(w, h); cam.updateProjectionMatrix(); };
+  const taille = () => { tourne = matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth; const w = tourne ? innerHeight : innerWidth, h = tourne ? innerWidth : innerHeight, st = document.body.style; document.body.classList.toggle('tourne', tourne); st.width = tourne ? w + 'px' : ''; st.height = tourne ? h + 'px' : ''; st.transform = tourne ? `translateX(${h}px) rotate(90deg)` : ''; R.setPixelRatio(JACK.dpr); R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset(); if (ecran === 'choix') { const p = w < 701 && h > w; cam.setViewOffset(w, h, p ? 0 : w * 0.25, p ? h * 0.33 : 0, w, h); } if (ecran === 'salle') window.SALLE.cadre(w, h); cam.updateProjectionMatrix(); };
   let ecran = 'accueil', course = null, pause = false, cmd = { dir: 0, gaz: 0, frein: 0, der: false }, coupe = null, garage = null, tactile = matchMedia('(pointer:coarse)').matches;
   const PIL = () => VOITURES.find(p => p.id === sauv.voiture) || VOITURES[0];
 
@@ -107,9 +107,12 @@
     }
     R.render(sc, cam);
   };
-  const boucle = n => { requestAnimationFrame(boucle); const dt = Math.min(0.1, (n - der) / 1000 || 0); der = n; if (window.ARRET) return; image(dt); if ((ecran === 'hud' && !pause) || (ecran === 'salle' && window.SALLE.enJeu())) { nim++; if (dt > 0.026) lent++; if (nim > 120) { if (lent > 60) { if (dpr > 1) { dpr = Math.max(1, dpr * 0.8); taille(); } else if (R.shadowMap.enabled) { R.shadowMap.enabled = false; const sc = course ? course.sc : window.SALLE.scene(); sc.userData.lumiere.castShadow = false; sc.traverse(o => o.material && (o.material.needsUpdate = true)); } else if (dpr > 0.7) { dpr = 0.7; taille(); } } nim = lent = 0; } } };
+  const boucle = n => { requestAnimationFrame(boucle); const dt = Math.min(0.1, (n - der) / 1000 || 0); der = n; if (window.ARRET) return; image(dt); if ((ecran === 'hud' && !pause) || (ecran === 'salle' && window.SALLE.enJeu())) JACK.mesurer(dt, course ? course.sc : window.SALLE.scene(), taille); };
   const VIG = { portraits: Object.fromEntries(VOITURES.map(v => [v.id, `img/${v.id}.png`])) };
-  construire(CIRCUITS[0]); addEventListener('resize', taille); iconeSon(); accueil(); requestAnimationFrame(boucle);
+  construire(CIRCUITS[0]); addEventListener('resize', taille); addEventListener('jack-qualite', taille); iconeSon(); accueil(); requestAnimationFrame(boucle);
+  { const b = $('qualite'), noms = { auto: 'Auto', rapide: 'Rapide', equilibre: 'Équilibré', beau: 'Beau' }, suite = ['auto', 'rapide', 'equilibre', 'beau'];
+    const ecrit = () => { b.textContent = 'Qualité : ' + (JACK.choix === 'auto' ? 'Auto (' + JACK.NIVEAUX[JACK.niveau].nom + ')' : noms[JACK.choix]); };
+    if (b) { ecrit(); b.onclick = () => { JACK.regler(suite[(suite.indexOf(JACK.choix) + 1) % suite.length], course ? course.sc : window.SALLE?.scene?.()); ecrit(); }; addEventListener('jack-qualite', ecrit); } }
   window.APP = { couche, R, cam, sauv, garder, note, audio, accueil, montrer, iconeSon, tps, ext: () => ac && { ac, maitre } };
   window.JJ = { R, cam, image, lancer, versChoix, resultats, get course() { return course; }, sauv, cmd };
 }
