@@ -7,7 +7,8 @@
   const script = document.currentScript;
   const base = new URL('.', script.src);
   const relative = decodeURIComponent(location.pathname.slice(base.pathname.length));
-  const current = relative.startsWith('newduc/') ? 'nd' : relative.startsWith('studio/') ? 'studio' : relative.startsWith('j-dj/') ? 'dj' : relative.startsWith('radio/') ? 'radio' : relative.startsWith('blabla/') ? 'blabla' : relative.startsWith('fusion/') ? 'fusion' : relative.startsWith('finance/') ? 'finance' : relative.startsWith('bours/') ? 'bours' : relative.startsWith('desk/') ? 'desk' : relative.startsWith('street/') ? 'street' : relative.startsWith('batiment/') ? 'batiment' : relative.startsWith('ia/') ? 'ia' : relative.startsWith('jeu/') ? 'jeu' : relative.startsWith('sport/') ? 'sport' : 'home';
+  if(document.getElementById('jack-world-navigation') || window.self!==window.top)return;
+  const current = relative.startsWith('prompt/') ? 'prompt' : relative.startsWith('newduc/') ? 'nd' : relative.startsWith('studio/') ? 'studio' : relative.startsWith('j-dj/') ? 'dj' : relative.startsWith('radio/') ? 'radio' : relative.startsWith('blabla/') ? 'blabla' : relative.startsWith('fusion/') ? 'fusion' : relative.startsWith('finance/') ? 'finance' : relative.startsWith('bours/') ? 'bours' : relative.startsWith('desk/') ? 'desk' : relative.startsWith('street/') ? 'street' : relative.startsWith('batiment/') ? 'batiment' : relative.startsWith('ia/') ? 'ia' : relative.startsWith('jeu/') ? 'jeu' : relative.startsWith('sport/') ? 'sport' : 'home';
   // Pages d'appli : les sites s'ouvrent dans un nouvel onglet pour ne pas fermer l'appli
   const preserve = /^(studio\/studio\/|j-dj\/console\.html|radio\/studio\.html|blabla\/app\/|fusion\/app\/|finance\/app\/|bours\/app\/|desk\/|batiment\/app\/|ia\/app\/|jeu\/app\/|jeu\/retro\/|sport\/app\/)/.test(relative);
   // Dans les applis : pas de languette, elle n'apparaît que sur les sites.
@@ -29,6 +30,7 @@
     ['jeu','JACK JEUX','jeu/index.html','jeu/salle/logo/embleme.webp'],
     ['sport','JACK SPORT','sport/index.html','sport/app/logo/embleme.webp'],
     ['street','JACK STREET','street/index.html','street/logo/embleme.webp'],
+    ['prompt','Jack Prompt','prompt/index.html','prompt/logo/renard-1.webp'],
   ];
   const ici = destinations.find(([id]) => id === current) || destinations[0];
   const host = document.createElement('div');
