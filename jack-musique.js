@@ -67,6 +67,8 @@ button.off{opacity:.7}
     else if (audio.dataset.reprendre && !coupee) { delete audio.dataset.reprendre; lance(); }
   });
 
+  // Une vidéo ou un autre son de la page démarre : la musique se met en pause (sans être coupée pour de bon).
+  document.addEventListener('play', e => { if (e.target !== audio && !audio.paused) audio.pause(); }, true);
   const pret = () => {
     document.body.append(host); montre();
     if (coupee) return;
