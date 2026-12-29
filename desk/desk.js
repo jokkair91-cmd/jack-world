@@ -2,7 +2,7 @@
 (function () {
   const vue = document.getElementById("vue");
   function ecrire(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) { alert("Ton navigateur refuse d’enregistrer. Tes essais seront perdus en fermant la page."); } }
-  const jack = (html, classe, pose) => `<div class="jack"><img src="images/lynx-tete-${{ hausse: "content", reflechit: "reflechit" }[pose] || "explique"}.webp" alt="" class="jack-avatar"><div class="jack-bulle"><b>Lynx</b><div>${html}</div></div></div>`;
+  const jack = (html, classe, pose) => `<div class="jack"><img src="images/lynx-tete-${{ hausse: "content", reflechit: "reflechit" }[pose] || "explique"}.webp" alt="" class="jack-avatar"><div class="jack-bulle"><b>Victor</b><div>${html}</div></div></div>`;
   function route() {
     const h = location.hash.replace(/^#\/?/, "").replace(/^bot\/?/, "").split("/").map(decodeURIComponent), v = ["trader", "analyste", "outils", "labo"].includes(h[0]) ? h[0] : "bots";
     document.querySelectorAll("#nav a").forEach(a => { const on = a.dataset.v === v; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });

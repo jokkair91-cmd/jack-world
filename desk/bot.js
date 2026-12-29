@@ -332,7 +332,7 @@
           <p class="bot-leg"><span><i class="bo"></i>Les 4 bots</span><span><i class="bt"></i>Tout garder, ${pc(gainG, 2)}</span></p>
           <p class="bot-note">${euros(DEPART)} partagés en quatre il y a ${nomP}, rejoués sur les vrais prix, frais compris. Le change du dollar n’est pas compté.${z.vieux.length ? ` ${z.vieux.map(r => r.B.court + " : derniers prix du " + jourLong(r.T[r.i])).join(", ")}, compté sans changement depuis.` : ""}</p>` : `<p class="doux tb-attente">Les prix arrivent…</p>`}
         </section>
-        <section class="tb-lynx"><div><h2>Le conseil du lynx</h2><p>${avis}</p><button type="button" class="tb-lien" id="tb-va">Comparer les bots <span aria-hidden="true">→</span></button></div><img src="images/lynx-${!z ? "reflechit" : gain > 0 && gain > gainG ? "content" : gain < 0 ? "reflechit" : "explique"}-buste.webp" alt=""></section>
+        <section class="tb-lynx"><div><h2>Le conseil de Victor</h2><p>${avis}</p><button type="button" class="tb-lien" id="tb-va">Comparer les bots <span aria-hidden="true">→</span></button></div><img src="images/lynx-${!z ? "reflechit" : gain > 0 && gain > gainG ? "content" : gain < 0 ? "reflechit" : "explique"}-buste.webp" alt=""></section>
       </div>
       <h2 class="tb-sous">Mes bots</h2>
       <div class="tb-bots">${ids.map((id, k) => { const B = BOTS[id], r = R[k], g = z ? net(z.S[prets.indexOf(r)].v.at(-1) - 1) : 0; return `<a class="carte tb-bot" href="#/${id}"><span class="tb-nom"><i aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES[id]}</svg></i><b>${B.court}</b></span>

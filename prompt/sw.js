@@ -1,5 +1,5 @@
 // JACK PROMPT : garde l'appli en mémoire pour qu'elle s'ouvre aussi sans connexion. Réseau d'abord.
-const CACHE = 'jackworld-prompt-2026-12-29-b';
+const CACHE = 'jackworld-prompt-2026-12-29-c';
 const DEPART = ['index.html', 'manifest.webmanifest', 'app.js', 'logo/texte.webp', 'logo/titre.webp', 'logo/renard-buste.webp'];
 
 self.addEventListener('install', event => {
