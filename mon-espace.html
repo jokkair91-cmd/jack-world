@@ -89,7 +89,7 @@ main h2.alb{grid-column:1/-1;font-size:18px;margin:8px 0 0}
 <div id="tools" hidden><button class="add">＋ Ajouter des fichiers</button><input hidden type="file" multiple id="upload"><p>Garde cet onglet ouvert pour écouter la musique.</p><output role="status"></output></div>
 <dialog><form method="dialog"><h2>Mon espace</h2><label>Ton prénom<input id="nickname" maxlength="24"></label><button class="add2" value="ok">Enregistrer</button> <button value="cancel">Fermer</button></form><button id="clear">Effacer l’historique</button></dialog>
 <main></main>
-<footer><div><small>LECTEUR LOCAL</small><b id="track">Écoute l’album Jack World</b></div><button id="prev" aria-label="Précédent">⏮</button><audio controls></audio><button id="next" aria-label="Suivant">⏭</button></footer>
+<footer><div><small>LECTEUR LOCAL</small><b id="track">Ajoute un fichier audio</b></div><button id="prev" aria-label="Précédent">⏮</button><audio controls></audio><button id="next" aria-label="Suivant">⏭</button></footer>
 <script>
 'use strict';
 const {apps,names,logos,base,key}={"apps": {"nd": ["newduc/index.html", "Découvrir NEW DUC", ""], "dj": ["j-dj/index.html", "Mixer sur deux platines", "musique dj raoul"], "studio": ["studio/index.html", "Créer un morceau", "musique beat voix zoé"], "radio": ["radio/index.html", "Écouter la radio", "musique lola"], "blabla": ["blabla/index.html", "Apprendre une langue", "anglais espagnol jack"], "batiment": ["batiment/index.html", "Découvrir les métiers du bâtiment", "chantier david"], "bours": ["bours/index.html", "Apprendre la bourse", "crypto léon"], "desk": ["desk/index.html", "Simuler des stratégies de trading", "bots victor"], "sport": ["sport/index.html", "Suivre un entraînement", "fitness musculation coach"], "finance": ["finance/index.html", "Gérer mon budget", "épargne argent paul"], "ia": ["ia/index.html", "Discuter avec Edgar", "intelligence artificielle"], "fusion": ["fusion/index.html", "Monter des vidéos", "montage vidéo photo auguste"], "jeu": ["jeu/index.html", "Jouer en 3D", "course foot rico"], "street": ["street/index.html", "Lire le manga", "bd animaux"], "prompt": ["prompt/index.html", "Écrire un prompt", "chatgpt kling émile"]}, "names": {"home": "Accueil Jack World", "nd": "NEW DUC", "studio": "JACK22 Studio", "dj": "J-DJ", "radio": "Jack Radio", "blabla": "Jack Blabla", "fusion": "Jack Fusion", "finance": "Jack Finance", "bours": "Jack Bours", "desk": "Jack Desk", "batiment": "Jack Bâtiment", "ia": "AI JACK", "jeu": "JACK JEUX", "sport": "JACK SPORT", "street": "JACK STREET", "prompt": "Jack Prompt"}, "logos": {"home": "accueil/world/embleme.webp", "nd": "newduc/assets/logo/embleme.webp", "studio": "studio/assets/logo/embleme.webp", "dj": "j-dj/assets/logo/embleme.webp", "radio": "radio/scenes/logo-icone.webp", "blabla": "blabla/app/images/logo/embleme.webp", "fusion": "fusion/assets/logo/embleme.webp", "finance": "finance/app/images/logo/embleme.webp", "bours": "bours/app/images/logo/embleme.webp", "desk": "desk/logo/embleme.webp", "batiment": "batiment/app/images/logo/embleme.webp", "ia": "ia/app/logo/embleme.webp", "jeu": "jeu/salle/logo/embleme.webp", "sport": "sport/app/logo/embleme.webp", "street": "street/logo/embleme.webp", "prompt": "prompt/logo/renard-1.webp"}, "base": "./", "key": "jackcore.v1"};
@@ -125,9 +125,6 @@ function draw(){
  b.onclick=()=>{state.fav=fav?state.fav.filter(x=>x!==id):[...state.fav,id];save();draw()};
  main.append(row);
  }
- if(mode===3){const h=document.createElement('h2');h.className='alb';h.textContent='L’album Jack World';main.append(h);
- for(const t of ALBUM){if(!norm(t.name+' '+t.app).includes(norm(q.value)))continue;const row=document.createElement('article');row.innerHTML='<div class="line"><div><b></b><small></small></div></div><button>▶</button>';row.querySelector('b').textContent=t.name;row.querySelector('small').textContent=t.app+' · 32 s';const b=row.querySelector('button');b.title='Écouter';b.setAttribute('aria-label','Écouter '+t.name);b.onclick=()=>play(t);main.append(row)}
- if(files.length){const h2=document.createElement('h2');h2.className='alb';h2.textContent='Mes fichiers';main.append(h2)}}
  if(mode===3)for(const item of files){
  const f=item.file;if(!norm(f.name).includes(norm(q.value)))continue;
  const row=document.createElement('article');
@@ -144,16 +141,16 @@ function draw(){
  main.append(row);
  }
  if(!main.children.length)main.textContent=q.value?'Aucun résultat.':['','Clique sur ☆ pour ajouter un favori.','Tes dernières applis apparaîtront ici.','Ajoute de la musique, des images ou des documents.'][mode];
- $('#prev').disabled=$('#next').disabled=false;
+ $('#prev').disabled=$('#next').disabled=!files.some(isAudio);
 }
 function message(s){$('output').textContent=s}
-const ALBUM=[{"id": "album-01", "url": "album/01.mp3", "name": "Minuit sur les platines", "app": "J-DJ"}, {"id": "album-02", "url": "album/02.mp3", "name": "Rouge studio", "app": "JACK22-Studio"}, {"id": "album-03", "url": "album/03.mp3", "name": "Fréquence solaire", "app": "Radio"}, {"id": "album-04", "url": "album/04.mp3", "name": "Passeport", "app": "Blabla"}, {"id": "album-05", "url": "album/05.mp3", "name": "Chantier de nuit", "app": "Batiment"}, {"id": "album-06", "url": "album/06.mp3", "name": "Première mise", "app": "Bours"}, {"id": "album-07", "url": "album/07.mp3", "name": "Sous la glace", "app": "Desk"}, {"id": "album-08", "url": "album/08.mp3", "name": "Dernière série", "app": "Sport"}, {"id": "album-09", "url": "album/09.mp3", "name": "En équilibre", "app": "Finance"}, {"id": "album-10", "url": "album/10.mp3", "name": "Mémoire vive", "app": "AI-Jack"}, {"id": "album-11", "url": "album/11.mp3", "name": "Chambre noire", "app": "Fusion"}, {"id": "album-12", "url": "album/12.mp3", "name": "Dernier tour", "app": "Jeux"}, {"id": "album-13", "url": "album/13.mp3", "name": "Les toits de Kanzora", "app": "Street"}, {"id": "album-14", "url": "album/14.mp3", "name": "L’encre bleue", "app": "Prompt"}];
+const ALBUM=[];
 const isAudio=x=>!!x.url||x.file.type.startsWith('audio/')||/\.(mp3|wav|m4a|flac|ogg)$/i.test(x.file.name);
 function stop(){audio.pause();if(audio.src.startsWith('blob:'))URL.revokeObjectURL(audio.src);audio.removeAttribute('src');audio.load();playing=null;$('#track').textContent='Choisis un morceau'}
 function play(x){stop();playing=x.id;audio.src=x.url||URL.createObjectURL(x.file);$('#track').textContent=x.url?x.name+' · '+x.app:x.file.name;audio.play().catch(e=>{if(e.name!=='AbortError')message('Lecture impossible. Vérifie le format audio.')})}
 function step(n){const tracks=[...ALBUM,...files.filter(isAudio)],i=tracks.findIndex(x=>x.id===playing);if(tracks.length)play(tracks[i<0?0:(i+n+tracks.length)%tracks.length])}
 $('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
-audio.onended=()=>step(1);
+audio.onended=()=>{if(files.filter(isAudio).at(-1)?.id!==playing)step(1)};
 function write(fn){return new Promise((ok,no)=>{const t=db.transaction('files','readwrite');t.oncomplete=ok;t.onabort=no;fn(t.objectStore('files'))})}
 const add=$('.add');add.disabled=true;add.onclick=()=>$('#upload').click();
 $('#upload').onchange=async e=>{
