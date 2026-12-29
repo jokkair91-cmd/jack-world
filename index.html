@@ -61,8 +61,6 @@ h2{font-size:30px}
 .image .perso{position:absolute;right:16px;bottom:-6px;height:92%;max-width:50%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 14px #000a);transform-origin:50% 100%;transition:transform .25s}
 .carte:hover .perso{transform:scale(1.05)}
 .n4 .image .logo{left:14px;top:26px;width:52%;transform:none}
-.n4 .image .logo.seul{width:auto;max-width:none;left:50%;translate:-50% 0;top:auto;bottom:14px;height:58px;max-height:none}
-.image:has(.seul):before{background:linear-gradient(#0000 45%,#000c)!important;display:block!important}
 .n4 .image .perso{height:80%;right:10px}
 .texte{flex:1;display:flex;flex-direction:column;padding:18px 18px 16px}
 h3{font-size:21px}
@@ -102,8 +100,7 @@ footer{border-top:1px solid var(--trait);padding:24px 0 36px;color:var(--doux);f
   .n3 .carte:first-child{grid-column:1/-1}
   .image{height:170px}
   .n3 .carte:first-child .image{height:210px}
-  .carte:not(.n3 .carte:first-child) .logo:not(.seul){left:10px;top:10px;width:62%;max-height:44px;object-position:0 0;transform:none;z-index:1}
-  .n4 .image .logo.seul{display:block;height:auto;width:82%}
+  .carte:not(.n3 .carte:first-child) .logo{left:10px;top:10px;width:62%;max-height:44px;object-position:0 0;transform:none;z-index:1}
   .carte:not(.n3 .carte:first-child) .image:before{background:linear-gradient(#0009,#0000 55%)}
   .carte:not(.n3 .carte:first-child) .perso,.n4 .image .perso{right:8px;height:76%;max-width:74%}
   .texte{padding:14px 14px 12px}
@@ -268,7 +265,7 @@ footer{border-top:1px solid var(--trait);padding:24px 0 36px;color:var(--doux);f
         </div>
       </article>
       <article class="carte " id="street">
-        <div class="image" style="background-image:url(accueil/f-street.webp)" aria-hidden="true"><img class="logo seul" src="street/logo/texte.webp" alt="" loading="lazy"></div>
+        <div class="image" style="background-image:url(accueil/f-street.webp)" aria-hidden="true"></div>
         <div class="texte">
           <h3><a class="ouvre" data-app="JACK STREET" href="street/manga-1.html">JACK STREET</a></h3>
           <p>Le manga : une ville d’animaux au-dessus de la faille.</p>
