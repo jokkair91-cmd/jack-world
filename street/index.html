@@ -6,94 +6,77 @@
 <script data-jack-world-nav src="../jack-world-nav.js" defer></script></head><body>
 <nav class="haut" aria-label="JACK STREET"><div class="w"><a href="index.html" aria-current=page class="marque"><img src="logo/embleme.webp" alt=""><img src="logo/texte.webp" alt="JACK STREET"></a><a href="manga-1.html">Lire</a><a href="#video">Vidéo</a><a href="chapitre-1.html">Le script</a><a href="univers.html">L’univers</a><a href="../index.html">Jack World</a></div></nav>
 <style>
-.haut .marque{display:flex;align-items:center;gap:8px}.haut .marque img{height:46px;width:auto}.haut .marque img+img{height:32px}
-/* une */
-.une{background:var(--nuit);color:#fff;position:relative}.une picture{display:block;background:radial-gradient(#2a0d0e,#100909 70%)}
-.une img.couv{display:block;width:100%;max-width:1400px;height:auto;margin:0 auto}
-.une .w{padding-block:10px 56px;text-align:center}.une h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.une p{max-width:56ch;font-size:clamp(18px,2.4vw,22px);margin:6px auto 26px}.a{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.titre{font-size:clamp(28px,5vw,46px);margin:0 0 8px}.sous{margin:0 0 26px;color:#cfc6c0;max-width:60ch}
-/* diaporamas */
-.diapo{position:relative}.piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.piste::-webkit-scrollbar{display:none}
-.piste>*{flex:0 0 100%;scroll-snap-align:start;min-width:0}
-.fleches{display:flex;gap:10px;align-items:center;margin-top:16px}.fleches button{all:unset;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;border:2px solid currentColor;font-size:20px}.fleches button:hover{background:var(--rouge);border-color:var(--rouge);color:#fff}.fleches button:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
-.pts{display:flex;gap:6px;margin-left:auto}.pts i{width:22px;height:4px;background:currentColor;opacity:.3}.pts i.on{opacity:1;background:var(--rouge)}
-@media(prefers-reduced-motion:reduce){.piste{scroll-behavior:auto}}
+.haut{position:sticky;top:0;z-index:20;background:#120a0aee;backdrop-filter:blur(6px)}.haut .marque{display:flex;align-items:center;gap:8px}.haut .marque img{height:44px;width:auto}.haut .marque img+img{height:30px}
+.une{position:relative;color:#fff;background:#0b1030;min-height:min(92vh,960px);display:flex;align-items:center;overflow:hidden}
+.une picture,.une picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.une:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070a22e6 0%,#070a2299 38%,#070a2200 62%),linear-gradient(0deg,#070a22 0%,#070a2200 30%)}
+.une .w{position:relative;z-index:1;width:100%}.une .bloc{max-width:500px}
+.une .masque{display:block;width:clamp(150px,22vw,250px);height:auto;filter:drop-shadow(0 10px 24px #000c)}.une .nom{display:block;width:clamp(240px,34vw,420px);height:auto;margin:-10px 0 14px}
+.une h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.une p{font-size:clamp(17px,2vw,20px);margin:0 0 26px;text-shadow:0 2px 10px #000}.a{display:flex;flex-wrap:wrap;gap:12px}
+.descend{display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em}.descend span{display:inline-grid;place-items:center;width:34px;height:34px;border:2px solid #fff;border-radius:50%;animation:d 1.8s ease-in-out infinite}
+@keyframes d{50%{transform:translateY(6px)}}
+@media(max-width:760px){.une{align-items:flex-end}.une picture img{object-position:50% 30%}.une:after{background:linear-gradient(0deg,#070a22 8%,#070a22cc 40%,#070a2200 70%)}.une .w{padding-bottom:40px}.une .masque{width:120px}}
+@media (prefers-reduced-motion:reduce){.descend span{animation:none}}
 </style>
 <main>
-<section class="une"><h1>JACK STREET</h1><picture><source media="(max-width:700px)" srcset="couverture-haute.webp"><img class="couv" src="couverture.webp" width="1672" height="941" alt="Le masque et le sabre de JACK STREET devant un soleil rouge" fetchpriority="high"></picture>
-<div class="w"><p>Moussa et Axel chassent des monstres sans licence, sans pouvoir et sans un sou. Ils prennent les missions dont personne ne veut. Cette fois, ils vont trouver quelque chose qu’ils n’auraient pas dû trouver.</p><div class="a"><a class="btn" href="manga-1.html">Lire le chapitre 1</a><a class="btn vide" href="#video">Voir la vidéo</a></div></div></section>
+<section class="une"><picture><source media="(max-width:760px)" srcset="decors/toits-tel.webp"><source media="(max-width:1100px)" srcset="decors/toits-p.webp"><img src="decors/toits.webp" alt="Moussa et Axel assis sur un toit enneigé de Jack Street, sous la lune" fetchpriority="high"></picture>
+<div class="w"><div class="bloc"><h1>JACK STREET</h1><img class="masque" src="logo/embleme.webp" alt=""><img class="nom" src="logo/texte.webp" alt=""><p>Moussa et Axel chassent des monstres sans licence, sans pouvoir et sans un sou. Ils prennent les missions dont personne ne veut. Cette fois, ils vont trouver quelque chose qu’ils n’auraient pas dû trouver.</p><div class="a"><a class="btn" href="manga-1.html">Lire le chapitre 1</a><a class="btn vide" href="#video">Voir la vidéo</a></div><a class="descend" href="#rokugan"><span aria-hidden="true">↓</span>Descendre dans Kanzora</a></div></div></section>
 
 <style>
-.monde{background:#000;color:#fff}.monde .piste>figure{position:relative;margin:0}.monde img{display:block;width:100%;height:clamp(380px,56vw,720px);object-fit:cover}
-.monde figcaption{position:absolute;inset:auto 0 0;padding:120px 0 30px;background:linear-gradient(#0000,#000d 65%)}.monde figcaption h2{font-size:clamp(28px,5vw,52px)}.monde figcaption p{max-width:56ch;font-size:18px;margin:8px 0 0}
-.monde .bas{position:absolute;right:0;left:0;bottom:24px;pointer-events:none}.monde .bas .w{display:flex;justify-content:flex-end}.monde .fleches{margin:0;pointer-events:auto;color:#fff}.monde .fleches button{background:#000a}
-@media(max-width:700px){.monde figcaption{padding-bottom:84px}.monde .bas .w{justify-content:flex-start}}
+.etage{position:relative;color:#fff;background:#000;min-height:min(78vh,780px);display:flex;align-items:flex-end;overflow:hidden;scroll-margin-top:60px}
+.etage>picture,.etage>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.etage:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a 0%,#0000 45%)}
+.etage .w{position:relative;z-index:1;width:100%;padding-block:0 40px}.panneau{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:end;max-width:780px;background:#0b0606e0;border-left:5px solid var(--rouge);padding:24px 26px;backdrop-filter:blur(3px)}
+.prof{font:400 clamp(56px,8vw,96px)/.8 "Dela Gothic One";color:#fff;opacity:.95;text-shadow:0 6px 20px #000}.prof small{display:block;font:700 13px "Zen Kaku Gothic New";letter-spacing:.12em;margin-top:12px;color:#ff6b66}
+.etage h2{font-size:clamp(30px,5vw,56px)}.etage p{max-width:58ch;font-size:18px;margin:8px 0 0;text-shadow:0 2px 8px #000}
+.gens{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+.gens a{display:flex;align-items:center;gap:12px;background:#ffffff10;border:1px solid #ffffff38;padding:6px 16px 6px 6px;text-decoration:none;backdrop-filter:blur(4px);min-height:48px}
+.gens a:hover{border-color:#ff5a55}.gens img{width:56px;height:56px;object-fit:cover;object-position:50% 18%;border-radius:50%;background:#f3e6cf;border:2px solid #fff}
+.gens b{display:block;font:400 17px "Dela Gothic One"}.gens small{display:block;font-size:13px;color:#e4ddd6}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .3s;pointer-events:none}.rail.on{opacity:1;pointer-events:auto}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:8px;color:#fff;text-decoration:none;font-size:12px;font-weight:700;min-height:28px}.rail a span{opacity:0;transition:opacity .2s;text-shadow:0 1px 4px #000}.rail a:hover span,.rail a[aria-current] span{opacity:1}
+.rail a i{width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:#0006}.rail a[aria-current] i{background:#ff5a55;border-color:#ff5a55;transform:scale(1.3)}
+@media(max-width:760px){.etage{min-height:auto;display:block;background:#0a0606}.etage>picture{position:relative;display:block;height:56vw}.etage:after{display:none}.etage .w{padding-block:0 32px}.panneau{grid-template-columns:1fr;border-left:0;border-top:5px solid var(--rouge);background:none;padding:22px 0 0}.prof{font-size:56px}.rail{display:none}}
 </style>
-<section class="monde diapo" aria-roledescription="diaporama" aria-label="Le monde de JACK STREET"><div class="piste" tabindex="0" id="monde"></div><div class="bas"><div class="w"><div class="fleches"><button aria-label="Lieu précédent">←</button><button aria-label="Lieu suivant">→</button><span class="pts"></span></div></div></div></section>
+<nav class="rail" aria-label="Étages de Kanzora"><a href="#rokugan"><span>Rokugan</span><i></i></a><a href="#quais"><span>Les quais</span><i></i></a><a href="#jack-street"><span>Jack Street</span><i></i></a><a href="#video"><span>Le Croissant de Lune</span><i></i></a><a href="#faille"><span>La faille</span><i></i></a></nav>
+<div id="etages"></div>
 
 <style>
-.vid{background:var(--nuit);color:#fff;padding:72px 0}.vid .w{display:grid;gap:36px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,360px)}
-.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:2px solid #ffffff2e}
-.vid ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}.vid li{border-left:4px solid var(--rouge);padding-left:12px}
-@media(max-width:760px){.vid .w{grid-template-columns:1fr}.vid video{max-width:360px;margin:auto}}
+.vid{position:relative;color:#fff;padding:64px 0;background:#1a0d06 url("decors/croissant.webp") center/cover;scroll-margin-top:60px}
+.vid:before{content:"";position:absolute;inset:0;background:#0a0503a8}
+.vid .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:36px;align-items:center}
+.vid h2{font-size:clamp(28px,5vw,46px)}.vid p{font-size:18px;margin:10px 0 24px;max-width:50ch}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:3px solid #e2b25a;box-shadow:0 20px 50px #000c}
+@media(max-width:760px){.vid .w{grid-template-columns:1fr}.vid video{max-width:340px;margin:auto}}
 </style>
-<section class="vid" id="video"><div class="w"><div><h2 class="titre">Le chapitre 1 en vidéo</h2><p class="sous">Les 81 planches à la suite, en 8 minutes. À regarder en plein écran, ou à envoyer à quelqu’un.</p><ul><li>Kanzora, la ville au-dessus de la faille</li><li>L’entrepôt sept et son monstre</li><li>Inès et le Dévoreur dans les Fosses</li></ul><div class="a" style="justify-content:flex-start"><a class="btn" href="manga-1.html">Lire page par page</a></div></div>
-<video controls playsinline preload="none" poster="chapitre-1-video.jpg" width="720" height="1280"><source src="chapitre-1.mp4" type="video/mp4">Ton navigateur ne lit pas cette vidéo.</video></div></section>
 
 <style>
-.persos{background:var(--papier);color:var(--encre);padding:72px 0}.persos .sous{color:var(--gris)}
-.persos .piste{gap:16px}.persos .piste>article{flex:0 0 calc((100% - 64px)/5);background:var(--nuit);color:#fff}
-@media(max-width:1000px){.persos .piste>article{flex-basis:calc((100% - 32px)/3)}}@media(max-width:620px){.persos .piste>article{flex-basis:78%}}
-.persos img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}.persos article div{padding:14px 14px 18px}.persos h3{font-size:22px}.persos small{display:block;color:#ff6b66;font-weight:700;margin:2px 0 8px}.persos article p{margin:0;font-size:15px;line-height:1.5;color:#e4ddd6}
-</style>
-<section class="persos diapo" aria-roledescription="diaporama" aria-label="Les personnages"><div class="w"><h2 class="titre">Dix guerriers</h2><p class="sous">Un roi, des chasseurs, des assassins, une cheffe de cartel, un rōnin. Chacun a son arme et sa raison de se battre.</p><div class="piste" tabindex="0" id="persos"></div><div class="fleches"><button aria-label="Personnages précédents">←</button><button aria-label="Personnages suivants">→</button><span class="pts"></span></div></div></section>
-
-<style>
-.ch{background:var(--encre);color:#fff;padding:72px 0}.ch .sc{font-size:24px;margin-top:48px}
+.ch{background:var(--encre);color:#fff;padding:72px 0}.ch h2{font-size:clamp(28px,5vw,42px);margin-bottom:22px}.ch .sc{font-size:24px;margin-top:48px}
 .ch a.l{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid #ffffff33;text-decoration:none}.ch b{font:400 30px "Dela Gothic One";color:#ff5a55}.ch span{font:400 clamp(19px,4vw,26px)/1.2 "Dela Gothic One"}.ch small{font-size:15px;color:#cfc6c0}.ch a.l:hover span{text-decoration:underline;text-underline-offset:6px}
 </style>
-<section class="ch"><div class="w"><h2 class="titre">Lire</h2><a class="l" href="manga-1.html"><b>1</b><span>Kanzora s’éveille</span><small>81 planches</small></a><h2 class="sc">Les scripts de l’arc 1</h2><a class="l" href="chapitre-1.html"><b>1</b><span>Kanzora s’éveille</span><small>26 scènes</small></a><a class="l" href="chapitre-2.html"><b>2</b><span>Le marché d’hiver</span><small>13 scènes</small></a><a class="l" href="chapitre-3.html"><b>3</b><span>La fête foraine</span><small>10 scènes</small></a><a class="l" href="chapitre-4.html"><b>4</b><span>Le jour du Colosse</span><small>14 scènes</small></a></div></section>
+<section class="ch"><div class="w"><h2>Lire</h2><a class="l" href="manga-1.html"><b>1</b><span>Kanzora s’éveille</span><small>81 planches</small></a><h2 class="sc">Les scripts de l’arc 1</h2><a class="l" href="chapitre-1.html"><b>1</b><span>Kanzora s’éveille</span><small>26 scènes</small></a><a class="l" href="chapitre-2.html"><b>2</b><span>Le marché d’hiver</span><small>13 scènes</small></a><a class="l" href="chapitre-3.html"><b>3</b><span>La fête foraine</span><small>10 scènes</small></a><a class="l" href="chapitre-4.html"><b>4</b><span>Le jour du Colosse</span><small>14 scènes</small></a></div></section>
 </main>
 <footer><div class="w">JACK STREET, un manga de J0kkair. Histoire écrite avec Claude, dessins faits avec ChatGPT.</div></footer>
 <script>
 {
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const lieux=[
-['kanzora','Kanzora','Une ville d’îles qui flottent au-dessus d’un fleuve gelé. En haut, le roi et les nobles. En bas, Jack Street, où l’on mange à crédit.'],
-['rokugan','Rokugan','Le château du roi Malik, sur l’île la plus haute. Ici, on décide du sort de la ville. Rarement en faveur du bas.'],
-['dargan','Les forges de Dargan','Le quartier des forges. On y travaille le métal, et les os des monstres.'],
-['nokai','La forêt de Nokai','Peu de gens y vont. Encore moins en reviennent.'],
-['navire','L’île-navire','Une île en forme de navire, qui dérive au-dessus des nuages.'],
-['os','La plage d’os','Des os géants et des cristaux sous l’orage. Ce qui sort de la faille ne meurt pas toujours en silence.'],
-['oeuf','Au fond de la faille','Un œuf de cristal dort tout en bas. Personne ne sait encore ce qu’il contient.'],
-['guerriers','Tout le monde contre tout le monde','Guildes, gangs, armée, assassins : chacun veut sa part de la faille. Et pendant qu’ils se battent, quelque chose de plus grand se réveille.']];
-const persos=[
-['souris','Moussa','La souris','Chasseur sans licence, sans Tama, plein de dettes. Il répond toujours trop vite.'],
-['perroquet','Axel','Le perroquet','Le partenaire de Moussa. Deux sabres, une grande gueule, et futur rang S. D’après lui.'],
-['lion','Malik','Le lion','Roi de Kanzora. Une armée, une assemblée, et des ennemis jusque dans son palais.'],
-['castor','Marcel','Le castor','Le bras droit du roi à la tête de l’armée.'],
-['lapin','Inès','La lapine','Chasseuse rang B de la Guilde du Croc. Sa lance ne rate pas.'],
-['panthere','Bako','La panthère','Une assassin des Trois Virgules. Elle se sert des monstres, sans les créer.'],
-['loutre','Awa','La loutre','Cheffe du Cartel du Noir, la drogue tirée des monstres.'],
-['canard','Oscar','Le canard','Un rōnin qui ne sert plus personne.'],
-['cameleon','Idriss','Le caméléon','Il vend des informations à tout le monde. Personne ne connaît son vrai visage.'],
-['hibou','Gaspard','Le hibou','Les affaires de toute la ville finissent par passer chez lui.']];
-document.getElementById('monde').innerHTML=lieux.map(([f,t,p],i)=>`<figure><img src="galerie/${f}.webp" alt="${esc(t)}" loading="${i?'lazy':'eager'}" decoding="async"><figcaption><div class="w"><h2>${esc(t)}</h2><p>${esc(p)}</p></div></figcaption></figure>`).join('');
-document.getElementById('persos').innerHTML=persos.map(([f,n,a,p])=>`<article><img src="galerie/${f}.webp" alt="${esc(n)}, ${esc(a.toLowerCase())}" width="1024" height="1536" loading="lazy" decoding="async"><div><h3>${esc(n)}</h3><small>${esc(a)}</small><p>${esc(p)}</p></div></article>`).join('');
-const doux=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.querySelectorAll('.diapo').forEach(d=>{
- const p=d.querySelector('.piste'),items=[...p.children],[av,ap]=d.querySelectorAll('.fleches button'),pts=d.querySelector('.pts');
- const pas=()=>items[0].getBoundingClientRect().width+parseFloat(getComputedStyle(p).columnGap||0);
- const nb=()=>Math.max(1,Math.round((p.scrollWidth-p.clientWidth)/pas())+1);
- const cur=()=>Math.round(p.scrollLeft/pas());
- const dess=()=>{const n=nb(),c=Math.min(cur(),n-1);pts.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===c?'on':''}"></i>`).join('');};
- const va=i=>{const n=nb();i=(i+n)%n;p.scrollTo({left:i*pas(),behavior:doux?'smooth':'instant'})};
- av.onclick=()=>va(cur()-1);ap.onclick=()=>va(cur()+1);
- p.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();va(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();va(cur()-1)}});
- let t;p.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(dess,80)},{passive:true});addEventListener('resize',dess);dess();
- if(d.classList.contains('monde')&&doux){let auto=setInterval(()=>{if(!document.hidden)va(cur()+1)},6000);const stop=()=>{clearInterval(auto);auto=null};['pointerdown','keydown','wheel','touchstart'].forEach(e=>d.addEventListener(e,stop,{passive:true}))}
-});
+const P={souris:['Moussa','Chasseur sans licence'],perroquet:['Axel','Futur rang S, d’après lui'],lion:['Malik','Roi de Kanzora'],castor:['Marcel','Bras droit du roi'],lapin:['Inès','Chasseuse rang B'],panthere:['Bako','Assassin des Trois Virgules'],loutre:['Awa','Cheffe du Cartel du Noir'],canard:['Oscar','Rōnin'],cameleon:['Idriss','Vendeur d’informations'],hibou:['Gaspard','L’argent de toute la ville']};
+const E=[
+['rokugan','1','Tout en haut','Rokugan','L’île la plus haute. Le château du roi, l’armée et les nobles. Ici, on décide du sort de la ville. Rarement en faveur du bas.',['lion','castor']],
+['quais','2','Le fleuve','Les quais','Tout ce qui entre dans Kanzora passe par ici. Le bon comme le mauvais. Au Tonneau, on ne donne pas de nom et on ne pose pas de questions.',['loutre','hibou','cameleon']],
+['jack-street','3','Tout en bas','Jack Street','Le quartier le plus pauvre de la ville. Ici, on mange à crédit et on dort sur les toits.',['souris','perroquet','lapin']],
+null,
+['faille','4','Sous la ville','La faille','Sous les quais, sous la roche, les Fosses. Il en sort des monstres, et l’Encre noire qui remonte.',['panthere','canard']]];
+const html=E.map(e=>{if(!e)return `<section class="vid" id="video"><div class="w"><div><h2>Le chapitre 1 en vidéo</h2><p>Une soirée au Croissant de Lune. Les 81 planches à la suite, en 8 minutes, à regarder en plein écran ou à envoyer.</p><div class="a"><a class="btn" href="manga-1.html">Lire page par page</a></div></div><video controls playsinline preload="none" poster="chapitre-1-video.jpg" width="720" height="1280"><source src="chapitre-1.mp4" type="video/mp4">Ton navigateur ne lit pas cette vidéo.</video></div></section>`;
+ const [id,n,niv,t,p,g]=e;
+ return `<section class="etage" id="${id}"><picture><source media="(max-width:1100px)" srcset="decors/${id}-p.webp"><img src="decors/${id}.webp" alt="${esc(t)}" loading="lazy" decoding="async"></picture><div class="w"><div class="panneau"><div class="prof">${n}<small>${esc(niv)}</small></div><div><h2>${esc(t)}</h2><p>${esc(p)}</p></div><div class="gens">${g.map(k=>`<a href="univers.html"><img src="galerie/${k}.webp" alt="" loading="lazy"><span><b>${esc(P[k][0])}</b><small>${esc(P[k][1])}</small></span></a>`).join('')}</div></div></div></section>`}).join('');
+document.getElementById('etages').innerHTML=html;
+const rail=document.querySelector('.rail'),liens=[...rail.querySelectorAll('a')],secs=liens.map(a=>document.querySelector(a.getAttribute('href')));
+const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){liens.forEach(a=>a.removeAttribute('aria-current'));liens[secs.indexOf(e.target)]?.setAttribute('aria-current','true')}}),{rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(s=>s&&vu.observe(s));
+const montre=new IntersectionObserver(es=>es.forEach(e=>rail.classList.toggle('on',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});
+montre.observe(document.getElementById('etages'));
 }
 </script>
 <script defer src="../jack-musique.js"></script>
