@@ -76,14 +76,14 @@ function accessoires(p, nom, profil = {}) {
   for (const y of yeux) sourcils.push(accBox(tete, [Math.max(0.06, y.r * 0.75), 0.045, 0.025], '#21151a', [y.c[0], y.c[1] + y.r * 0.72, y.c[2] + y.r * 0.82], [0, 0, y.c[0] > 0 ? -0.18 : 0.18]));
   if (nom === 'joueur') {
     const teintes = { lions: '#c9971c', pantheres: '#a3182c', souris: '#12703f', cameleons: '#5b2a86', castors: '#1c4fa0', lapins: '#b01c2e', dragons: '#c53b28', etoiles: '#146b9c', loutres: '#087f8c', forgerons: '#6f2835', tigres: '#ed8b22', ibis: '#b33b34', grues: '#2a6f97', renards: '#b84b28', buffles: '#4d5a48', hiboux: '#3e356b', requins: '#245b78', geckos: '#4f8a3c', masques: '#ba4a52', herons: '#4e6d8b', loups: '#46515f' };
-    const maillot = profil.gardien ? '#23262d' : (teintes[profil.equipe] || '#2b89b4'); accBox(torse, [0.46, 0.42, 0.06], maillot, [0, -0.07, 0.2]);
+    const maillot = profil.gardien ? '#23262d' : (teintes[profil.equipe] || '#2b89b4'); void maillot;
     const oreilles = ['tigres', 'pantheres', 'renards', 'lions', 'hiboux'].includes(profil.equipe) ? '#c58b5d' : '#d5bda9';
     for (const x of [-0.16, 0.16]) { const oreille = new THREE.Mesh(new THREE.SphereGeometry(0.08, detail ? 8 : 5, detail ? 6 : 4), accMat(oreilles)); oreille.scale.set(0.8, 1.25, 0.45); oreille.position.set(x, 0.19, 0); tete.add(oreille); }
     const num = toile(96, 96, g => { g.clearRect(0, 0, 96, 96); g.fillStyle = '#fff'; g.font = 'bold 72px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(profil.numero || 10), 48, 50); });
     const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.18), new THREE.MeshBasicMaterial({ map: num, transparent: true, depthWrite: false })); badge.position.set(0, -0.08, -0.24); torse.add(badge);
     // Petits crampons noirs attachés aux os des jambes : lisibles sans alourdir le modèle.
     for (const i of [13, 16]) if (p.os[i]) accBox(p.os[i], [0.16, 0.08, 0.24], '#111216', [0, -0.08, 0.08], [0.05, 0, 0]);
-    if (profil.gardien) { for (const x of [-0.22, 0.22]) { const gant = new THREE.Mesh(new THREE.SphereGeometry(0.1, detail ? 8 : 5, detail ? 6 : 4), accMat('#f5e6bf')); gant.position.set(x, -0.25, 0.05); torse.add(gant); } }
+    if (profil.gardien) { for (const i of [7, 10]) if (p.os[i]) { const gant = new THREE.Mesh(new THREE.SphereGeometry(0.075, detail ? 8 : 5, detail ? 6 : 4), accMat('#f5e6bf')); gant.scale.set(1, 0.9, 1.1); p.os[i].add(gant); } }
   } else if (nom === 'moussa') {
     const bande = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 6, 14), accMat('#2b89b4')); bande.rotation.x = Math.PI / 2; bande.position.set(0, 0.08, 0.02); tete.add(bande);
     for (const x of [-0.18, 0.18]) { const pan = accBox(tete, [0.12, 0.035, 0.3], '#2b89b4', [x, -0.03, -0.1], [0.2 * Math.sign(x), 0, 0.1 * Math.sign(x)]); flottants.push(pan); }
